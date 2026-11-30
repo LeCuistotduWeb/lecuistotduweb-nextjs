@@ -206,15 +206,18 @@ function CartePage() {
 
 				<div className="flex flex-col gap-5">
 					{/* Prestations */}
-					<BentoCard className="p-6">
+					<BentoCard className="p-6 lg:p-5">
 						<h2 className={EYEBROW}>Mes prestations</h2>
-						<ul className="mt-4 flex flex-wrap gap-2">
+						<ul className="mt-4 grid grid-cols-1 gap-2 lg:grid-cols-2">
 							{SERVICES.map(({ icon: Icon, label }) => (
 								<li
 									key={label}
-									className="flex items-center gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/90 px-4 py-2 text-sm font-semibold text-[#253c59] dark:border-[#253c59] dark:bg-[#172231]/90 dark:text-white"
+									className="flex w-full items-center gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/90 px-4 py-2 text-sm font-semibold text-[#253c59] dark:border-[#253c59] dark:bg-[#172231]/90 dark:text-white lg:gap-1.5 lg:whitespace-nowrap lg:px-2.5 lg:text-[13px] lg:last:odd:col-span-2"
 								>
-									<Icon aria-hidden="true" className="size-4 text-[#f25353]" />
+									<Icon
+										aria-hidden="true"
+										className="size-4 shrink-0 text-[#f25353]"
+									/>
 									{label}
 								</li>
 							))}
