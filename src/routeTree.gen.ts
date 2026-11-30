@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ViewsRouteImport } from './routes/_views'
 import { Route as AiHelloRouteImport } from './routes/ai-hello'
+import { Route as CarteRouteImport } from './routes/carte'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as CreationSiteInternetEvreuxRouteImport } from './routes/creation-site-internet-evreux'
 import { Route as CreationSiteInternetVernonRouteImport } from './routes/creation-site-internet-vernon'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as DeveloppeurWebEureRouteImport } from './routes/developpeur-web-eure'
 import { Route as FreelanceRouteImport } from './routes/freelance'
+import { Route as GaetanBoyronDotvcfRouteImport } from './routes/gaetan-boyron[.]vcf'
 import { Route as LinkRouteImport } from './routes/link'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as ProfilRouteImport } from './routes/profil'
@@ -41,6 +43,11 @@ const ViewsRoute = ViewsRouteImport.update({
 const AiHelloRoute = AiHelloRouteImport.update({
   id: '/ai-hello',
   path: '/ai-hello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarteRoute = CarteRouteImport.update({
+  id: '/carte',
+  path: '/carte',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
@@ -73,6 +80,11 @@ const DeveloppeurWebEureRoute = DeveloppeurWebEureRouteImport.update({
 const FreelanceRoute = FreelanceRouteImport.update({
   id: '/freelance',
   path: '/freelance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GaetanBoyronDotvcfRoute = GaetanBoyronDotvcfRouteImport.update({
+  id: '/gaetan-boyron.vcf',
+  path: '/gaetan-boyron.vcf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LinkRoute = LinkRouteImport.update({
@@ -160,12 +172,14 @@ const RangeoConfidentialiteRoute = RangeoConfidentialiteRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof ViewsIndexRoute
   '/ai-hello': typeof AiHelloRoute
+  '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/creation-site-internet-evreux': typeof CreationSiteInternetEvreuxRoute
   '/creation-site-internet-vernon': typeof CreationSiteInternetVernonRoute
   '/cv': typeof CvRoute
   '/developpeur-web-eure': typeof DeveloppeurWebEureRoute
   '/freelance': typeof FreelanceRoute
+  '/gaetan-boyron.vcf': typeof GaetanBoyronDotvcfRoute
   '/link': typeof LinkRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/profil': typeof ProfilRoute
@@ -184,12 +198,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/ai-hello': typeof AiHelloRoute
+  '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/creation-site-internet-evreux': typeof CreationSiteInternetEvreuxRoute
   '/creation-site-internet-vernon': typeof CreationSiteInternetVernonRoute
   '/cv': typeof CvRoute
   '/developpeur-web-eure': typeof DeveloppeurWebEureRoute
   '/freelance': typeof FreelanceRoute
+  '/gaetan-boyron.vcf': typeof GaetanBoyronDotvcfRoute
   '/link': typeof LinkRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/profil': typeof ProfilRoute
@@ -211,12 +227,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_views': typeof ViewsRouteWithChildren
   '/ai-hello': typeof AiHelloRoute
+  '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/creation-site-internet-evreux': typeof CreationSiteInternetEvreuxRoute
   '/creation-site-internet-vernon': typeof CreationSiteInternetVernonRoute
   '/cv': typeof CvRoute
   '/developpeur-web-eure': typeof DeveloppeurWebEureRoute
   '/freelance': typeof FreelanceRoute
+  '/gaetan-boyron.vcf': typeof GaetanBoyronDotvcfRoute
   '/link': typeof LinkRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/profil': typeof ProfilRoute
@@ -239,12 +257,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-hello'
+    | '/carte'
     | '/confidentialite'
     | '/creation-site-internet-evreux'
     | '/creation-site-internet-vernon'
     | '/cv'
     | '/developpeur-web-eure'
     | '/freelance'
+    | '/gaetan-boyron.vcf'
     | '/link'
     | '/mentions-legales'
     | '/profil'
@@ -263,12 +283,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/ai-hello'
+    | '/carte'
     | '/confidentialite'
     | '/creation-site-internet-evreux'
     | '/creation-site-internet-vernon'
     | '/cv'
     | '/developpeur-web-eure'
     | '/freelance'
+    | '/gaetan-boyron.vcf'
     | '/link'
     | '/mentions-legales'
     | '/profil'
@@ -289,12 +311,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_views'
     | '/ai-hello'
+    | '/carte'
     | '/confidentialite'
     | '/creation-site-internet-evreux'
     | '/creation-site-internet-vernon'
     | '/cv'
     | '/developpeur-web-eure'
     | '/freelance'
+    | '/gaetan-boyron.vcf'
     | '/link'
     | '/mentions-legales'
     | '/profil'
@@ -316,12 +340,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   ViewsRoute: typeof ViewsRouteWithChildren
   AiHelloRoute: typeof AiHelloRoute
+  CarteRoute: typeof CarteRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   CreationSiteInternetEvreuxRoute: typeof CreationSiteInternetEvreuxRoute
   CreationSiteInternetVernonRoute: typeof CreationSiteInternetVernonRoute
   CvRoute: typeof CvRoute
   DeveloppeurWebEureRoute: typeof DeveloppeurWebEureRoute
   FreelanceRoute: typeof FreelanceRoute
+  GaetanBoyronDotvcfRoute: typeof GaetanBoyronDotvcfRoute
   LinkRoute: typeof LinkRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   ProfilRoute: typeof ProfilRoute
@@ -349,6 +375,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-hello'
       fullPath: '/ai-hello'
       preLoaderRoute: typeof AiHelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carte': {
+      id: '/carte'
+      path: '/carte'
+      fullPath: '/carte'
+      preLoaderRoute: typeof CarteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/confidentialite': {
@@ -391,6 +424,13 @@ declare module '@tanstack/react-router' {
       path: '/freelance'
       fullPath: '/freelance'
       preLoaderRoute: typeof FreelanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gaetan-boyron.vcf': {
+      id: '/gaetan-boyron.vcf'
+      path: '/gaetan-boyron.vcf'
+      fullPath: '/gaetan-boyron.vcf'
+      preLoaderRoute: typeof GaetanBoyronDotvcfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/link': {
@@ -529,12 +569,14 @@ const ViewsRouteWithChildren = ViewsRoute._addFileChildren(ViewsRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   ViewsRoute: ViewsRouteWithChildren,
   AiHelloRoute: AiHelloRoute,
+  CarteRoute: CarteRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   CreationSiteInternetEvreuxRoute: CreationSiteInternetEvreuxRoute,
   CreationSiteInternetVernonRoute: CreationSiteInternetVernonRoute,
   CvRoute: CvRoute,
   DeveloppeurWebEureRoute: DeveloppeurWebEureRoute,
   FreelanceRoute: FreelanceRoute,
+  GaetanBoyronDotvcfRoute: GaetanBoyronDotvcfRoute,
   LinkRoute: LinkRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   ProfilRoute: ProfilRoute,

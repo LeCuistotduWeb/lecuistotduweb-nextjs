@@ -14,6 +14,9 @@ export const siteConfig = {
 	alias: "LeCuistotduWeb",
 	role: "Développeur Fullstack React/Node.js",
 	email: "contact@lecuistotduweb.fr",
+	// Téléphone pro (déjà imprimé sur les cartes de visite et le flyer) : sert
+	// à la page /carte et à la fiche contact /gaetan-boyron.vcf
+	phone: { display: "06 73 40 10 45", e164: "+33673401045" },
 	url: site.origin,
 	// Image de partage (1200×630), générée par scripts/og-image.mjs. Incrémenter
 	// ?v= à chaque nouvelle image : LinkedIn, Slack… la gardent en cache par URL.

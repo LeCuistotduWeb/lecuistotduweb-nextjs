@@ -4,7 +4,7 @@ import { LOCAL_PAGES } from "#/data/local-pages";
 
 // Plan du site pour les moteurs de recherche, déclaré dans robots.txt.
 // Accueil (ses chapitres sont des ancres), pages locales, réalisations et CV ;
-// pas /link (noindex) ni les redirections (/experience, /profil…).
+// pas /link ni /carte (noindex), ni les redirections (/experience, /profil…).
 const PAGES: { path: string; priority: string }[] = [
 	{ path: "/", priority: "1.0" },
 	...LOCAL_PAGES.map((page) => ({ path: page.path, priority: "0.9" })),
