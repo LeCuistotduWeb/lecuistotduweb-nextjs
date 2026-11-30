@@ -18,7 +18,6 @@ import {
 import { useState } from "react";
 import { BentoCard } from "#/components/bento-card";
 import { QuoteDialog } from "#/components/contact-actions";
-import { IconLinkedIn } from "#/components/icons/linkedin";
 import { OrbitAvatar } from "#/components/orbit-avatar";
 import { ThemeToggle } from "#/components/theme-toggle";
 import { siteConfig } from "#/config";
@@ -185,20 +184,6 @@ function CartePage() {
 									className={cn("underline-offset-4 hover:underline", TEXT)}
 								>
 									Enregistrer mon contact
-								</span>
-							</a>
-							<a
-								href={siteConfig.social.linkedin}
-								target="_blank"
-								rel="noopener noreferrer"
-								onClick={() => track("linkedin")}
-								className="inline-flex items-center gap-1.5"
-							>
-								<IconLinkedIn className={cn("size-4", TEXT)} />
-								<span
-									className={cn("underline-offset-4 hover:underline", TEXT)}
-								>
-									LinkedIn
 								</span>
 							</a>
 						</div>
