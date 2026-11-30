@@ -228,7 +228,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 					className={`${RULE} grid items-center gap-10 py-20 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16 md:py-28`}
 				>
 					<Reveal variant="scale" className="flex justify-center">
-						<OrbitAvatar size={200} text="DE LA CUISINE AU CODE" />
+						<OrbitAvatar size={200} text="DE LA CUISINE AU CODE" repeat={2} />
 					</Reveal>
 					<div className="flex flex-col gap-5">
 						<Reveal as="p" variant="fade" className={EYEBROW}>

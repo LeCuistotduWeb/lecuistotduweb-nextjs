@@ -87,6 +87,14 @@ Textes proposés par Claude à partir de ce qui existait déjà. Rien n'a été 
 | `click_social` | `platform`, `source` | liens LinkedIn / GitHub de la carte Contact |
 | `view_project` | `project`, `method` | navigation dans le carrousel Projets |
 
+### Mesurer les cartes de visite
+
+Les QR codes et tags NFC des cartes ouvrent `/carte` avec des paramètres utm : `utm_source=carte-visite` (cartes imprimées en 3D) ou `carte-visite-papier`, et `utm_medium=qr` ou `nfc`.
+
+1. **Compter les contacts obtenus** : GA4 › Admin › Événements, marquer `generate_lead` comme **événement clé**. Il est envoyé par `/carte` avec `source: carte` et `method` = `appel`, `rdv`, `devis` ou `vcard` (déclarer `method` en dimension personnalisée pour le détail).
+2. **Compter les scans** : rapport Acquisition › Acquisition de trafic, filtrer sur Source = `carte-visite` / `carte-visite-papier`, et regarder Support = `qr` / `nfc`.
+3. Les clics détaillés restent disponibles via les événements `carte_*` (`carte_appeler`, `carte_devis`, `carte_enregistrer_contact`, `carte_avis_google`…).
+
 ## 7. Réglages utiles
 
 - **Rejouer l'intro** : elle ne se joue qu'une fois par session. Ouvre un nouvel onglet, ou supprime `lcdw-intro-seen` du `sessionStorage` (DevTools › Application).

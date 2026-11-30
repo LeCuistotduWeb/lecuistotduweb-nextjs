@@ -3,6 +3,8 @@ import { cn } from "#/lib/utils";
 
 // L'avatar occupe 110px pour un cercle de 176px
 const AVATAR_RATIO = 150 / 176;
+// Circonférence du chemin de l'anneau (rayon 88 dans le viewBox 200)
+const ORBIT_LENGTH = 2 * Math.PI * 88;
 
 export function OrbitAvatar({
 	size = 176,
@@ -37,9 +39,15 @@ export function OrbitAvatar({
 						fill="none"
 					/>
 				</defs>
-				<text fontSize="11" fontWeight="700" fill="#f25353" letterSpacing="6">
-					<textPath href={`#${orbitId}`}>
-						{`${text} • `.repeat(repeat)}
+				<text fontSize="11" fontWeight="700" fill="#f25353" letterSpacing={0}>
+					<textPath
+						href={`#${orbitId}`}
+						// L'espacement des lettres s'ajuste pour que le texte fasse tout le tour
+						textLength={ORBIT_LENGTH}
+						lengthAdjust="spacing"
+					>
+						{/* Espace insécable final : sinon il est rogné et le « • » colle au début du texte */}
+						{`${text} •\u00A0`.repeat(repeat)}
 					</textPath>
 				</text>
 			</svg>
