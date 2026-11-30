@@ -49,7 +49,7 @@ const WORKS_SHOWN = SHOWCASE.flatMap((label) => {
 /** Prestations, en pastilles au style du hero de l'accueil */
 const SERVICES = [
 	{ icon: Globe, label: "Site vitrine" },
-	{ icon: Search, label: "SEO / GEO" },
+	{ icon: Search, label: "Référencement SEO / GEO" },
 	{ icon: ShoppingCart, label: "E-commerce" },
 	{ icon: RefreshCw, label: "Refonte de site web" },
 	{ icon: MapPin, label: "Fiche Google Business" },
