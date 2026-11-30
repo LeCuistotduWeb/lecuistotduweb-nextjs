@@ -107,6 +107,7 @@ function CartePage() {
 								size={200}
 								text="LE CUISTOT DU WEB"
 								repeat={2}
+								fillCircle
 								className="relative lg:size-64!"
 							/>
 						</div>
