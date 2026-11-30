@@ -42,7 +42,7 @@ const TITLE = `${siteConfig.name} — Carte de visite`;
 const DESCRIPTION = `${siteConfig.name} (${siteConfig.alias}), développeur web freelance à ${siteConfig.local.city} : appeler, prendre rendez-vous ou enregistrer le contact.`;
 
 /** Trois réalisations montrées sur la carte (libellés de src/data/works.ts) */
-const SHOWCASE = ["Le Poudrier de Fleur", "La Classe de Fleur", "Fnac Darty"];
+const SHOWCASE = ["Mon VDI Assistant", "La Classe de Fleur", "Fnac Darty"];
 const WORKS_SHOWN = SHOWCASE.flatMap((label) => {
 	const work = WORKS.find((item) => item.label === label);
 	return work ? [work] : [];
