@@ -86,226 +86,239 @@ function CartePage() {
 	const track = (action: string) => trackEvent(`carte_${action}`);
 
 	return (
-		<main className="min-h-svh px-4 pt-8 pb-24">
-			<div className="mx-auto flex w-full max-w-md flex-col gap-5">
-				{/* Identité, comme le hero de l'accueil */}
-				<header className="flex flex-col items-center gap-4 text-center">
-					<div className="relative">
-						<div
-							aria-hidden="true"
-							className="absolute top-1/2 left-1/2 size-[110%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#f2535333,transparent_65%)] blur-2xl"
-						/>
-						<OrbitAvatar
-							size={200}
-							text="LE CUISTOT DU WEB"
-							repeat={2}
-							className="relative"
-						/>
-					</div>
-					<FreelanceStatusBadge />
-					<h1 className="flex flex-col gap-3">
-						<span className={EYEBROW}>
-							{siteConfig.name} · Développeur web freelance à {local.city}
-						</span>
-						<span
-							className={cn(
-								"display-title text-4xl font-bold leading-[1.05] text-balance",
-								STRONG,
-							)}
-						>
-							Du web fait maison, servi avec soin.
-						</span>
-					</h1>
-				</header>
+		<main className="min-h-svh px-4 pt-8 pb-24 lg:px-8">
+			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:py-8">
+				<div className="flex flex-col gap-5 lg:gap-8">
+					{/* Identité, comme le hero de l'accueil */}
+					<header className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
+						<div className="relative">
+							<div
+								aria-hidden="true"
+								className="absolute top-1/2 left-1/2 size-[110%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#f2535333,transparent_65%)] blur-2xl"
+							/>
+							<OrbitAvatar
+								size={200}
+								text="LE CUISTOT DU WEB"
+								repeat={2}
+								className="relative lg:size-64!"
+							/>
+						</div>
+						<FreelanceStatusBadge />
+						<h1 className="flex flex-col gap-3">
+							<span className={EYEBROW}>
+								{siteConfig.name} · Développeur web freelance à {local.city}
+							</span>
+							<span
+								className={cn(
+									"display-title text-4xl font-bold leading-[1.05] text-balance lg:text-6xl",
+									STRONG,
+								)}
+							>
+								Du web fait maison, servi avec soin.
+							</span>
+						</h1>
+					</header>
 
-				{/* Actions principales */}
-				<section aria-label="Me contacter" className="flex flex-col gap-3">
-					<a
-						href={`tel:${phone.e164}`}
-						onClick={() => track("appeler")}
-						className={PILL_PRIMARY}
+					{/* Actions principales */}
+					<section
+						aria-label="Me contacter"
+						className="flex flex-col gap-3 lg:max-w-md"
 					>
-						<Phone aria-hidden="true" className="size-4 text-white" />
-						<span className="text-white">Appeler · {phone.display}</span>
-					</a>
-					{bookingUrl && (
 						<a
-							href={bookingUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							onClick={(event) => openBooking(event, SOURCE)}
+							href={`tel:${phone.e164}`}
+							onClick={() => track("appeler")}
+							className={PILL_PRIMARY}
+						>
+							<Phone aria-hidden="true" className="size-4 text-white" />
+							<span className="text-white">Appeler · {phone.display}</span>
+						</a>
+						{bookingUrl && (
+							<a
+								href={bookingUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								onClick={(event) => openBooking(event, SOURCE)}
+								className={PILL_OUTLINE}
+							>
+								<CalendarDays
+									aria-hidden="true"
+									className={cn("size-4", STRONG)}
+								/>
+								<span className={STRONG}>Discutons de votre projet</span>
+							</a>
+						)}
+						<a
+							href="/gaetan-boyron.vcf"
+							download="gaetan-boyron.vcf"
+							onClick={() => track("enregistrer_contact")}
 							className={PILL_OUTLINE}
 						>
-							<CalendarDays
-								aria-hidden="true"
-								className={cn("size-4", STRONG)}
-							/>
-							<span className={STRONG}>Discutons de votre projet</span>
+							<UserPlus aria-hidden="true" className={cn("size-4", STRONG)} />
+							<span className={STRONG}>Enregistrer mon contact</span>
 						</a>
-					)}
-					<a
-						href="/gaetan-boyron.vcf"
-						download="gaetan-boyron.vcf"
-						onClick={() => track("enregistrer_contact")}
-						className={PILL_OUTLINE}
-					>
-						<UserPlus aria-hidden="true" className={cn("size-4", STRONG)} />
-						<span className={STRONG}>Enregistrer mon contact</span>
-					</a>
-					<div className="mt-1 flex items-center justify-center gap-6 text-sm font-semibold">
-						<a
-							href={`mailto:${email}`}
-							onClick={() => track("email")}
-							className="inline-flex items-center gap-1.5"
-						>
-							<Mail aria-hidden="true" className={cn("size-4", TEXT)} />
-							<span className={cn("underline-offset-4 hover:underline", TEXT)}>
-								E-mail
-							</span>
-						</a>
-						<button
-							type="button"
-							aria-haspopup="dialog"
-							onClick={() => {
-								setQuoteOpen(true);
-								track("devis");
-							}}
-							className="inline-flex cursor-pointer items-center gap-1.5"
-						>
-							<FileText aria-hidden="true" className={cn("size-4", TEXT)} />
-							<span className={cn("underline-offset-4 hover:underline", TEXT)}>
-								Devis
-							</span>
-						</button>
-						<a
-							href={siteConfig.social.linkedin}
-							target="_blank"
-							rel="noopener noreferrer"
-							onClick={() => track("linkedin")}
-							className="inline-flex items-center gap-1.5"
-						>
-							<IconLinkedIn className={cn("size-4", TEXT)} />
-							<span className={cn("underline-offset-4 hover:underline", TEXT)}>
-								LinkedIn
-							</span>
-						</a>
-					</div>
-				</section>
-
-				{/* Ce que je fais */}
-				<BentoCard className="p-6">
-					<h2 className={EYEBROW}>Ce que je fais</h2>
-					<ul className="mt-4 flex flex-wrap gap-2">
-						{SERVICES.map(({ icon: Icon, label }) => (
-							<li
-								key={label}
-								className="flex items-center gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/90 px-4 py-2 text-sm font-semibold text-[#253c59] dark:border-[#253c59] dark:bg-[#172231]/90 dark:text-white"
+						<div className="mt-1 flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
+							<a
+								href={`mailto:${email}`}
+								onClick={() => track("email")}
+								className="inline-flex items-center gap-1.5"
 							>
-								<Icon aria-hidden="true" className="size-4 text-[#f25353]" />
-								{label}
-							</li>
-						))}
-					</ul>
-				</BentoCard>
+								<Mail aria-hidden="true" className={cn("size-4", TEXT)} />
+								<span
+									className={cn("underline-offset-4 hover:underline", TEXT)}
+								>
+									E-mail
+								</span>
+							</a>
+							<button
+								type="button"
+								aria-haspopup="dialog"
+								onClick={() => {
+									setQuoteOpen(true);
+									track("devis");
+								}}
+								className="inline-flex cursor-pointer items-center gap-1.5"
+							>
+								<FileText aria-hidden="true" className={cn("size-4", TEXT)} />
+								<span
+									className={cn("underline-offset-4 hover:underline", TEXT)}
+								>
+									Devis
+								</span>
+							</button>
+							<a
+								href={siteConfig.social.linkedin}
+								target="_blank"
+								rel="noopener noreferrer"
+								onClick={() => track("linkedin")}
+								className="inline-flex items-center gap-1.5"
+							>
+								<IconLinkedIn className={cn("size-4", TEXT)} />
+								<span
+									className={cn("underline-offset-4 hover:underline", TEXT)}
+								>
+									LinkedIn
+								</span>
+							</a>
+						</div>
+					</section>
+				</div>
 
-				{/* Réalisations */}
-				<BentoCard className="p-6">
-					<h2 className={EYEBROW}>Quelques réalisations</h2>
-					<ul className="mt-4 flex flex-col gap-4">
-						{WORKS_SHOWN.map((work) => {
-							const href = work.details.url ?? "/realisations";
-							const external = href.startsWith("http");
-							return (
-								<li key={work.label}>
-									<a
-										href={href}
-										{...(external && {
-											target: "_blank",
-											rel: "noopener noreferrer",
-										})}
-										onClick={() =>
-											trackEvent("carte_realisation", { projet: work.label })
-										}
-										className="group flex items-center gap-4"
-									>
-										<img
-											src={work.src.replace("-1280.webp", "-640.webp")}
-											alt=""
-											width={112}
-											height={70}
-											loading="lazy"
-											className="h-[70px] w-28 shrink-0 rounded-xl object-cover"
-										/>
-										<span className="flex min-w-0 flex-col">
-											<span
-												className={cn(
-													"inline-flex items-center gap-1 font-bold",
-													STRONG,
-												)}
-											>
-												{work.label}
-												<ArrowUpRight
-													aria-hidden="true"
-													className="size-4 shrink-0 text-[#b52f2f] transition-transform group-hover:translate-x-0.5 dark:text-[#ff7a7a]"
-												/>
-											</span>
-											<span className={cn("text-sm leading-snug", TEXT)}>
-												{work.description}
-											</span>
-										</span>
-									</a>
+				<div className="flex flex-col gap-5">
+					{/* Ce que je fais */}
+					<BentoCard className="p-6">
+						<h2 className={EYEBROW}>Ce que je fais</h2>
+						<ul className="mt-4 flex flex-wrap gap-2">
+							{SERVICES.map(({ icon: Icon, label }) => (
+								<li
+									key={label}
+									className="flex items-center gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/90 px-4 py-2 text-sm font-semibold text-[#253c59] dark:border-[#253c59] dark:bg-[#172231]/90 dark:text-white"
+								>
+									<Icon aria-hidden="true" className="size-4 text-[#f25353]" />
+									{label}
 								</li>
-							);
-						})}
-					</ul>
-					<Link
-						to="/realisations"
-						onClick={() => track("toutes_realisations")}
-						className="group/link mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
-					>
-						<span className="text-[#4a6a8a] underline-offset-4 group-hover/link:text-[#253c59] group-hover/link:underline dark:text-[#a1adbc] dark:group-hover/link:text-white">
-							Voir toutes les réalisations
-						</span>
-						<ArrowRight
-							aria-hidden="true"
-							className="size-4 text-[#b52f2f] transition-transform group-hover/link:translate-x-0.5 dark:text-[#ff7a7a]"
-						/>
-					</Link>
-				</BentoCard>
+							))}
+						</ul>
+					</BentoCard>
 
-				{/* Liens secondaires */}
-				<nav
-					aria-label="Aller plus loin"
-					className="flex flex-col items-center gap-3 pt-1 text-sm font-semibold"
-				>
-					{local.googleReviewUrl && (
-						<a
-							href={local.googleReviewUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							onClick={() => track("avis_google")}
+					{/* Réalisations */}
+					<BentoCard className="p-6">
+						<h2 className={EYEBROW}>Quelques réalisations</h2>
+						<ul className="mt-4 flex flex-col gap-4">
+							{WORKS_SHOWN.map((work) => {
+								const href = work.details.url ?? "/realisations";
+								const external = href.startsWith("http");
+								return (
+									<li key={work.label}>
+										<a
+											href={href}
+											{...(external && {
+												target: "_blank",
+												rel: "noopener noreferrer",
+											})}
+											onClick={() =>
+												trackEvent("carte_realisation", { projet: work.label })
+											}
+											className="group flex items-center gap-4"
+										>
+											<img
+												src={work.src.replace("-1280.webp", "-640.webp")}
+												alt=""
+												width={112}
+												height={70}
+												loading="lazy"
+												className="h-[70px] w-28 shrink-0 rounded-xl object-cover"
+											/>
+											<span className="flex min-w-0 flex-col">
+												<span
+													className={cn(
+														"inline-flex items-center gap-1 font-bold",
+														STRONG,
+													)}
+												>
+													{work.label}
+													<ArrowUpRight
+														aria-hidden="true"
+														className="size-4 shrink-0 text-[#b52f2f] transition-transform group-hover:translate-x-0.5 dark:text-[#ff7a7a]"
+													/>
+												</span>
+												<span className={cn("text-sm leading-snug", TEXT)}>
+													{work.description}
+												</span>
+											</span>
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+						<Link
+							to="/realisations"
+							onClick={() => track("toutes_realisations")}
+							className="group/link mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
+						>
+							<span className="text-[#4a6a8a] underline-offset-4 group-hover/link:text-[#253c59] group-hover/link:underline dark:text-[#a1adbc] dark:group-hover/link:text-white">
+								Voir toutes les réalisations
+							</span>
+							<ArrowRight
+								aria-hidden="true"
+								className="size-4 text-[#b52f2f] transition-transform group-hover/link:translate-x-0.5 dark:text-[#ff7a7a]"
+							/>
+						</Link>
+					</BentoCard>
+
+					{/* Liens secondaires */}
+					<nav
+						aria-label="Aller plus loin"
+						className="flex flex-col items-center gap-3 pt-1 text-sm font-semibold xl:flex-row xl:justify-center xl:gap-6"
+					>
+						{local.googleReviewUrl && (
+							<a
+								href={local.googleReviewUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								onClick={() => track("avis_google")}
+								className="inline-flex items-center gap-1.5"
+							>
+								<Star
+									aria-hidden="true"
+									className="size-4 text-[#f25353]"
+									fill="currentColor"
+								/>
+								<span className={cn("underline underline-offset-4", TEXT)}>
+									Déjà client ? Laissez-moi un avis Google
+								</span>
+							</a>
+						)}
+						<Link
+							to="/"
+							onClick={() => track("site")}
 							className="inline-flex items-center gap-1.5"
 						>
-							<Star
-								aria-hidden="true"
-								className="size-4 text-[#f25353]"
-								fill="currentColor"
-							/>
 							<span className={cn("underline underline-offset-4", TEXT)}>
-								Déjà client ? Laissez-moi un avis Google
+								Visiter le site {siteConfig.shortUrl}
 							</span>
-						</a>
-					)}
-					<Link
-						to="/"
-						onClick={() => track("site")}
-						className="inline-flex items-center gap-1.5"
-					>
-						<span className={cn("underline underline-offset-4", TEXT)}>
-							Visiter le site {siteConfig.shortUrl}
-						</span>
-					</Link>
-				</nav>
+						</Link>
+					</nav>
+				</div>
 			</div>
 
 			<QuoteDialog
