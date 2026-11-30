@@ -29,13 +29,13 @@ export function vcard() {
 		`N:${esc(lastName)};${esc(firstName)};;;`,
 		`FN:${esc(name)}`,
 		`ORG:${esc(alias)}`,
-		"TITLE:Développeur web freelance (React / Node.js)",
+		"TITLE:Développeur web freelance",
 		`TEL;TYPE=CELL,VOICE:${phone.e164}`,
 		`EMAIL;TYPE=INTERNET,WORK:${email}`,
 		`URL:${url}`,
 		`ADR;TYPE=WORK:;;;${esc(local.city)};${esc(local.region)};${local.postalCode};France`,
 		`PHOTO;ENCODING=b;TYPE=JPEG:${AVATAR_BASE64}`,
-		`NOTE:${esc(`Sites internet pour restaurants, salons et TPE/PME à ${local.city} et dans l'${local.department}. Applications React / Node.js.`)}`,
+		`NOTE:${esc(`Sites internet pour restaurants, salons et TPE/PME à ${local.city} et dans l'${local.department}.`)}`,
 		"END:VCARD",
 	];
 	return `${lines.map(fold).join("\r\n")}\r\n`;
