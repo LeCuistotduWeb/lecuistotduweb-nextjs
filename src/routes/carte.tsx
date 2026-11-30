@@ -62,10 +62,10 @@ const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const PILL =
 	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98] lg:whitespace-nowrap lg:px-4 lg:py-3 lg:text-base";
-// Boutons pleins et contrastés : rouge (appel), bleu nuit (RDV), blanc (devis)
-const PILL_PRIMARY = `${PILL} bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]`;
-const PILL_NAVY = `${PILL} bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:bg-white dark:hover:bg-[#e8eef5]`;
-const PILL_LIGHT = `${PILL} border-2 border-[#253c59]/20 bg-white hover:bg-[#faf5ec] dark:border-white/25 dark:bg-transparent dark:hover:bg-white/10`;
+// Boutons pleins dans l'ordre bleu, blanc, rouge : appel, RDV, devis
+const PILL_BLUE = `${PILL} border-2 border-transparent bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:border-white/25`;
+const PILL_WHITE = `${PILL} border-2 border-[#253c59]/20 bg-white shadow-lg shadow-[#253c59]/10 hover:bg-[#f3f6fa] dark:border-white`;
+const PILL_RED = `${PILL} border-2 border-transparent bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]`;
 const EYEBROW =
 	"text-sm font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]";
 
@@ -139,7 +139,7 @@ function CartePage() {
 							<a
 								href={`tel:${phone.e164}`}
 								onClick={() => track("appeler")}
-								className={PILL_PRIMARY}
+								className={PILL_BLUE}
 							>
 								<Phone aria-hidden="true" className="size-5 text-white" />
 								<span className="text-white">Appeler · {phone.display}</span>
@@ -150,15 +150,13 @@ function CartePage() {
 									target="_blank"
 									rel="noopener noreferrer"
 									onClick={(event) => openBooking(event, SOURCE)}
-									className={PILL_NAVY}
+									className={PILL_WHITE}
 								>
 									<CalendarDays
 										aria-hidden="true"
-										className="size-5 text-white dark:text-[#253c59]"
+										className="size-5 text-[#253c59]"
 									/>
-									<span className="text-white dark:text-[#253c59]">
-										Prendre rendez-vous
-									</span>
+									<span className="text-[#253c59]">Prendre rendez-vous</span>
 								</a>
 							)}
 							<button
@@ -168,10 +166,10 @@ function CartePage() {
 									setQuoteOpen(true);
 									track("devis");
 								}}
-								className={cn(PILL_LIGHT, "cursor-pointer lg:col-span-2")}
+								className={cn(PILL_RED, "cursor-pointer lg:col-span-2")}
 							>
-								<FileText aria-hidden="true" className={cn("size-5", STRONG)} />
-								<span className={STRONG}>Demander votre devis</span>
+								<FileText aria-hidden="true" className="size-5 text-white" />
+								<span className="text-white">Demander votre devis</span>
 							</button>
 						</div>
 						<div className="flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
