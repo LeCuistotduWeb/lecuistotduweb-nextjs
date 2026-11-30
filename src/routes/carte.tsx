@@ -125,7 +125,7 @@ function CartePage() {
 							</p>
 							<p
 								className={cn(
-									"text-2xl font-semibold leading-snug text-balance lg:text-3xl",
+									"whitespace-nowrap text-lg font-semibold leading-snug sm:text-2xl",
 									STRONG,
 								)}
 							>
