@@ -56,7 +56,7 @@ const SERVICES = [
 	{ icon: RefreshCw, label: "Refonte de site web" },
 	{ icon: MapPin, label: "Fiche Google Business" },
 	{ icon: Code2, label: "Application web sur mesure" },
-	{ icon: Wrench, label: "Maintenance" },
+	{ icon: Wrench, label: "Maintenance / Hébergement" },
 ];
 
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
