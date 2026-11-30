@@ -277,7 +277,7 @@ function CartePage() {
 					{/* Liens secondaires */}
 					<nav
 						aria-label="Aller plus loin"
-						className="flex flex-col items-center gap-3 pt-1 text-sm font-semibold xl:flex-row xl:justify-center xl:gap-6"
+						className="flex flex-row items-center justify-center gap-6 whitespace-nowrap pt-1 text-sm font-semibold"
 					>
 						{local.googleReviewUrl && (
 							<a
@@ -293,7 +293,7 @@ function CartePage() {
 									fill="currentColor"
 								/>
 								<span className={cn("underline underline-offset-4", TEXT)}>
-									Déjà client ? Laissez-moi un avis Google
+									Laisser un avis Google
 								</span>
 							</a>
 						)}
@@ -303,7 +303,7 @@ function CartePage() {
 							className="inline-flex items-center gap-1.5"
 						>
 							<span className={cn("underline underline-offset-4", TEXT)}>
-								Visiter le site {siteConfig.shortUrl}
+								Visiter le site
 							</span>
 						</Link>
 					</nav>
