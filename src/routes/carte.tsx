@@ -5,17 +5,20 @@ import {
 	CalendarDays,
 	Code2,
 	FileText,
+	Globe,
 	Mail,
+	MapPin,
 	Phone,
+	RefreshCw,
+	Search,
+	ShoppingCart,
 	Star,
-	Store,
 	UserPlus,
-	UtensilsCrossed,
+	Wrench,
 } from "lucide-react";
 import { useState } from "react";
 import { BentoCard } from "#/components/bento-card";
 import { QuoteDialog } from "#/components/contact-actions";
-import { FreelanceStatusBadge } from "#/components/freelance-status-badge";
 import { IconLinkedIn } from "#/components/icons/linkedin";
 import { OrbitAvatar } from "#/components/orbit-avatar";
 import { ThemeToggle } from "#/components/theme-toggle";
@@ -45,20 +48,26 @@ const WORKS_SHOWN = SHOWCASE.flatMap((label) => {
 	return work ? [work] : [];
 });
 
-/** Pastilles « ce que je fais », au style des pastilles du hero de l'accueil */
+/** Prestations, en pastilles au style du hero de l'accueil */
 const SERVICES = [
-	{ icon: Store, label: "Sites vitrines" },
-	{ icon: UtensilsCrossed, label: "Restaurants et salons" },
+	{ icon: Globe, label: "Site vitrine" },
+	{ icon: Search, label: "SEO / GEO" },
+	{ icon: ShoppingCart, label: "E-commerce" },
+	{ icon: RefreshCw, label: "Refonte de site web" },
 	{ icon: CalendarDays, label: "Prise de RDV en ligne" },
-	{ icon: Code2, label: "React / Node.js" },
+	{ icon: MapPin, label: "Fiche Google Business" },
+	{ icon: Code2, label: "Application web sur mesure" },
+	{ icon: Wrench, label: "Maintenance" },
 ];
 
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const PILL =
-	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors active:scale-[0.98]";
+	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98]";
+// Boutons pleins et contrastés : rouge (appel), bleu nuit (RDV), blanc (contact)
 const PILL_PRIMARY = `${PILL} bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]`;
-const PILL_OUTLINE = `${PILL} border border-[#253c59]/25 hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10`;
+const PILL_NAVY = `${PILL} bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:bg-white dark:hover:bg-[#e8eef5]`;
+const PILL_LIGHT = `${PILL} border-2 border-[#253c59]/20 bg-white hover:bg-[#faf5ec] dark:border-white/25 dark:bg-transparent dark:hover:bg-white/10`;
 const EYEBROW =
 	"text-sm font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]";
 
@@ -103,7 +112,6 @@ function CartePage() {
 								className="relative lg:size-64!"
 							/>
 						</div>
-						<FreelanceStatusBadge />
 						<h1 className="flex flex-col gap-3">
 							<span className={EYEBROW}>
 								{siteConfig.name} · Développeur web freelance à {local.city}
@@ -129,7 +137,7 @@ function CartePage() {
 							onClick={() => track("appeler")}
 							className={PILL_PRIMARY}
 						>
-							<Phone aria-hidden="true" className="size-4 text-white" />
+							<Phone aria-hidden="true" className="size-5 text-white" />
 							<span className="text-white">Appeler · {phone.display}</span>
 						</a>
 						{bookingUrl && (
@@ -138,22 +146,24 @@ function CartePage() {
 								target="_blank"
 								rel="noopener noreferrer"
 								onClick={(event) => openBooking(event, SOURCE)}
-								className={PILL_OUTLINE}
+								className={PILL_NAVY}
 							>
 								<CalendarDays
 									aria-hidden="true"
-									className={cn("size-4", STRONG)}
+									className="size-5 text-white dark:text-[#253c59]"
 								/>
-								<span className={STRONG}>Discutons de votre projet</span>
+								<span className="text-white dark:text-[#253c59]">
+									Prendre rendez-vous
+								</span>
 							</a>
 						)}
 						<a
 							href="/gaetan-boyron.vcf"
 							download="gaetan-boyron.vcf"
 							onClick={() => track("enregistrer_contact")}
-							className={PILL_OUTLINE}
+							className={PILL_LIGHT}
 						>
-							<UserPlus aria-hidden="true" className={cn("size-4", STRONG)} />
+							<UserPlus aria-hidden="true" className={cn("size-5", STRONG)} />
 							<span className={STRONG}>Enregistrer mon contact</span>
 						</a>
 						<div className="mt-1 flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
@@ -204,9 +214,9 @@ function CartePage() {
 				</div>
 
 				<div className="flex flex-col gap-5">
-					{/* Ce que je fais */}
+					{/* Prestations */}
 					<BentoCard className="p-6">
-						<h2 className={EYEBROW}>Ce que je fais</h2>
+						<h2 className={EYEBROW}>Mes prestations</h2>
 						<ul className="mt-4 flex flex-wrap gap-2">
 							{SERVICES.map(({ icon: Icon, label }) => (
 								<li
