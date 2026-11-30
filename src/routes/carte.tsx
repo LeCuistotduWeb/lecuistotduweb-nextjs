@@ -62,8 +62,8 @@ const SERVICES = [
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const PILL =
-	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98]";
-// Boutons pleins et contrastés : rouge (appel), bleu nuit (RDV), blanc (contact)
+	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98] lg:w-auto lg:flex-auto lg:whitespace-nowrap lg:px-4 lg:py-3 lg:text-base";
+// Boutons pleins et contrastés : rouge (appel), bleu nuit (RDV), blanc (devis, e-mail)
 const PILL_PRIMARY = `${PILL} bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]`;
 const PILL_NAVY = `${PILL} bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:bg-white dark:hover:bg-[#e8eef5]`;
 const PILL_LIGHT = `${PILL} border-2 border-[#253c59]/20 bg-white hover:bg-[#faf5ec] dark:border-white/25 dark:bg-transparent dark:hover:bg-white/10`;
@@ -95,7 +95,7 @@ function CartePage() {
 
 	return (
 		<main className="min-h-svh px-4 pt-8 pb-24 lg:px-8">
-			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 lg:py-8">
+			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
 				<div className="flex flex-col gap-5 lg:gap-8">
 					{/* Identité, comme le hero de l'accueil */}
 					<header className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
@@ -135,57 +135,41 @@ function CartePage() {
 					</header>
 
 					{/* Actions principales */}
-					<section
-						aria-label="Me contacter"
-						className="flex flex-col gap-3 lg:max-w-md"
-					>
-						<a
-							href={`tel:${phone.e164}`}
-							onClick={() => track("appeler")}
-							className={PILL_PRIMARY}
-						>
-							<Phone aria-hidden="true" className="size-5 text-white" />
-							<span className="text-white">Appeler · {phone.display}</span>
-						</a>
-						{bookingUrl && (
+					<section aria-label="Me contacter" className="flex flex-col gap-4">
+						<div className="flex flex-col gap-3 lg:flex-row lg:flex-nowrap lg:gap-2">
 							<a
-								href={bookingUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								onClick={(event) => openBooking(event, SOURCE)}
-								className={PILL_NAVY}
+								href={`tel:${phone.e164}`}
+								onClick={() => track("appeler")}
+								className={PILL_PRIMARY}
 							>
-								<CalendarDays
-									aria-hidden="true"
-									className="size-5 text-white dark:text-[#253c59]"
-								/>
-								<span className="text-white dark:text-[#253c59]">
-									Prendre rendez-vous
+								<Phone aria-hidden="true" className="size-5 text-white" />
+								<span className="text-white lg:hidden">
+									Appeler · {phone.display}
+								</span>
+								<span className="hidden text-white lg:inline">
+									{phone.display}
 								</span>
 							</a>
-						)}
-						<a
-							href="/gaetan-boyron.vcf"
-							download="gaetan-boyron.vcf"
-							onClick={() => track("enregistrer_contact")}
-							className={PILL_LIGHT}
-						>
-							<UserPlus aria-hidden="true" className={cn("size-5", STRONG)} />
-							<span className={STRONG}>Enregistrer mon contact</span>
-						</a>
-						<div className="mt-1 flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
-							<a
-								href={`mailto:${email}`}
-								onClick={() => track("email")}
-								className="inline-flex items-center gap-1.5"
-							>
-								<Mail aria-hidden="true" className={cn("size-4", TEXT)} />
-								<span
-									className={cn("underline-offset-4 hover:underline", TEXT)}
+							{bookingUrl && (
+								<a
+									href={bookingUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									onClick={(event) => openBooking(event, SOURCE)}
+									className={PILL_NAVY}
 								>
-									E-mail
-								</span>
-							</a>
+									<CalendarDays
+										aria-hidden="true"
+										className="size-5 text-white dark:text-[#253c59]"
+									/>
+									<span className="text-white lg:hidden dark:text-[#253c59]">
+										Prendre rendez-vous
+									</span>
+									<span className="hidden text-white lg:inline dark:text-[#253c59]">
+										Rendez-vous
+									</span>
+								</a>
+							)}
 							<button
 								type="button"
 								aria-haspopup="dialog"
@@ -193,15 +177,40 @@ function CartePage() {
 									setQuoteOpen(true);
 									track("devis");
 								}}
-								className="inline-flex cursor-pointer items-center gap-1.5"
+								className={cn(PILL_LIGHT, "cursor-pointer")}
 							>
-								<FileText aria-hidden="true" className={cn("size-4", TEXT)} />
+								<FileText aria-hidden="true" className={cn("size-5", STRONG)} />
+								<span className={cn("lg:hidden", STRONG)}>
+									Demander un devis
+								</span>
+								<span className={cn("hidden lg:inline", STRONG)}>Devis</span>
+							</button>
+							<a
+								href={`mailto:${email}`}
+								onClick={() => track("email")}
+								className={PILL_LIGHT}
+							>
+								<Mail aria-hidden="true" className={cn("size-5", STRONG)} />
+								<span className={cn("lg:hidden", STRONG)}>
+									Envoyer un e-mail
+								</span>
+								<span className={cn("hidden lg:inline", STRONG)}>E-mail</span>
+							</a>
+						</div>
+						<div className="flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
+							<a
+								href="/gaetan-boyron.vcf"
+								download="gaetan-boyron.vcf"
+								onClick={() => track("enregistrer_contact")}
+								className="inline-flex items-center gap-1.5"
+							>
+								<UserPlus aria-hidden="true" className={cn("size-4", TEXT)} />
 								<span
 									className={cn("underline-offset-4 hover:underline", TEXT)}
 								>
-									Devis
+									Enregistrer mon contact
 								</span>
-							</button>
+							</a>
 							<a
 								href={siteConfig.social.linkedin}
 								target="_blank"
