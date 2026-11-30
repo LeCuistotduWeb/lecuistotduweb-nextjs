@@ -62,7 +62,7 @@ const SERVICES = [
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const PILL =
-	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98] lg:w-auto lg:flex-auto lg:whitespace-nowrap lg:px-4 lg:py-3 lg:text-base";
+	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98] lg:whitespace-nowrap lg:px-4 lg:py-3 lg:text-base";
 // Boutons pleins et contrastés : rouge (appel), bleu nuit (RDV), blanc (devis, e-mail)
 const PILL_PRIMARY = `${PILL} bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]`;
 const PILL_NAVY = `${PILL} bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:bg-white dark:hover:bg-[#e8eef5]`;
@@ -136,19 +136,14 @@ function CartePage() {
 
 					{/* Actions principales */}
 					<section aria-label="Me contacter" className="flex flex-col gap-4">
-						<div className="flex flex-col gap-3 lg:flex-row lg:flex-nowrap lg:gap-2">
+						<div className="flex flex-col gap-3 lg:grid lg:grid-cols-2">
 							<a
 								href={`tel:${phone.e164}`}
 								onClick={() => track("appeler")}
 								className={PILL_PRIMARY}
 							>
 								<Phone aria-hidden="true" className="size-5 text-white" />
-								<span className="text-white lg:hidden">
-									Appeler · {phone.display}
-								</span>
-								<span className="hidden text-white lg:inline">
-									{phone.display}
-								</span>
+								<span className="text-white">Appeler · {phone.display}</span>
 							</a>
 							{bookingUrl && (
 								<a
@@ -162,11 +157,8 @@ function CartePage() {
 										aria-hidden="true"
 										className="size-5 text-white dark:text-[#253c59]"
 									/>
-									<span className="text-white lg:hidden dark:text-[#253c59]">
+									<span className="text-white dark:text-[#253c59]">
 										Prendre rendez-vous
-									</span>
-									<span className="hidden text-white lg:inline dark:text-[#253c59]">
-										Rendez-vous
 									</span>
 								</a>
 							)}
@@ -180,10 +172,7 @@ function CartePage() {
 								className={cn(PILL_LIGHT, "cursor-pointer")}
 							>
 								<FileText aria-hidden="true" className={cn("size-5", STRONG)} />
-								<span className={cn("lg:hidden", STRONG)}>
-									Demander un devis
-								</span>
-								<span className={cn("hidden lg:inline", STRONG)}>Devis</span>
+								<span className={STRONG}>Demander votre devis</span>
 							</button>
 							<a
 								href={`mailto:${email}`}
@@ -191,10 +180,7 @@ function CartePage() {
 								className={PILL_LIGHT}
 							>
 								<Mail aria-hidden="true" className={cn("size-5", STRONG)} />
-								<span className={cn("lg:hidden", STRONG)}>
-									Envoyer un e-mail
-								</span>
-								<span className={cn("hidden lg:inline", STRONG)}>E-mail</span>
+								<span className={STRONG}>Envoyer un e-mail</span>
 							</a>
 						</div>
 						<div className="flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
