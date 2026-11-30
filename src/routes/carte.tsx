@@ -112,19 +112,27 @@ function CartePage() {
 								className="relative lg:size-64!"
 							/>
 						</div>
-						<h1 className="flex flex-col gap-3">
-							<span className={EYEBROW}>
-								{siteConfig.name} · Développeur web freelance à {local.city}
-							</span>
-							<span
+						<div className="flex flex-col gap-3">
+							<h1
 								className={cn(
-									"display-title text-4xl font-bold leading-[1.05] text-balance lg:text-6xl",
+									"display-title text-5xl font-bold leading-[1.05] text-balance lg:text-7xl",
 									STRONG,
 								)}
 							>
-								Du web fait maison, servi avec soin.
-							</span>
-						</h1>
+								{siteConfig.name}
+							</h1>
+							<p className={EYEBROW}>
+								Développeur web freelance à {local.city}
+							</p>
+							<p
+								className={cn(
+									"text-2xl font-semibold leading-snug text-balance lg:text-3xl",
+									STRONG,
+								)}
+							>
+								Votre projet web, cuisiné sur mesure.
+							</p>
+						</div>
 					</header>
 
 					{/* Actions principales */}
