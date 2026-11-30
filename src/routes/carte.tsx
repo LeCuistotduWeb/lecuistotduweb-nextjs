@@ -97,8 +97,8 @@ function CartePage() {
 
 	return (
 		<main className="min-h-svh px-4 pt-8 pb-24 lg:px-8">
-			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
-				<div className="flex flex-col gap-5 lg:gap-8">
+			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+				<div className="flex flex-col gap-5 lg:gap-6">
 					{/* Identité, comme le hero de l'accueil */}
 					<header className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
 						<div className="relative">
@@ -110,13 +110,13 @@ function CartePage() {
 								size={200}
 								text="LE CUISTOT DU WEB"
 								repeat={2}
-								className="relative lg:size-64!"
+								className="relative lg:size-52!"
 							/>
 						</div>
 						<div className="flex flex-col gap-3">
 							<h1
 								className={cn(
-									"display-title text-5xl font-bold leading-[1.05] text-balance lg:text-7xl",
+									"display-title text-5xl font-bold leading-[1.05] text-balance lg:text-6xl",
 									STRONG,
 								)}
 							>
@@ -135,6 +135,18 @@ function CartePage() {
 							</p>
 						</div>
 					</header>
+
+					{/* Offre d'accroche (sans prix) : les boutons RDV et Devis suivent */}
+					<BentoCard className="px-5 py-4 text-center lg:text-left">
+						<p className={cn(EYEBROW, "text-xs")}>Offert</p>
+						<p className={cn("mt-1.5 text-base leading-relaxed", STRONG)}>
+							<strong className="font-semibold">Premier échange offert</strong>{" "}
+							<span className={TEXT}>
+								: je regarde votre site et votre fiche Google, et je vous dis ce
+								qui peut être amélioré.
+							</span>
+						</p>
+					</BentoCard>
 
 					{/* Actions principales */}
 					<section aria-label="Me contacter" className="flex flex-col gap-4">
