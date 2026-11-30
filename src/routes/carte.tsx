@@ -54,7 +54,6 @@ const SERVICES = [
 	{ icon: Search, label: "SEO / GEO" },
 	{ icon: ShoppingCart, label: "E-commerce" },
 	{ icon: RefreshCw, label: "Refonte de site web" },
-	{ icon: CalendarDays, label: "Prise de RDV en ligne" },
 	{ icon: MapPin, label: "Fiche Google Business" },
 	{ icon: Code2, label: "Application web sur mesure" },
 	{ icon: Wrench, label: "Maintenance" },
