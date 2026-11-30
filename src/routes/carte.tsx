@@ -90,6 +90,10 @@ function CartePage() {
 	const [quoteOpen, setQuoteOpen] = useState(false);
 	const { phone, local } = siteConfig;
 	const track = (action: string) => trackEvent(`carte_${action}`);
+	// Événement GA4 recommandé, à marquer comme événement clé : chaque prise de
+	// contact venue d'une carte de visite (voir docs/A-CONFIGURER.md)
+	const lead = (method: string) =>
+		trackEvent("generate_lead", { method, source: SOURCE });
 
 	return (
 		<main className="min-h-svh px-4 pt-8 pb-24 lg:px-8">
@@ -137,7 +141,10 @@ function CartePage() {
 						<div className="flex flex-col gap-3 lg:grid lg:grid-cols-2">
 							<a
 								href={`tel:${phone.e164}`}
-								onClick={() => track("appeler")}
+								onClick={() => {
+									track("appeler");
+									lead("appel");
+								}}
 								className={PILL_BLUE}
 							>
 								<Phone aria-hidden="true" className="size-5 text-white" />
@@ -148,7 +155,10 @@ function CartePage() {
 									href={bookingUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									onClick={(event) => openBooking(event, SOURCE)}
+									onClick={(event) => {
+										lead("rdv");
+										openBooking(event, SOURCE);
+									}}
 									className={PILL_WHITE}
 								>
 									<CalendarDays
@@ -164,6 +174,7 @@ function CartePage() {
 								onClick={() => {
 									setQuoteOpen(true);
 									track("devis");
+									lead("devis");
 								}}
 								className={cn(PILL_RED, "cursor-pointer lg:col-span-2")}
 							>
@@ -175,7 +186,10 @@ function CartePage() {
 							<a
 								href="/gaetan-boyron.vcf"
 								download="gaetan-boyron.vcf"
-								onClick={() => track("enregistrer_contact")}
+								onClick={() => {
+									track("enregistrer_contact");
+									lead("vcard");
+								}}
 								className="inline-flex items-center gap-1.5"
 							>
 								<UserPlus aria-hidden="true" className={cn("size-4", TEXT)} />
