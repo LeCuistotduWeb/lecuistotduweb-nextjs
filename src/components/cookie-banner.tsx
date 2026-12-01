@@ -59,7 +59,7 @@ export function CookieBanner() {
 		<section
 			aria-labelledby="cookie-banner-title"
 			className={cn(
-				"fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[24rem]",
+				"fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[24rem] print:hidden",
 				"rounded-3xl border border-[#d2c4a4] bg-[#faf5ec]/95 p-5 shadow-2xl shadow-[#253c59]/15 backdrop-blur-md dark:border-[#253c59] dark:bg-[#172231]/95 dark:shadow-black/40",
 				"transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
 				shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",

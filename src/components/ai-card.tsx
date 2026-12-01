@@ -19,7 +19,7 @@ export function AiCard({ className }: { className?: string }) {
 			{/* .ai-glow impose position: relative, d'où le conteneur fixe séparé */}
 			<div
 				className={cn(
-					"fixed right-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.25rem)] z-40 sm:right-6 sm:bottom-6",
+					"fixed right-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.25rem)] z-40 sm:right-6 sm:bottom-6 print:hidden",
 					className,
 				)}
 			>

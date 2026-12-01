@@ -5,6 +5,7 @@ import {
 	CalendarDays,
 	Code2,
 	FileText,
+	Gift,
 	Globe,
 	MapPin,
 	Phone,
@@ -33,6 +34,8 @@ import { cn } from "#/lib/utils";
 // visites viennent d'un scan (suivi GA via les utm_* du QR et les événements
 // « carte_* »). Le QR code reste valable à vie : on modifie la page, pas les
 // cartes.
+// Style du flyer (comme l'accueil) mais sans composant Reveal : la page
+// s'affiche d'un bloc, sans animation.
 
 const PATH = "/carte";
 const SOURCE = "carte";
@@ -57,16 +60,32 @@ const SERVICES = [
 	{ icon: Wrench, label: "Maintenance / Hébergement" },
 ];
 
-const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
-const STRONG = "text-[#253c59] dark:text-white";
+const TEXT = "text-[#253c59]/75 dark:text-[#f7ebd3]/75";
+const STRONG = "text-[#253c59] dark:text-[#f7ebd3]";
 const PILL =
-	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-semibold transition-colors active:scale-[0.98] lg:whitespace-nowrap lg:px-4 lg:py-3 lg:text-base";
-// Boutons pleins dans l'ordre bleu, blanc, rouge : appel, RDV, devis
-const PILL_BLUE = `${PILL} border-2 border-transparent bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:border-white/25`;
-const PILL_WHITE = `${PILL} border-2 border-[#253c59]/20 bg-white shadow-lg shadow-[#253c59]/10 hover:bg-[#f3f6fa] dark:border-white`;
-const PILL_RED = `${PILL} border-2 border-transparent bg-[#f2b45a] shadow-lg shadow-[#e3a13f]/30 hover:bg-[#e9a440]`;
-const EYEBROW =
-	"text-sm font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
+	"inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-bold transition-[background-color,translate,box-shadow] active:translate-y-1 lg:whitespace-nowrap lg:px-4 lg:py-3 lg:text-base";
+// Trois boutons pleins à ombre franche, comme le hero : appel, RDV, devis
+const PILL_BLUE = `${PILL} bg-[#1b314a] shadow-[0_5px_0_#f2b45a] hover:bg-[#253c59] active:shadow-[0_1px_0_#f2b45a] dark:bg-[#132438]`;
+const PILL_WHITE = `${PILL} border-2 border-[#253c59] bg-white shadow-[0_5px_0_#253c59] hover:bg-[#faf5ec] active:shadow-[0_1px_0_#253c59] dark:border-[#f7ebd3] dark:shadow-[0_5px_0_#0d1a29]`;
+const PILL_YELLOW = `${PILL} bg-[#f2b45a] shadow-[0_5px_0_#253c59] hover:bg-[#f7c97f] active:shadow-[0_1px_0_#253c59] dark:shadow-[0_5px_0_#0d1a29]`;
+const KICKER =
+	"flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
+
+/** Sur-titre numéroté « 01 —— Mes prestations », comme les sections du site */
+function CardTitle({ number, children }: { number: string; children: string }) {
+	return (
+		<h2 className={KICKER}>
+			<span
+				aria-hidden="true"
+				className="tabular-nums text-[#c98a2e] dark:text-[#f2b45a]"
+			>
+				{number}
+			</span>
+			<span aria-hidden="true" className="h-px w-6 bg-current opacity-50" />
+			{children}
+		</h2>
+	);
+}
 
 export const Route = createFileRoute("/carte")({
 	head: () => ({
@@ -97,15 +116,19 @@ function CartePage() {
 
 	return (
 		<main className="min-h-svh px-4 pt-8 pb-24 lg:px-8">
-			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+			<div className="mx-auto grid w-full max-w-md gap-5 lg:max-w-6xl lg:grid-cols-2 lg:items-center lg:gap-16">
 				<div className="flex flex-col gap-5 lg:gap-6">
 					{/* Identité, comme le hero de l'accueil */}
-					<header className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
+					<header className="relative flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
+						<div
+							aria-hidden="true"
+							className="pointer-events-none absolute inset-0"
+						>
+							<span className="absolute top-2 left-[6%] size-5 rounded-full border-2 border-[#253c59]/30 lg:top-24 lg:left-[44%] dark:border-[#f7ebd3]/40" />
+							<span className="absolute top-6 right-[10%] size-3 rounded-full bg-[#f2b45a] lg:right-[38%]" />
+							<span className="absolute top-36 right-[4%] size-8 rounded-full border-[3px] border-[#f2b45a] lg:right-[30%]" />
+						</div>
 						<div className="relative">
-							<div
-								aria-hidden="true"
-								className="absolute top-1/2 left-1/2 size-[110%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#e3a13f33,transparent_65%)] blur-2xl"
-							/>
 							<OrbitAvatar
 								size={200}
 								text="LE CUISTOT DU WEB"
@@ -113,44 +136,54 @@ function CartePage() {
 								className="relative lg:size-52!"
 							/>
 						</div>
-						<div className="flex flex-col gap-3">
+						<div className="flex flex-col items-center gap-3 lg:items-start">
+							<p className={KICKER}>
+								Développeur web indépendant à {local.city}
+							</p>
 							<h1
 								className={cn(
-									"display-title text-5xl font-bold leading-[1.05] text-balance lg:text-6xl",
+									"display-title text-5xl font-bold leading-[1.02] text-balance lg:text-6xl",
 									STRONG,
 								)}
 							>
 								{siteConfig.name}
 							</h1>
-							<p className={EYEBROW}>
-								Développeur web indépendant à {local.city}
+							<p className="display-title flex flex-col text-2xl font-bold leading-tight sm:text-3xl">
+								<span className={STRONG}>Votre projet web,</span>
+								<span className="text-[#a86d1a] dark:text-[#f2b45a]">
+									cuisiné sur mesure.
+								</span>
 							</p>
-							<p
-								className={cn(
-									"whitespace-nowrap text-lg font-semibold leading-snug sm:text-2xl",
-									STRONG,
-								)}
-							>
-								Votre projet web, cuisiné sur mesure.
-							</p>
+							<span
+								aria-hidden="true"
+								className="h-1.5 w-16 rounded-full bg-[#f2b45a] md:w-20"
+							/>
 						</div>
 					</header>
 
 					{/* Offre d'accroche (sans prix) : les boutons RDV et Devis suivent */}
-					<BentoCard className="px-5 py-4 text-center lg:text-left">
-						<p className={cn(EYEBROW, "text-xs")}>Offert</p>
-						<p className={cn("mt-1.5 text-base leading-relaxed", STRONG)}>
-							<strong className="font-semibold">Premier échange offert</strong>{" "}
+					<BentoCard
+						accent
+						className="flex items-start gap-4 px-5 py-4 text-left"
+					>
+						<span
+							aria-hidden="true"
+							className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#253c59] dark:bg-[#f2b45a]"
+						>
+							<Gift className="size-5 text-[#f2b45a] dark:text-[#1b314a]" />
+						</span>
+						<p className={cn("text-base leading-relaxed", STRONG)}>
+							<strong className="font-bold">Premier échange offert :</strong>{" "}
 							<span className={TEXT}>
-								: je regarde votre site et votre fiche Google, et je vous dis ce
+								<br className="sm:hidden" />je regarde votre site et votre fiche Google, et je vous dis ce
 								qui peut être amélioré.
 							</span>
 						</p>
 					</BentoCard>
 
 					{/* Actions principales */}
-					<section aria-label="Me contacter" className="flex flex-col gap-4">
-						<div className="flex flex-col gap-3 lg:grid lg:grid-cols-2">
+					<section aria-label="Me contacter" className="flex flex-col gap-5">
+						<div className="flex flex-col gap-4 lg:grid lg:grid-cols-2">
 							<a
 								href={`tel:${phone.e164}`}
 								onClick={() => {
@@ -159,8 +192,10 @@ function CartePage() {
 								}}
 								className={PILL_BLUE}
 							>
-								<Phone aria-hidden="true" className="size-5 text-white" />
-								<span className="text-white">Appeler · {phone.display}</span>
+								<Phone aria-hidden="true" className="size-5 text-[#f2b45a]" />
+								<span className="text-[#f7ebd3]">
+									Appeler · {phone.display}
+								</span>
 							</a>
 							{bookingUrl && (
 								<a
@@ -188,7 +223,7 @@ function CartePage() {
 									track("devis");
 									lead("devis");
 								}}
-								className={cn(PILL_RED, "cursor-pointer lg:col-span-2")}
+								className={cn(PILL_YELLOW, "cursor-pointer lg:col-span-2")}
 							>
 								<FileText
 									aria-hidden="true"
@@ -220,27 +255,32 @@ function CartePage() {
 
 				<div className="flex flex-col gap-5">
 					{/* Prestations */}
-					<BentoCard className="p-6 lg:p-5">
-						<h2 className={EYEBROW}>Mes prestations</h2>
-						<ul className="mt-4 grid grid-cols-1 gap-2 lg:grid-cols-2">
+					<div className="rounded-2xl bg-white p-6 shadow-[6px_8px_0_#253c59] lg:p-6 dark:bg-[#253c59] dark:shadow-[6px_8px_0_#132438]">
+						<CardTitle number="01">Mes prestations</CardTitle>
+						<ul className="mt-5 grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2">
 							{SERVICES.map(({ icon: Icon, label }) => (
 								<li
 									key={label}
-									className="flex w-full items-center gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/90 px-4 py-2 text-sm font-semibold text-[#253c59] dark:border-[#253c59] dark:bg-[#172231]/90 dark:text-white lg:gap-1.5 lg:whitespace-nowrap lg:px-2.5 lg:text-[13px] lg:last:odd:col-span-2"
+									className={cn(
+										"flex items-center gap-2.5 text-[15px] font-semibold sm:last:odd:col-span-2 lg:text-sm xl:text-[15px]",
+										STRONG,
+									)}
 								>
-									<Icon
+									<span
 										aria-hidden="true"
-										className="size-4 shrink-0 text-[#e3a13f]"
-									/>
+										className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#253c59] dark:bg-[#f2b45a]"
+									>
+										<Icon className="size-4 text-[#f2b45a] dark:text-[#1b314a]" />
+									</span>
 									{label}
 								</li>
 							))}
 						</ul>
-					</BentoCard>
+					</div>
 
 					{/* Réalisations */}
-					<BentoCard className="p-6">
-						<h2 className={EYEBROW}>Quelques réalisations</h2>
+					<BentoCard accent className="p-6">
+						<CardTitle number="02">Quelques réalisations</CardTitle>
 						<ul className="mt-4 flex flex-col gap-4">
 							{WORKS_SHOWN.map((work) => {
 								const href = work.details.url ?? "/realisations";
@@ -264,7 +304,7 @@ function CartePage() {
 												width={112}
 												height={70}
 												loading="lazy"
-												className="h-[70px] w-28 shrink-0 rounded-xl object-cover"
+												className="h-[70px] w-28 shrink-0 rounded-xl object-cover shadow-[3px_4px_0_#253c59] dark:shadow-[3px_4px_0_#0d1a29]"
 											/>
 											<span className="flex min-w-0 flex-col">
 												<span
@@ -293,7 +333,7 @@ function CartePage() {
 							onClick={() => track("toutes_realisations")}
 							className="group/link mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
 						>
-							<span className="text-[#4a6a8a] underline-offset-4 group-hover/link:text-[#253c59] group-hover/link:underline dark:text-[#a1adbc] dark:group-hover/link:text-white">
+							<span className="text-[#253c59] underline-offset-4 group-hover/link:underline dark:text-[#f7ebd3]">
 								Voir toutes les réalisations
 							</span>
 							<ArrowRight
@@ -318,7 +358,7 @@ function CartePage() {
 							>
 								<Star
 									aria-hidden="true"
-									className="size-4 text-[#e3a13f]"
+									className="size-4 text-[#f2b45a]"
 									fill="currentColor"
 								/>
 								<span className={cn("underline underline-offset-4", TEXT)}>

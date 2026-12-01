@@ -698,6 +698,11 @@ html::after {
 
 /* Impression (page /cv → PDF au texte sélectionnable) : on retire le fond
    animé et on force un fond blanc pour un rendu sobre et lisible par les ATS. */
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
 @media print {
   canvas {
     display: none !important;

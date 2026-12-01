@@ -20,10 +20,10 @@ import {
 import { cn } from "#/lib/utils";
 import { BentoCard } from "./bento-card";
 import { ContactButtons } from "./contact-actions";
-import { FreelanceStatusBadge } from "./freelance-status-badge";
+import { Confetti, FlyerCta, SectionHeading, SHADOW_CARD } from "./flyer";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
-// Page Profil : la vraie photo de Gaëtan, ses valeurs et ses passions (pas un
+// Page À propos : la vraie photo de Gaëtan, ses valeurs et ses passions (pas un
 // CV : ni clients ni stack détaillée), dans le style du flyer (bandeau bleu
 // nuit, titres empilés crème / jaune, cartes numérotées à liseré jaune).
 
@@ -129,46 +129,6 @@ const PASSIONS: Item[] = [
 	},
 ];
 
-/** Sur-titre numéroté + titre + trait jaune, comme les sections de l'accueil */
-function SectionTitle({
-	number,
-	kicker,
-	title,
-	id,
-}: {
-	number: string;
-	kicker: string;
-	title: string;
-	id: string;
-}) {
-	return (
-		<div className="flex flex-col gap-3">
-			<Reveal
-				as="p"
-				variant="fade"
-				className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]"
-			>
-				<span className="tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
-					{number}
-				</span>
-				<span aria-hidden="true" className="h-px w-6 bg-current opacity-50" />
-				{kicker}
-			</Reveal>
-			<RevealWords
-				as="h2"
-				id={id}
-				text={title}
-				delay={100}
-				className="display-title max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance text-[#253c59] md:text-5xl dark:text-[#f7ebd3]"
-			/>
-			<span
-				aria-hidden="true"
-				className="h-1.5 w-16 rounded-full bg-[#f2b45a] md:w-20"
-			/>
-		</div>
-	);
-}
-
 /** Photo ronde dans l'anneau jaune, avec l'avatar illustré en médaillon */
 function Portrait() {
 	return (
@@ -224,7 +184,7 @@ export function ProfilePage() {
 								delay={100}
 								className="text-sm font-bold uppercase tracking-widest text-[#8c5a12] md:text-base dark:text-[#f2b45a]"
 							>
-								Profil · {local.businessName}
+								À propos · {local.businessName}
 							</Reveal>
 							<span className="display-title flex flex-col font-bold leading-[1.04] text-balance">
 								<RevealWords
@@ -294,7 +254,7 @@ export function ProfilePage() {
 					aria-labelledby="valeurs-title"
 					className="flex flex-col gap-10 pt-20 md:pt-28"
 				>
-					<SectionTitle
+					<SectionHeading
 						number="01"
 						kicker="Mes valeurs"
 						id="valeurs-title"
@@ -346,42 +306,13 @@ export function ProfilePage() {
 					aria-labelledby="passions-title"
 					className="relative isolate flex flex-col gap-10 pt-20 md:pt-28"
 				>
-					{/* Anneaux décoratifs discrets, sans fond de section */}
-					<div
-						aria-hidden="true"
-						className="pointer-events-none absolute inset-0 -z-10"
-					>
-						<span className="absolute top-14 right-[6%] size-10 rounded-full border-[3px] border-[#f2b45a]/70" />
-						<span className="absolute top-28 right-[14%] size-3 rounded-full bg-[#f2b45a]/80" />
-						<span className="absolute bottom-6 left-[2%] size-6 rounded-full border-2 border-[#253c59]/25 dark:border-[#f7ebd3]/30" />
-					</div>
-					<div className="flex flex-col gap-3">
-						<Reveal
-							as="p"
-							variant="fade"
-							className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]"
-						>
-							<span className="tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
-								02
-							</span>
-							<span
-								aria-hidden="true"
-								className="h-px w-6 bg-current opacity-50"
-							/>
-							Mes passions
-						</Reveal>
-						<h2
-							id="passions-title"
-							className="display-title flex max-w-3xl flex-col text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl"
-						>
-							<span className="text-[#253c59] dark:text-[#f7ebd3]">
-								Ce qui m'anime,
-							</span>
-							<span className="text-[#a86d1a] dark:text-[#f2b45a]">
-								dans le code et en dehors.
-							</span>
-						</h2>
-					</div>
+					<Confetti />
+					<SectionHeading
+						number="02"
+						kicker="Mes passions"
+						id="passions-title"
+						title={["Ce qui m'anime,", "dans le code et en dehors."]}
+					/>
 					<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{PASSIONS.map(({ icon: Icon, title, text }, index) => (
 							<Reveal
@@ -391,7 +322,9 @@ export function ProfilePage() {
 								delay={(index % 3) * 140}
 								className="*:h-full"
 							>
-								<div className="flex flex-col gap-3 rounded-2xl bg-white p-6 shadow-[6px_8px_0_#253c59] md:p-7 dark:bg-[#253c59] dark:shadow-[6px_8px_0_#132438]">
+								<div
+									className={cn("flex flex-col gap-3 p-6 md:p-7", SHADOW_CARD)}
+								>
 									<div className="flex items-center gap-3">
 										<span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#253c59] dark:bg-[#f2b45a]">
 											<Icon
@@ -412,43 +345,13 @@ export function ProfilePage() {
 					</ul>
 				</section>
 
-				<Reveal variant="scale" className="mt-20 md:mt-28">
-					<section
-						aria-labelledby="profil-cta-title"
-						className="relative isolate overflow-hidden rounded-3xl border-l-[6px] border-[#f2b45a] bg-white p-8 shadow-[0_10px_30px_-18px_rgba(37,60,89,0.35)] md:p-14 dark:bg-[#253c59]"
-					>
-						<span
-							aria-hidden="true"
-							className="absolute -right-24 -bottom-32 -z-10 size-96 rounded-full bg-[#f7ebd3] dark:bg-[#1b314a]"
-						/>
-						<span
-							aria-hidden="true"
-							className="absolute top-8 right-10 size-9 rounded-full border-[3px] border-[#f2b45a]"
-						/>
-						<span
-							aria-hidden="true"
-							className="absolute right-28 bottom-12 size-3 rounded-full bg-[#f2b45a]"
-						/>
-						<div className="flex flex-col gap-6">
-							<h2
-								id="profil-cta-title"
-								className="display-title flex flex-col text-4xl font-bold leading-[1.05] md:text-6xl"
-							>
-								<span className="text-[#253c59] dark:text-[#f7ebd3]">
-									Vous avez un projet ?
-								</span>
-								<span className="text-[#a86d1a] dark:text-[#f2b45a]">
-									Parlons-en ensemble.
-								</span>
-							</h2>
-							<p className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/85">
-								Un premier échange gratuit et sans engagement, pour définir
-								ensemble comment mener à bien votre projet.
-							</p>
-							<ContactButtons source="/profil" />
-						</div>
-					</section>
-				</Reveal>
+				<FlyerCta
+					id="profil-cta-title"
+					title={["Vous avez un projet ?", "Parlons-en ensemble."]}
+					text="Un premier échange gratuit et sans engagement, pour définir ensemble comment mener à bien votre projet."
+				>
+					<ContactButtons source="/a-propos" />
+				</FlyerCta>
 			</main>
 
 			<LocalFooter className="max-w-7xl" />

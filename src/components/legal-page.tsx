@@ -2,21 +2,19 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { siteConfig } from "#/config";
 import {
 	Reveal,
-	RevealWords,
 	useStartScrollAnimations,
 } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
+import { Bar, Kicker, StackedTitle } from "./flyer";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
 // Gabarit des pages légales (mentions légales, confidentialité) : même DA
 // éditoriale que les pages locales, mais sobre et lisible. Sommaire collant à
 // gauche sur grand écran, sections séparées par des filets.
 
-const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
-const STRONG_TEXT = "text-[#253c59] dark:text-white";
-const EYEBROW =
-	"text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
-const RULE = "border-t border-[#d2c4a4] dark:border-[#253c59]";
+const TEXT = "text-[#253c59]/80 dark:text-[#f7ebd3]/75";
+const STRONG_TEXT = "text-[#253c59] dark:text-[#f7ebd3]";
+const RULE = "border-t border-[#253c59]/12 dark:border-[#f7ebd3]/12";
 
 export type LegalSection = { id: string; title: string; content: ReactNode };
 
@@ -49,7 +47,7 @@ export function Facts({ items }: { items: [string, ReactNode][] }) {
 		<dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
 			{items.map(([label, value]) => (
 				<div key={label} className="contents">
-					<dt className="text-sm font-semibold uppercase tracking-wide text-[#93a8be] dark:text-[#7a8fa0] sm:pt-0.5">
+					<dt className="text-sm font-semibold uppercase tracking-wide text-[#253c59]/55 dark:text-[#f7ebd3]/55 sm:pt-0.5">
 						{label}
 					</dt>
 					<dd className={`-mt-2 sm:mt-0 ${STRONG_TEXT}`}>{value}</dd>
@@ -75,17 +73,15 @@ export function LegalPage({
 		<div className="flex min-h-dvh flex-col">
 			<SiteHeader className="max-w-7xl" />
 			<main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24">
-				<header className="flex flex-col gap-5 pt-10 pb-14 md:pt-16 md:pb-20">
-					<Reveal instant as="p" variant="fade" className={EYEBROW}>
-						{eyebrow}
-					</Reveal>
-					<RevealWords
-						instant
+				<header className="flex flex-col gap-4 pt-10 pb-14 md:pt-20 md:pb-20">
+					<Kicker instant>{eyebrow}</Kicker>
+					<StackedTitle
 						as="h1"
-						text={title}
-						delay={100}
-						className={`display-title max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight text-balance md:text-7xl ${STRONG_TEXT}`}
+						instant
+						lines={[title]}
+						className="max-w-4xl text-5xl leading-[1.02] md:text-7xl"
 					/>
+					<Bar className="-mt-1" />
 					<Reveal
 						instant
 						as="div"
@@ -95,7 +91,7 @@ export function LegalPage({
 						{intro}
 					</Reveal>
 					<Reveal instant as="p" variant="fade" delay={350} className="text-sm">
-						<span className="text-[#93a8be] dark:text-[#7a8fa0]">
+						<span className="text-[#253c59]/55 dark:text-[#f7ebd3]/55">
 							Dernière mise à jour : {siteConfig.legal.updatedAt}
 						</span>
 					</Reveal>
@@ -122,18 +118,18 @@ export function LegalPage({
 							>
 								<h2
 									id={`${section.id}-title`}
-									className={`display-title flex items-baseline gap-4 text-2xl font-semibold leading-tight md:text-3xl ${STRONG_TEXT}`}
+									className={`display-title flex items-baseline gap-4 text-2xl font-bold leading-tight md:text-3xl ${STRONG_TEXT}`}
 								>
 									<span
 										aria-hidden="true"
-										className="font-sans text-sm font-semibold tabular-nums text-[#8c5a12] dark:text-[#f2b45a]"
+										className="text-xl font-bold tabular-nums text-[#c98a2e] md:text-2xl dark:text-[#f2b45a]"
 									>
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									{section.title}
 								</h2>
 								<div
-									className={`mt-5 flex flex-col gap-4 leading-relaxed [&_li]:pl-1 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5 [&_ul]:marker:text-[#e3a13f] ${TEXT}`}
+									className={`mt-5 flex flex-col gap-4 leading-relaxed [&_li]:pl-1 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5 [&_ul]:marker:text-[#c98a2e] ${TEXT}`}
 								>
 									{section.content}
 								</div>
@@ -192,11 +188,11 @@ function LegalToc({ sections }: { sections: LegalSection[] }) {
 
 	return (
 		<nav aria-label="Sommaire" className="hidden lg:block">
-			<div className="sticky top-8 border-l border-[#d2c4a4] dark:border-[#253c59]">
+			<div className="sticky top-8 border-l-2 border-[#253c59]/12 dark:border-[#f7ebd3]/15">
 				<span
 					aria-hidden="true"
 					className={cn(
-						"absolute -left-px w-0.5 rounded-full bg-[#e3a13f] transition-[translate,height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+						"absolute -left-px w-1 rounded-full bg-[#f2b45a] transition-[translate,height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
 						bar ? "opacity-100" : "opacity-0",
 					)}
 					style={{

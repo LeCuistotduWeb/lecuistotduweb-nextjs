@@ -11,10 +11,16 @@ import { ThemeToggle } from "./theme-toggle";
 // Habillage commun des pages : en-tête des pages autonomes (pages locales,
 // réalisations) et pied de page du site.
 
+// short : libellé court en mobile, où la barre doit tenir dans 360 px
 const NAV = [
-	{ to: "/profil", hash: undefined, label: "Profil" },
-	{ to: "/realisations", hash: undefined, label: "Réalisations" },
-	{ to: "/tarifs", hash: undefined, label: "Tarifs" },
+	{ to: "/a-propos", hash: undefined, label: "À propos", short: "À propos" },
+	{
+		to: "/realisations",
+		hash: undefined,
+		label: "Réalisations",
+		short: "Projets",
+	},
+	{ to: "/tarifs", hash: undefined, label: "Tarifs", short: "Tarifs" },
 ] as const;
 
 const STRONG = "text-[#253c59] dark:text-white";
@@ -34,7 +40,7 @@ export function SiteHeader({ className }: { className?: string }) {
 				<Link
 					to="/"
 					aria-label={`${siteConfig.alias}, accueil`}
-					className="group flex shrink-0 items-center gap-2.5 rounded-full pr-2"
+					className="group flex shrink-0 items-center gap-2.5 rounded-full sm:pr-2"
 				>
 					<img
 						src="/lcdw-avatar-300.webp"
@@ -53,17 +59,18 @@ export function SiteHeader({ className }: { className?: string }) {
 					aria-label="Navigation principale"
 					className="flex min-w-0 items-center gap-0.5 sm:gap-1"
 				>
-					<ul className="flex items-center gap-0.5 text-sm font-semibold">
-						{NAV.map(({ to, hash, label }) => (
+					<ul className="flex items-center text-[13px] font-semibold sm:gap-0.5 sm:text-sm">
+						{NAV.map(({ to, hash, label, short }) => (
 							<li key={label}>
 								<Link
 									to={to}
 									hash={hash}
 									activeOptions={{ exact: true, includeHash: true }}
-									className="group block px-2.5 py-2 sm:px-3"
+									className="group block whitespace-nowrap px-[5px] py-2 min-[380px]:px-1.5 sm:px-3"
 								>
 									<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] group-data-[status=active]:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a] dark:group-data-[status=active]:text-[#f2b45a]">
-										{label}
+										<span className="sm:hidden">{short}</span>
+										<span className="max-sm:hidden">{label}</span>
 									</span>
 								</Link>
 							</li>
@@ -73,7 +80,7 @@ export function SiteHeader({ className }: { className?: string }) {
 						to="/"
 						hash="contact"
 						onClick={() => trackEvent("click_header_contact")}
-						className="rounded-full bg-[#f2b45a] px-3 py-2 text-sm font-semibold sm:px-4 shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]"
+						className="whitespace-nowrap rounded-full bg-[#f2b45a] px-2.5 py-2 text-sm font-semibold sm:px-4 shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]"
 					>
 						<span className="text-[#1b314a]">Contact</span>
 					</Link>
@@ -92,7 +99,7 @@ export function SiteHeader({ className }: { className?: string }) {
 
 // Pages du site reprises dans le pied de page
 const SITE_LINKS = [
-	{ to: "/profil", hash: undefined, label: "Profil" },
+	{ to: "/a-propos", hash: undefined, label: "À propos" },
 	{ to: "/realisations", hash: undefined, label: "Réalisations" },
 	{ to: "/", hash: "offre", label: "Offres" },
 	{ to: "/tarifs", hash: undefined, label: "Tarifs" },
