@@ -20,7 +20,7 @@ import { cn } from "#/lib/utils";
 import { sendContactFn } from "#/server/contact";
 
 const inputClass =
-	"w-full rounded-xl border border-[#d2c4a4] dark:border-[#253c59] bg-[#fdf8ee] dark:bg-[#15212f] px-4 py-2.5 text-[#253c59] dark:text-white placeholder:text-[#8a7560]/70 dark:placeholder:text-[#a1adbc]/60 outline-none focus-visible:border-[#e3a13f] focus-visible:ring-2 focus-visible:ring-[#e3a13f]/25 aria-invalid:border-[#c62f2f]";
+	"w-full rounded-xl border border-[#d2c4a4] dark:border-[#f7ebd3]/12 bg-[#fdf8ee] dark:bg-[#1b314a] px-4 py-2.5 text-[#253c59] dark:text-[#f7ebd3] placeholder:text-[#8a7560]/70 dark:placeholder:text-[#f7ebd3]/45 outline-none focus-visible:border-[#e3a13f] focus-visible:ring-2 focus-visible:ring-[#e3a13f]/25 aria-invalid:border-[#c62f2f]";
 const labelClass = "text-sm font-semibold text-[#253c59] dark:text-white";
 
 type Status = "idle" | "sent" | "error" | "rate_limited";
@@ -69,7 +69,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
 		return (
 			<div
 				role="status"
-				className="flex items-center gap-2 rounded-2xl border border-[#d2c4a4] dark:border-[#253c59] bg-[#e6d3ae]/40 dark:bg-[#1c2a3a] p-6"
+				className="flex items-center gap-2 rounded-2xl border border-[#d2c4a4] dark:border-[#f7ebd3]/12 bg-[#e6d3ae]/40 dark:bg-[#1b314a] p-6"
 			>
 				<CircleCheck aria-hidden="true" className="size-7 text-[#2f9e6b]" />
 				<p className="text-lg font-semibold text-[#253c59] dark:text-white">
@@ -96,6 +96,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
 							id={`${id}-name`}
 							label="Nom"
 							autoComplete="name"
+							placeholder="Ex. Marie Dupont"
 							value={field.state.value}
 							onChange={field.handleChange}
 							onBlur={field.handleBlur}
@@ -110,6 +111,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
 							label="E-mail"
 							type="email"
 							autoComplete="email"
+							placeholder="Ex. marie@entreprise.fr"
 							value={field.state.value}
 							onChange={field.handleChange}
 							onBlur={field.handleBlur}
@@ -239,6 +241,7 @@ function TextField({
 	onBlur: () => void;
 	type?: string;
 	autoComplete?: string;
+	placeholder?: string;
 }) {
 	return (
 		<div className="flex flex-col gap-1.5">
@@ -358,7 +361,7 @@ function TopicCombobox({
 					role="listbox"
 					aria-label="Sujets proposés"
 					hidden={!expanded}
-					className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-[#d2c4a4] dark:border-[#253c59] bg-[#fdf8ee] dark:bg-[#15212f] p-1 shadow-lg shadow-[#253c59]/10"
+					className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-[#d2c4a4] dark:border-[#f7ebd3]/12 bg-[#fdf8ee] dark:bg-[#1b314a] p-1 shadow-lg shadow-[#253c59]/10"
 				>
 					{options.map((topic, i) => {
 						const selected = topic === value;
@@ -378,7 +381,7 @@ function TopicCombobox({
 								onMouseEnter={() => setActive(i)}
 								className={cn(
 									"flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#253c59] dark:text-white",
-									i === active && "bg-[#e6d3ae] dark:bg-[#1c2a3a]",
+									i === active && "bg-[#e6d3ae] dark:bg-[#253c59]",
 								)}
 							>
 								{topic}
