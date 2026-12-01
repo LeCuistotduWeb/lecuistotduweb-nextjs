@@ -12,8 +12,8 @@ import { FreelanceStatusBadge } from "./freelance-status-badge";
 // Le style global `a { color }` n'est pas dans un layer : la couleur du texte
 // des liens est donc portée par un <span> interne.
 const secondaryClass =
-	"inline-flex items-center gap-2 rounded-full border border-[#d2c4a4] dark:border-[#253c59] px-4 py-2 text-sm font-semibold hover:bg-[#e6d3ae] dark:hover:bg-[#1c2a3a] transition-colors cursor-pointer";
-const secondaryText = "text-[#253c59] dark:text-white";
+	"inline-flex items-center gap-2 rounded-full bg-[#253c59] px-4 py-2 text-sm font-semibold hover:bg-[#1b314a] dark:bg-[#1b314a] dark:hover:bg-[#132438] transition-colors cursor-pointer";
+const secondaryText = "text-[#f7ebd3]";
 
 export function ContactCard({ className }: { className?: string }) {
 	const [copied, setCopied] = useState(false);
@@ -30,18 +30,24 @@ export function ContactCard({ className }: { className?: string }) {
 
 	return (
 		<BentoCard
+			accent
 			className={cn(
-				"border-[#f25353]/50 dark:border-[#f25353]/40 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between",
+				"flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between",
 				className,
 			)}
 		>
 			<div className="flex flex-col gap-3 lg:max-w-md">
 				<CardTitle className="mb-0">Contact</CardTitle>
 				<FreelanceStatusBadge />
-				<p className="display-title text-2xl md:text-3xl font-semibold leading-tight text-[#253c59] dark:text-white">
-					Un projet ou une mission&nbsp;?
+				<p className="display-title flex flex-col text-2xl md:text-3xl font-bold leading-tight">
+					<span className="text-[#253c59] dark:text-[#f7ebd3]">
+						Un projet ou une mission&nbsp;?
+					</span>
+					<span className="text-[#a86d1a] dark:text-[#f2b45a]">
+						Parlons-en ensemble.
+					</span>
 				</p>
-				<p className="text-[#4a6a8a] dark:text-[#a1adbc] font-medium">
+				<p className="text-[#253c59]/80 dark:text-[#f7ebd3]/75 font-medium">
 					Quelle que soit votre demande, quelques lignes suffisent pour
 					démarrer.
 				</p>
@@ -118,7 +124,7 @@ export function ContactCard({ className }: { className?: string }) {
 						/>
 					</a>
 				</div>
-				<div className="flex items-center gap-2 rounded-xl border border-[#d2c4a4] dark:border-[#253c59] bg-[#e6d3ae]/40 dark:bg-[#1c2a3a] p-2 pl-4">
+				<div className="flex items-center gap-2 rounded-xl border border-[#253c59]/10 dark:border-[#f7ebd3]/10 bg-[#f7ebd3] dark:bg-[#1b314a] p-2 pl-4">
 					<Mail
 						aria-hidden="true"
 						className="size-4 shrink-0 text-[#8a7560] dark:text-[#a1adbc]"

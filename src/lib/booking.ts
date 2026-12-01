@@ -23,8 +23,8 @@ export async function openBooking(
 		cal("ui", {
 			theme: dark ? "dark" : "light",
 			cssVarsPerTheme: {
-				light: { "cal-brand": "#d93a3a" },
-				dark: { "cal-brand": "#f25353" },
+				light: { "cal-brand": "#253c59" },
+				dark: { "cal-brand": "#e3a13f" },
 			},
 		});
 		cal("modal", { calLink, config: { layout: "month_view" } });

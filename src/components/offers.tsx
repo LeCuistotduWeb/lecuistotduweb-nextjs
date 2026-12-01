@@ -4,11 +4,8 @@ import {
 	CalendarDays,
 	Check,
 	Code2,
-	FileText,
 	LifeBuoy,
 	type LucideIcon,
-	PhoneCall,
-	Rocket,
 } from "lucide-react";
 import { FEATURED_OFFER, SECONDARY_OFFERS, STEPS } from "#/data/offers";
 import { trackEvent } from "#/lib/analytics";
@@ -23,8 +20,6 @@ import { Spotlight, trackSpotlight } from "./spotlight";
 // des liens est portée par un <span> interne.
 
 const SECONDARY_ICONS: LucideIcon[] = [Code2, LifeBuoy];
-/** Pictos des étapes (Échange, Devis, Réalisation), dans l'ordre de STEPS */
-const STEP_ICONS: LucideIcon[] = [PhoneCall, FileText, Rocket];
 
 function ContactLink({ offer }: { offer: string }) {
 	return (
@@ -39,10 +34,10 @@ function ContactLink({ offer }: { offer: string }) {
 			}}
 			className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
 		>
-			<span className="text-[#b52f2f] dark:text-[#ff7a7a]">En parler</span>
+			<span className="text-[#8c5a12] dark:text-[#f2b45a]">En parler</span>
 			<ArrowRight
 				aria-hidden="true"
-				className="size-4 text-[#b52f2f] dark:text-[#ff7a7a] transition-transform group-hover/link:translate-x-0.5"
+				className="size-4 text-[#8c5a12] dark:text-[#f2b45a] transition-transform group-hover/link:translate-x-0.5"
 			/>
 		</Link>
 	);
@@ -54,25 +49,36 @@ export function FeaturedOffer({ className }: { className?: string }) {
 			aria-labelledby="offer-featured"
 			onPointerMove={trackSpotlight}
 			className={cn(
-				"group relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl border border-[#253c59] dark:border-[#f25353]/40 bg-linear-to-br from-[#253c59] to-[#16253a] dark:from-[#1f3550] dark:to-[#0f1824] p-8 md:p-10 shadow-xl shadow-[#253c59]/20",
+				"group relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-[#253c59] dark:bg-[#1b314a] dark:ring-1 dark:ring-[#f2b45a]/30 p-8 md:p-10 shadow-[8px_10px_0_#1b314a] dark:shadow-none",
 				className,
 			)}
 		>
-			<Spotlight color="rgba(242, 83, 83, 0.22)" />
-			{/* Halo corail en fond */}
+			<Spotlight color="rgba(227, 161, 63, 0.22)" />
+			{/* Anneaux décoratifs du flyer */}
 			<div
 				aria-hidden="true"
-				className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#f25353]/25 blur-3xl"
+				className="absolute -top-20 -right-20 -z-10 size-64 rounded-full bg-[#1b314a] dark:bg-[#253c59]"
+			/>
+			<span
+				aria-hidden="true"
+				className="absolute top-8 right-8 -z-10 size-8 rounded-full border-[3px] border-[#f2b45a]"
+			/>
+			<span
+				aria-hidden="true"
+				className="absolute top-24 right-20 -z-10 size-2.5 rounded-full bg-[#f2b45a]"
 			/>
 
 			<div className="flex flex-col gap-3">
+				<span className="display-title text-lg font-bold tabular-nums text-[#f2b45a]">
+					01
+				</span>
 				<h3
 					id="offer-featured"
-					className="display-title text-3xl md:text-4xl font-semibold leading-tight text-white"
+					className="display-title max-w-md text-3xl md:text-4xl font-bold leading-tight text-[#f7ebd3]"
 				>
 					{FEATURED_OFFER.title}
 				</h3>
-				<p className="max-w-md text-[#c5d5e5] font-medium leading-relaxed">
+				<p className="max-w-md text-[#f7ebd3]/80 font-medium leading-relaxed">
 					{FEATURED_OFFER.text}
 				</p>
 			</div>
@@ -84,20 +90,20 @@ export function FeaturedOffer({ className }: { className?: string }) {
 						key={benefit}
 						variant="rise"
 						delay={250 + index * 110}
-						className="flex gap-3 text-white"
+						className="flex gap-3 text-[#f7ebd3]"
 					>
-						<span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#f25353]/20">
-							<Check aria-hidden="true" className="size-3.5 text-[#ff8a8a]" />
+						<span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#f2b45a]">
+							<Check aria-hidden="true" className="size-3.5 text-[#1b314a]" />
 						</span>
 						{benefit}
 					</Reveal>
 				))}
 			</ul>
 
-			<div className="mt-auto flex flex-col gap-5 border-t border-white/10 pt-6">
-				<p className="text-sm text-[#a1adbc]">
+			<div className="mt-auto flex flex-col gap-5 border-t border-[#f7ebd3]/15 pt-6">
+				<p className="text-sm text-[#f7ebd3]/70">
 					Références :{" "}
-					<span className="font-semibold text-white">
+					<span className="font-semibold text-[#f2b45a]">
 						{FEATURED_OFFER.references}
 					</span>
 				</p>
@@ -108,10 +114,13 @@ export function FeaturedOffer({ className }: { className?: string }) {
 							target="_blank"
 							rel="noopener noreferrer"
 							onClick={(event) => openBooking(event, "offer")}
-							className="inline-flex items-center gap-2 rounded-full bg-[#d93a3a] px-5 py-2.5 font-semibold shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434] transition-colors"
+							className="inline-flex items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 font-bold hover:bg-[#f7c97f] transition-colors"
 						>
-							<CalendarDays aria-hidden="true" className="size-4 text-white" />
-							<span className="text-white">Discutons de votre projet</span>
+							<CalendarDays
+								aria-hidden="true"
+								className="size-4 text-[#1b314a]"
+							/>
+							<span className="text-[#1b314a]">Discutons de votre projet</span>
 						</a>
 					)}
 					<Link
@@ -125,9 +134,9 @@ export function FeaturedOffer({ className }: { className?: string }) {
 							});
 							requestContactTopic(FEATURED_OFFER.title);
 						}}
-						className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 font-semibold hover:bg-white/10 transition-colors"
+						className="inline-flex items-center gap-2 rounded-full border-2 border-[#f7ebd3]/40 px-5 py-2.5 font-semibold hover:border-[#f7ebd3] hover:bg-[#f7ebd3]/10 transition-colors"
 					>
-						<span className="text-white">Écrire un message</span>
+						<span className="text-[#f7ebd3]">Écrire un message</span>
 					</Link>
 				</div>
 			</div>
@@ -146,25 +155,32 @@ export function SecondaryOffer({
 	const Icon = SECONDARY_ICONS[index];
 	return (
 		<BentoCard
+			accent
 			onPointerMove={trackSpotlight}
 			className={cn(
-				"group relative isolate flex flex-col gap-4 overflow-hidden p-6 md:p-8 hover:border-[#f25353]/50 dark:hover:border-[#f25353]/50 transition-colors",
+				"group relative isolate flex flex-col gap-4 overflow-hidden p-6 md:p-8",
 				className,
 			)}
 		>
-			<Spotlight color="rgba(242, 83, 83, 0.12)" />
+			<Spotlight color="rgba(227, 161, 63, 0.12)" />
 			<div className="flex items-center gap-3">
-				<span className="flex size-10 items-center justify-center rounded-xl bg-[#f25353]/10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#f25353]/15">
-					<Icon aria-hidden="true" className="size-5 text-[#f25353]" />
+				<span className="flex size-10 items-center justify-center rounded-full bg-[#253c59] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#f2b45a]">
+					<Icon
+						aria-hidden="true"
+						className="size-5 text-[#f2b45a] dark:text-[#1b314a]"
+					/>
 				</span>
-				<h3 className="display-title text-xl md:text-2xl font-semibold text-[#253c59] dark:text-white">
+				<h3 className="display-title text-xl md:text-2xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
+					<span className="mr-2 tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
+						{String(index + 2).padStart(2, "0")}
+					</span>
 					{title}
 				</h3>
 			</div>
-			<p className="text-[#4a6a8a] dark:text-[#a1adbc] font-medium leading-relaxed">
+			<p className="text-[#253c59]/80 dark:text-[#f7ebd3]/75 font-medium leading-relaxed">
 				{text}
 			</p>
-			<ul className="flex flex-col gap-2 text-sm text-[#3a5570] dark:text-[#c5d5e5]">
+			<ul className="flex flex-col gap-2 text-sm font-medium text-[#253c59] dark:text-[#f7ebd3]/90">
 				{benefits.map((benefit, index) => (
 					<Reveal
 						as="li"
@@ -175,7 +191,7 @@ export function SecondaryOffer({
 					>
 						<Check
 							aria-hidden="true"
-							className="mt-0.5 size-4 shrink-0 text-[#f25353]"
+							className="mt-0.5 size-4 shrink-0 text-[#c98a2e] dark:text-[#f2b45a]"
 						/>
 						{benefit}
 					</Reveal>
@@ -204,9 +220,15 @@ export function ProcessCard({ className }: { className?: string }) {
 	const progress = useScrollProgress<HTMLOListElement>();
 	return (
 		<BentoCard className={cn("flex flex-col gap-8 p-6 md:p-10", className)}>
-			<h3 className="display-title text-2xl md:text-3xl font-semibold text-[#253c59] dark:text-white">
-				Comment ça se passe
-			</h3>
+			<div className="flex flex-col gap-2">
+				<h3 className="display-title text-2xl md:text-3xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
+					Comment ça se passe
+				</h3>
+				<span
+					aria-hidden="true"
+					className="h-1 w-12 rounded-full bg-[#f2b45a]"
+				/>
+			</div>
 			<ol
 				ref={progress}
 				className="relative grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6"
@@ -217,10 +239,9 @@ export function ProcessCard({ className }: { className?: string }) {
 					aria-hidden="true"
 					className="absolute top-7 right-[16.66%] left-[16.66%] hidden h-0.5 rounded-full bg-[#d2c4a4] sm:block dark:bg-[#253c59]"
 				>
-					<div className="absolute inset-0 origin-left scale-x-[var(--scroll-progress,1)] bg-linear-to-r from-[#f25353] to-[#e4b962]" />
+					<div className="absolute inset-0 origin-left scale-x-[var(--scroll-progress,1)] bg-linear-to-r from-[#253c59] to-[#f2b45a]" />
 				</div>
 				{STEPS.map((step, i) => {
-					const Icon = STEP_ICONS[i];
 					return (
 						<Reveal
 							as="li"
@@ -232,20 +253,17 @@ export function ProcessCard({ className }: { className?: string }) {
 							{i < STEPS.length - 1 && (
 								<span
 									aria-hidden="true"
-									className="absolute top-14 -bottom-8 left-[1.6875rem] w-0.5 rounded-full bg-linear-to-b from-[#f25353]/70 to-[#e4b962]/70 sm:hidden"
+									className="absolute top-14 -bottom-8 left-[1.6875rem] w-0.5 rounded-full bg-linear-to-b from-[#253c59]/60 to-[#f2b45a]/70 sm:hidden"
 								/>
 							)}
-							<span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-[#f25353]/30 bg-[#fdf3ec] ring-6 ring-[#faf5ec] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#2a2a38] dark:ring-[#172231]">
-								<Icon aria-hidden="true" className="size-6 text-[#f25353]" />
-								<span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-[#d93a3a] text-xs font-semibold tabular-nums text-white shadow-md shadow-[#f25353]/30">
-									{i + 1}
-								</span>
+							<span className="display-title relative flex size-14 shrink-0 items-center justify-center rounded-full bg-[#253c59] text-2xl font-bold tabular-nums text-[#f2b45a] ring-6 ring-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#f2b45a] dark:text-[#1b314a] dark:ring-[#253c59]">
+								{i + 1}
 							</span>
 							<div className="flex flex-col gap-1.5 pt-2 sm:max-w-64 sm:pt-0">
-								<p className="display-title text-lg md:text-xl font-semibold text-[#253c59] dark:text-white">
+								<p className="display-title text-lg md:text-xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
 									{step.title}
 								</p>
-								<p className="text-[#4a6a8a] dark:text-[#a1adbc] leading-relaxed">
+								<p className="font-medium text-[#253c59]/75 dark:text-[#f7ebd3]/75 leading-relaxed">
 									{step.text}
 								</p>
 							</div>

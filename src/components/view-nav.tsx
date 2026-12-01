@@ -77,7 +77,7 @@ export function ViewNav({
 					{pill && (
 						<li
 							aria-hidden="true"
-							className="pointer-events-none absolute inset-y-0 sm:inset-y-1 rounded-full bg-[#253c59] dark:bg-white transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+							className="pointer-events-none absolute inset-y-0 rounded-full bg-[#253c59] dark:bg-[#f7ebd3] transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
 							style={{ left: pill.left, width: pill.width }}
 						/>
 					)}
@@ -110,16 +110,17 @@ export function ViewNav({
 									className={cn(
 										"flex items-center justify-center gap-1.5 rounded-full px-3.5 sm:px-4 py-2.5 sm:py-1.5 text-center text-sm font-semibold whitespace-nowrap transition-colors",
 										// Avant la mesure (rendu serveur), la pilule est le fond du lien
-										active && !pill && "bg-[#253c59] dark:bg-white",
-										!active && "hover:bg-[#e6d3ae]/70 dark:hover:bg-[#1c2a3a]",
+										active && !pill && "bg-[#253c59] dark:bg-[#f7ebd3]",
+										!active &&
+											"hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15",
 									)}
 								>
 									<span
 										className={cn(
 											"relative flex items-center gap-1.5 transition-colors duration-300",
 											active
-												? "text-white dark:text-[#172231]"
-												: "text-[#4a6a8a] dark:text-[#a1adbc]",
+												? "text-white dark:text-[#1b314a]"
+												: "text-[#4a6a8a] dark:text-[#f7ebd3]/80",
 										)}
 									>
 										<Icon aria-hidden="true" className="size-5 sm:hidden" />

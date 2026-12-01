@@ -19,8 +19,9 @@ import { cn } from "#/lib/utils";
 import { FreelanceStatusBadge } from "./freelance-status-badge";
 import { OrbitAvatar } from "./orbit-avatar";
 
-// Hero de l'accueil : accroche en grand, avatar orbital (cible du vol de
-// l'avatar à la fin de l'écran de chargement) et pastilles flottantes.
+// Hero de l'accueil, dans l'esprit du flyer : fond uni (crème / bleu nuit
+// selon le thème), titre empilé crème / jaune, avatar orbital (cible du
+// vol de l'avatar à la fin de l'écran de chargement) et pastilles flottantes.
 
 const CHIPS = [
 	{ icon: Code2, label: "React / Next.js", className: "top-[6%] -left-[12%]" },
@@ -41,7 +42,7 @@ export function HomeHero() {
 	const avatarParallax = useParallax<HTMLDivElement>(-0.08);
 
 	return (
-		<div className="mx-auto grid w-full max-w-7xl items-center overflow-x-clip py-4 gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12 lg:gap-20">
+		<div className="mx-auto grid w-full max-w-7xl items-center gap-12 py-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 lg:gap-16">
 			<div className="flex flex-col gap-6 md:gap-8">
 				<Reveal variant="fade" delay={100}>
 					<FreelanceStatusBadge />
@@ -51,23 +52,31 @@ export function HomeHero() {
 						as="span"
 						variant="fade"
 						delay={150}
-						className="text-sm font-semibold uppercase tracking-widest text-[#b52f2f] md:text-base dark:text-[#ff7a7a]"
+						className="text-sm font-bold uppercase tracking-widest text-[#8c5a12] md:text-base dark:text-[#f2b45a]"
 					>
 						{siteConfig.name} · Développeur web indépendant à{" "}
 						{siteConfig.local.city}
 					</Reveal>
-					<RevealWords
-						as="span"
-						text="Votre projet web, cuisiné sur mesure."
-						delay={250}
-						className="display-title text-[min(3rem,10.5cqi)] font-bold leading-[1.02] text-[#253c59] text-balance md:text-[min(3.75rem,10.5cqi)] lg:text-[min(4.5rem,10.5cqi)] 2xl:text-[min(6rem,10.5cqi)] dark:text-white"
-					/>
+					<span className="display-title flex flex-col font-bold leading-[1.02] text-balance text-[min(3rem,9.6cqi)] md:text-[min(3.75rem,10.5cqi)] lg:text-[min(4.75rem,10.5cqi)] 2xl:text-[min(6rem,10.5cqi)]">
+						<RevealWords
+							as="span"
+							text="Votre projet web,"
+							delay={250}
+							className="whitespace-nowrap text-[#253c59] dark:text-[#f7ebd3]"
+						/>
+						<RevealWords
+							as="span"
+							text="cuisiné sur mesure."
+							delay={450}
+							className="whitespace-nowrap text-[#a86d1a] dark:text-[#f2b45a]"
+						/>
+					</span>
 				</h1>
 				<Reveal
 					as="p"
 					variant="rise"
 					delay={600}
-					className="max-w-2xl text-lg font-medium leading-relaxed text-[#4a6a8a] md:text-xl dark:text-[#a1adbc]"
+					className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 md:text-xl dark:text-[#f7ebd3]/85"
 				>
 					Je conçois et fais évoluer vos applications web, du front-end React /
 					Next.js au back-end Node.js, jusqu'à la mise en production. Plus de 8
@@ -86,10 +95,13 @@ export function HomeHero() {
 							target="_blank"
 							rel="noopener noreferrer"
 							onClick={(event) => openBooking(event, "hero")}
-							className="inline-flex w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-[#d93a3a] px-6 py-3 font-semibold shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434]"
+							className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f2b45a] px-6 py-3 font-bold shadow-[0_6px_0_#253c59] dark:shadow-[0_6px_0_#16263a] transition-colors hover:bg-[#f7c97f] sm:w-auto"
 						>
-							<CalendarDays aria-hidden="true" className="size-4 text-white" />
-							<span className="text-white">Discutons de votre projet</span>
+							<CalendarDays
+								aria-hidden="true"
+								className="size-4 text-[#1b314a]"
+							/>
+							<span className="text-[#1b314a]">Discutons de votre projet</span>
 						</a>
 					)}
 					<Link
@@ -98,14 +110,14 @@ export function HomeHero() {
 						resetScroll={false}
 						hashScrollIntoView={false}
 						onClick={() => trackEvent("click_hero_projects")}
-						className="group inline-flex w-full items-center justify-center gap-2 rounded-full sm:w-auto border border-[#253c59]/25 px-6 py-3 font-semibold transition-colors hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10"
+						className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#253c59]/30 px-6 py-3 font-semibold transition-colors hover:border-[#253c59] hover:bg-[#253c59]/5 dark:border-[#f7ebd3]/40 dark:hover:border-[#f7ebd3] dark:hover:bg-[#f7ebd3]/10 sm:w-auto"
 					>
-						<span className="text-[#253c59] dark:text-white">
+						<span className="text-[#253c59] dark:text-[#f7ebd3]">
 							Voir mes réalisations
 						</span>
 						<ArrowRight
 							aria-hidden="true"
-							className="size-4 text-[#253c59] transition-transform group-hover:translate-x-0.5 dark:text-white"
+							className="size-4 text-[#253c59] transition-transform dark:text-[#f7ebd3] group-hover:translate-x-0.5"
 						/>
 					</Link>
 				</Reveal>

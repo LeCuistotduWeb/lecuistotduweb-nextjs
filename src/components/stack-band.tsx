@@ -55,7 +55,7 @@ function Segment({ group }: { group: Group }) {
 				className={cn(
 					"inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-lg md:text-base",
 					ai
-						? "bg-linear-to-br from-[#f25353] to-[#e4b962] shadow-[#f25353]/25"
+						? "bg-linear-to-br from-[#e3a13f] to-[#e4b962] shadow-[#e3a13f]/25"
 						: "bg-linear-to-br from-[#253c59] to-[#16253a] shadow-[#253c59]/20 dark:border dark:border-white/15 dark:from-[#1f3550] dark:to-[#0f1824]",
 				)}
 			>
@@ -68,9 +68,9 @@ function Segment({ group }: { group: Group }) {
 					<li
 						key={skill}
 						className={cn(
-							"inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold whitespace-nowrap backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#f25353]/60 md:text-base",
+							"inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold whitespace-nowrap backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#e3a13f]/60 md:text-base",
 							ai
-								? "border-[#f25353]/40 bg-[#faf5ec]/90 text-[#253c59] dark:border-[#f25353]/40 dark:bg-[#1c2a3a]/90 dark:text-white"
+								? "border-[#e3a13f]/40 bg-[#faf5ec]/90 text-[#253c59] dark:border-[#e3a13f]/40 dark:bg-[#1c2a3a]/90 dark:text-white"
 								: main
 									? "border-[#253c59]/20 bg-[#faf5ec]/90 text-[#253c59] dark:border-white/15 dark:bg-[#1c2a3a]/90 dark:text-white"
 									: "border-[#d2c4a4]/80 bg-[#faf5ec]/50 text-[#4a6a8a] dark:border-[#253c59] dark:bg-[#172231]/50 dark:text-[#a1adbc]",
@@ -79,7 +79,7 @@ function Segment({ group }: { group: Group }) {
 						{main && (
 							<span
 								aria-hidden="true"
-								className="size-1.5 rounded-full bg-[#f25353]"
+								className="size-1.5 rounded-full bg-[#e3a13f]"
 							/>
 						)}
 						{skill}
@@ -131,7 +131,7 @@ export function StackBand() {
 					<Reveal
 						as="p"
 						variant="fade"
-						className="text-xs font-semibold uppercase tracking-widest text-[#b52f2f] md:text-sm dark:text-[#ff7a7a]"
+						className="text-xs font-semibold uppercase tracking-widest text-[#8c5a12] md:text-sm dark:text-[#f2b45a]"
 					>
 						Stack & IA
 					</Reveal>

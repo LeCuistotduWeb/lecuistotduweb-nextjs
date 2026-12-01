@@ -3,7 +3,7 @@ import { OFFERS } from "#/data/offers";
 
 // Données structurées schema.org (JSON-LD) : aident les moteurs de recherche
 // à comprendre qui est derrière le site et ce qui est proposé.
-const personId = `${siteConfig.url}/#person`;
+export const personId = `${siteConfig.url}/#person`;
 export const serviceId = `${siteConfig.url}/#service`;
 const { calLink } = siteConfig.contact;
 const bookingUrl = calLink ? `https://cal.com/${calLink}` : undefined;

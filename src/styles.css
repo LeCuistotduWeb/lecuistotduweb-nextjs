@@ -25,8 +25,8 @@
   --text-subtle: #4a6a8a;
   --text-ghost: #7a95ad;
   --text-accent: #4a6a8a;
-  --brand: #f25353;
-  --brand-hover: #e85f5f;
+  --brand: #8c5a12;
+  --brand-hover: #6f470e;
   --navy: #253c59;
   --navy-deep: #1a2d45;
   --surface-text: #253c59;
@@ -39,8 +39,8 @@
   --card-foreground: #253c59;
   --popover: #faf5ec;
   --popover-foreground: #253c59;
-  --primary: #f25353;
-  --primary-foreground: #ffffff;
+  --primary: #f2b45a;
+  --primary-foreground: #1b314a;
   --secondary: #f5efe0;
   --secondary-foreground: #253c59;
   --muted: #f5efe0;
@@ -51,7 +51,7 @@
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --border: #d2c4a4;
   --input: #f5efe0;
-  --ring: rgba(242, 83, 83, 0.5);
+  --ring: rgba(227, 161, 63, 0.5);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -60,22 +60,22 @@
   --radius: 0.625rem;
   --sidebar: #f5efe0;
   --sidebar-foreground: #253c59;
-  --sidebar-primary: #f25353;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary: #f2b45a;
+  --sidebar-primary-foreground: #1b314a;
   --sidebar-accent: #e6d3ae;
   --sidebar-accent-foreground: #253c59;
   --sidebar-border: #d2c4a4;
-  --sidebar-ring: rgba(242, 83, 83, 0.5);
+  --sidebar-ring: rgba(227, 161, 63, 0.5);
 }
 
 .dark {
   /* Body / layout */
-  --hero-a: rgba(242, 83, 83, 0.1);
+  --hero-a: rgba(227, 161, 63, 0.1);
   --hero-b: rgba(60, 100, 160, 0.15);
   --hero-c: rgba(60, 100, 160, 0.08);
-  --bg-base: #111827;
-  --bg-foam: #192638;
-  --bg-inner: #1c2d3f;
+  --bg-base: #1b314a;
+  --bg-foam: #21395a;
+  --bg-inner: #253c59;
   --bg-surface: rgba(28, 42, 58, 0.82);
   --bg-surface-strong: rgba(20, 35, 50, 0.94);
   --line: rgba(100, 150, 200, 0.14);
@@ -86,46 +86,46 @@
   --text-subtle: #7a95ad;
   --text-ghost: #93a8be;
   --text-accent: #4a6a8a;
-  --brand: #f25353;
-  --brand-hover: #e85f5f;
+  --brand: #f2b45a;
+  --brand-hover: #f7c97f;
   --navy: #253c59;
-  --navy-deep: #0f1c28;
+  --navy-deep: #132438;
   --surface-text: #c8d8e8;
-  --surface-modal: #121e2a;
+  --surface-modal: #1b314a;
 
   /* shadcn */
-  --background: #121e2a;
+  --background: #1b314a;
   --foreground: #ffffff;
-  --card: #1c2a3a;
+  --card: #253c59;
   --card-foreground: #ffffff;
-  --popover: #172231;
+  --popover: #21395a;
   --popover-foreground: #ffffff;
-  --primary: #f25353;
-  --primary-foreground: #ffffff;
+  --primary: #f2b45a;
+  --primary-foreground: #1b314a;
   --secondary: #253c59;
   --secondary-foreground: #ffffff;
-  --muted: #1c2a3a;
+  --muted: #253c59;
   --muted-foreground: #a1adbc;
   --accent: #293d53;
   --accent-foreground: #ffffff;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
   --border: #253c59;
-  --input: #1c2a3a;
-  --ring: rgba(242, 83, 83, 0.5);
+  --input: #253c59;
+  --ring: rgba(227, 161, 63, 0.5);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #1c2a3a;
+  --sidebar: #253c59;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #f25353;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary: #f2b45a;
+  --sidebar-primary-foreground: #1b314a;
   --sidebar-accent: #293d53;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #253c59;
-  --sidebar-ring: rgba(242, 83, 83, 0.5);
+  --sidebar-ring: rgba(227, 161, 63, 0.5);
 }
 
 @theme inline {
@@ -203,7 +203,7 @@ body {
 
 a {
   color: var(--brand);
-  text-decoration-color: rgba(242, 83, 83, 0.4);
+  text-decoration-color: color-mix(in oklab, var(--brand) 45%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
@@ -585,7 +585,7 @@ html::after {
     ),
     radial-gradient(
       800px 500px at 100% 70%,
-      rgba(242, 83, 83, 0.08),
+      rgba(227, 161, 63, 0.08),
       transparent 70%
     );
 }
@@ -593,7 +593,7 @@ html::after {
   background:
     radial-gradient(
       1000px 600px at 50% -15%,
-      rgba(242, 83, 83, 0.16),
+      rgba(227, 161, 63, 0.16),
       transparent 62%
     ),
     radial-gradient(
@@ -698,6 +698,11 @@ html::after {
 
 /* Impression (page /cv → PDF au texte sélectionnable) : on retire le fond
    animé et on force un fond blanc pour un rendu sobre et lisible par les ATS. */
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
 @media print {
   canvas {
     display: none !important;

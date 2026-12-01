@@ -170,12 +170,12 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
 					className="display-title text-3xl font-semibold tabular-nums text-[#253c59] dark:text-white"
 				>
 					<span ref={percentRef}>0</span>
-					<span className="text-[#b52f2f] dark:text-[#ff7a7a]">%</span>
+					<span className="text-[#8c5a12] dark:text-[#f2b45a]">%</span>
 				</p>
 				<div className="h-0.5 w-full overflow-hidden rounded-full bg-[#d2c4a4] dark:bg-[#253c59]">
 					<div
 						ref={barRef}
-						className="h-full origin-left rounded-full bg-[#f25353]"
+						className="h-full origin-left rounded-full bg-[#e3a13f]"
 						style={{ transform: "scaleX(0)" }}
 					/>
 				</div>

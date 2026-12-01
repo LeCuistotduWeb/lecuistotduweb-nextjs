@@ -13,8 +13,8 @@ import { PhoneMockup } from "./local-showcase";
 // l'écran du téléphone et le contenu du panneau suivent l'étape lue.
 // Tout le texte est dans le HTML serveur ; le JS ne fait que la mise en scène.
 
-const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
-const STRONG = "text-[#253c59] dark:text-white";
+const TEXT = "text-[#253c59]/75 dark:text-[#f7ebd3]/75";
+const STRONG = "text-[#253c59] dark:text-[#f7ebd3]";
 
 type Step = NonNullable<LocalPage["scrolly"]>[number];
 
@@ -65,13 +65,17 @@ export function ScrollyStory({
 							)}
 						>
 							{numbered && (
-								<p className="display-title text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_#f25353] md:text-7xl">
+								<p className="display-title text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_#e3a13f] md:text-7xl">
 									{String(index + 1).padStart(2, "0")}
 								</p>
 							)}
 							<RevealWords
 								text={step.title}
 								className={`display-title text-3xl font-bold leading-[1.05] md:text-6xl lg:text-7xl ${STRONG}`}
+							/>
+							<span
+								aria-hidden="true"
+								className="h-1.5 w-16 rounded-full bg-[#f2b45a] md:w-20"
 							/>
 							<p
 								className={`max-w-2xl text-lg font-medium leading-relaxed md:text-xl ${TEXT}`}
@@ -128,7 +132,7 @@ export function ScrollyStory({
 								className={cn(
 									"h-1.5 rounded-full transition-all duration-500",
 									active === index
-										? "w-8 bg-[#f25353]"
+										? "w-8 bg-[#f2b45a]"
 										: "w-1.5 bg-[#253c59]/20 dark:bg-white/20",
 								)}
 							/>

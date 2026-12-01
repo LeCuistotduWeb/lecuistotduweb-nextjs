@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ViewsRouteImport } from './routes/_views'
+import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AiHelloRouteImport } from './routes/ai-hello'
 import { Route as CarteRouteImport } from './routes/carte'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
@@ -38,6 +39,11 @@ import { Route as RangeoConfidentialiteRouteImport } from './routes/rangeo/confi
 
 const ViewsRoute = ViewsRouteImport.update({
   id: '/_views',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiHelloRoute = AiHelloRouteImport.update({
@@ -171,6 +177,7 @@ const RangeoConfidentialiteRoute = RangeoConfidentialiteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof ViewsIndexRoute
+  '/a-propos': typeof AProposRoute
   '/ai-hello': typeof AiHelloRoute
   '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/rangeo/': typeof RangeoIndexRoute
 }
 export interface FileRoutesByTo {
+  '/a-propos': typeof AProposRoute
   '/ai-hello': typeof AiHelloRoute
   '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
@@ -226,6 +234,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_views': typeof ViewsRouteWithChildren
+  '/a-propos': typeof AProposRoute
   '/ai-hello': typeof AiHelloRoute
   '/carte': typeof CarteRoute
   '/confidentialite': typeof ConfidentialiteRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/a-propos'
     | '/ai-hello'
     | '/carte'
     | '/confidentialite'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/rangeo/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/a-propos'
     | '/ai-hello'
     | '/carte'
     | '/confidentialite'
@@ -310,6 +321,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_views'
+    | '/a-propos'
     | '/ai-hello'
     | '/carte'
     | '/confidentialite'
@@ -339,6 +351,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   ViewsRoute: typeof ViewsRouteWithChildren
+  AProposRoute: typeof AProposRoute
   AiHelloRoute: typeof AiHelloRoute
   CarteRoute: typeof CarteRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
@@ -368,6 +381,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof ViewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-hello': {
@@ -568,6 +588,7 @@ const ViewsRouteWithChildren = ViewsRoute._addFileChildren(ViewsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   ViewsRoute: ViewsRouteWithChildren,
+  AProposRoute: AProposRoute,
   AiHelloRoute: AiHelloRoute,
   CarteRoute: CarteRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,

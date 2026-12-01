@@ -4,11 +4,11 @@ import { WORK_KINDS, WORKS, type Work, type WorkKind } from "#/data/works";
 import { trackEvent } from "#/lib/analytics";
 import {
 	Reveal,
-	RevealWords,
 	useStartScrollAnimations,
 } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 import { ContactButtons } from "./contact-actions";
+import { Bar, FlyerCta, INK_SOFT, Kicker, StackedTitle } from "./flyer";
 import { ProjectDetailsDialog } from "./project-details-dialog";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
@@ -17,11 +17,9 @@ import { LocalFooter, SiteHeader } from "./site-chrome";
 // nom, description). Un clic ouvre l'étude de cas. Tout le texte est dans le
 // HTML serveur.
 
-const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
-const STRONG = "text-[#253c59] dark:text-white";
+const TEXT = "text-[#253c59]/75 dark:text-[#f7ebd3]/75";
+const STRONG = "text-[#253c59] dark:text-[#f7ebd3]";
 const WIDTH = "max-w-7xl";
-const OUTLINE =
-	"display-title font-bold text-transparent [-webkit-text-stroke:1.5px_#f25353]";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 type Filter = "tous" | WorkKind;
@@ -80,7 +78,7 @@ function FilterBar({
 			{pill && (
 				<span
 					aria-hidden="true"
-					className="pointer-events-none absolute inset-y-1 rounded-full bg-[#253c59] transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none dark:bg-white"
+					className="pointer-events-none absolute inset-y-1 rounded-full bg-[#253c59] transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none dark:bg-[#f2b45a]"
 					style={{ left: pill.left, width: pill.width }}
 				/>
 			)}
@@ -95,10 +93,10 @@ function FilterBar({
 						onClick={() => onChange(id)}
 						className={cn(
 							"relative flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-3 py-2 sm:px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-300",
-							active && !pill && "bg-[#253c59] dark:bg-white",
+							active && !pill && "bg-[#253c59] dark:bg-[#f2b45a]",
 							active
-								? "text-white dark:text-[#172231]"
-								: "text-[#4a6a8a] hover:text-[#253c59] dark:text-[#a1adbc] dark:hover:text-white",
+								? "text-[#f7ebd3] dark:text-[#1b314a]"
+								: "text-[#4a6a8a] hover:text-[#253c59] dark:text-[#f7ebd3]/75 dark:hover:text-[#f2b45a]",
 						)}
 					>
 						{label}
@@ -119,10 +117,12 @@ function FilterBar({
 
 function WorkCard({
 	work,
+	index,
 	delay,
 	onOpen,
 }: {
 	work: Work;
+	index: number;
 	delay: number;
 	onOpen: () => void;
 }) {
@@ -132,9 +132,9 @@ function WorkCard({
 				type="button"
 				onClick={onOpen}
 				aria-label={`Voir le projet ${work.label}`}
-				className="flex w-full cursor-pointer flex-col gap-5 rounded-3xl text-left transition-opacity duration-500 group-hover/list:opacity-60 hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#f25353]"
+				className="flex w-full cursor-pointer flex-col gap-5 rounded-3xl text-left transition-opacity duration-500 group-hover/list:opacity-60 hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#e3a13f]"
 			>
-				<span className="relative block overflow-hidden rounded-3xl shadow-xl shadow-[#253c59]/10 ring-1 ring-[#253c59]/10 dark:shadow-black/30 dark:ring-white/10">
+				<span className="relative block overflow-hidden rounded-3xl shadow-[6px_8px_0_#253c59] ring-1 ring-[#253c59]/10 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:-translate-y-1 group-hover/card:shadow-[8px_12px_0_#253c59] dark:shadow-[6px_8px_0_#0d1a29] dark:ring-white/10 dark:group-hover/card:shadow-[8px_12px_0_#0d1a29]">
 					<img
 						src={work.src}
 						srcSet={work.srcSet}
@@ -147,13 +147,22 @@ function WorkCard({
 						className="aspect-[16/10] w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.04] motion-reduce:transition-none"
 					/>
 					{/* Flèche qui apparaît au survol (toujours visible au tactile) */}
-					<span className="absolute top-4 right-4 flex size-12 scale-75 items-center justify-center rounded-full bg-[#f25353] opacity-0 shadow-lg shadow-black/20 transition-[opacity,scale,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-100 group-hover/card:rotate-45 group-hover/card:opacity-100 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
-						<ArrowUpRight aria-hidden="true" className="size-5 text-white" />
+					<span className="absolute top-4 right-4 flex size-12 scale-75 items-center justify-center rounded-full bg-[#f2b45a] opacity-0 shadow-lg shadow-black/20 transition-[opacity,scale,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-100 group-hover/card:rotate-45 group-hover/card:opacity-100 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+						<ArrowUpRight
+							aria-hidden="true"
+							className="size-5 text-[#1b314a]"
+						/>
 					</span>
 				</span>
-				<span className="flex flex-col gap-2 px-1">
-					<span className={`text-sm font-semibold ${TEXT}`}>
-						<span className="text-[#b52f2f] dark:text-[#ff7a7a]">
+				<span className="flex flex-col gap-2 px-1 pt-1">
+					<span
+						className={`flex items-center gap-2 text-sm font-semibold ${TEXT}`}
+					>
+						<span className="display-title text-lg font-bold tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
+							{pad(index + 1)}
+						</span>
+						<span aria-hidden="true" className="h-px w-5 bg-[#c98a2e]/50" />
+						<span className="text-[#8c5a12] dark:text-[#f2b45a]">
 							{WORK_KINDS[work.kind]}
 						</span>
 						{work.details.period && (
@@ -164,7 +173,7 @@ function WorkCard({
 						className={`display-title text-3xl leading-tight font-bold md:text-4xl ${STRONG}`}
 					>
 						{/* Soulignement qui se dessine au survol */}
-						<span className="bg-[linear-gradient(#f25353,#f25353)] bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:bg-[length:100%_3px]">
+						<span className="bg-[linear-gradient(#f2b45a,#f2b45a)] bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:bg-[length:100%_3px]">
 							{work.label}
 						</span>
 					</span>
@@ -205,48 +214,36 @@ export function RealisationsPage() {
 			<main
 				className={`mx-auto flex w-full ${WIDTH} flex-1 flex-col px-4 pb-24`}
 			>
-				<header className="grid gap-8 pt-12 pb-14 md:pt-20 md:pb-20 lg:grid-cols-[auto_minmax(0,22rem)] lg:items-end lg:justify-between lg:gap-12 xl:grid-cols-[auto_minmax(0,28rem)]">
-					<div className="flex flex-col gap-5">
-						<Reveal
-							as="p"
-							variant="fade"
-							className="text-sm font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]"
-						>
-							Portfolio · depuis {FIRST_YEAR}
-						</Reveal>
-						<h1 className="flex items-start gap-3 md:gap-5">
-							<RevealWords
-								as="span"
-								text="Réalisations"
-								className={`display-title text-5xl leading-[0.95] font-bold sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl ${STRONG}`}
-							/>
-							<Reveal
-								as="span"
-								variant="fade"
-								delay={400}
-								className={`${OUTLINE} text-2xl sm:text-4xl lg:text-5xl`}
-							>
-								({pad(WORKS.length)})
-							</Reveal>
-						</h1>
+				<header className="grid gap-8 pt-10 pb-14 md:pt-20 md:pb-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+					<div className="flex flex-col gap-4">
+						<Kicker instant>Portfolio · depuis {FIRST_YEAR}</Kicker>
+						<StackedTitle
+							as="h1"
+							instant
+							lines={["Mes réalisations,", "faites avec soin."]}
+							className="text-[2.6rem] leading-[1.02] sm:text-5xl md:text-6xl lg:text-7xl"
+						/>
+						<Bar />
 					</div>
-					<Reveal delay={200} className="flex flex-col gap-6">
+					<Reveal instant delay={400} className="flex flex-col gap-6">
 						<p
-							className={`text-lg font-medium leading-relaxed md:text-xl ${TEXT}`}
+							className={`text-lg font-medium leading-relaxed md:text-xl ${INK_SOFT}`}
 						>
 							Des missions pour de grands comptes aux sites d'indépendants :
 							chaque projet est pensé, construit et livré avec le même soin du
 							détail.
 						</p>
-						<dl className="grid grid-cols-3 gap-4 border-t border-[#d2c4a4] pt-5 dark:border-[#253c59]">
+						{/* Chiffres clés en tuiles bleu nuit, comme les repères du profil */}
+						<dl className="grid grid-cols-3 gap-3">
 							{(Object.keys(WORK_KINDS) as WorkKind[]).map((kind) => (
-								<div key={kind} className="flex flex-col gap-1">
-									<dt className={`text-sm font-medium ${TEXT}`}>
+								<div
+									key={kind}
+									className="flex flex-col-reverse items-center gap-1 rounded-2xl bg-[#1b314a] px-3 py-4 text-center"
+								>
+									<dt className="text-xs font-semibold text-[#f7ebd3]/80">
 										{WORK_KINDS[kind]}
 									</dt>
-									<dd
-										className={`display-title text-4xl font-bold tabular-nums ${STRONG}`}
-									>
+									<dd className="display-title text-3xl font-bold tabular-nums text-[#f2b45a]">
 										{pad(count(kind))}
 									</dd>
 								</div>
@@ -273,6 +270,7 @@ export function RealisationsPage() {
 							<WorkCard
 								key={work.label}
 								work={work}
+								index={position}
 								delay={(position % 2) * 120}
 								onOpen={() => openDetails(work)}
 							/>
@@ -280,31 +278,13 @@ export function RealisationsPage() {
 					</ul>
 				</section>
 
-				<Reveal variant="scale" className="mt-20 md:mt-28">
-					<section className="relative overflow-hidden rounded-3xl bg-[#253c59] p-8 md:p-14 dark:bg-[#1c2d44]">
-						<div
-							aria-hidden="true"
-							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#f25353]/30 blur-3xl"
-						/>
-						<div
-							aria-hidden="true"
-							className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#e4b962]/15 blur-3xl"
-						/>
-						<div className="relative flex flex-col gap-6">
-							<p className="text-sm font-semibold uppercase tracking-widest text-[#ff9a9a]">
-								Le prochain projet
-							</p>
-							<h2 className="display-title max-w-3xl text-4xl font-bold leading-[1.05] text-white md:text-6xl">
-								Et si le prochain, c'était le vôtre ?
-							</h2>
-							<p className="max-w-2xl text-lg font-medium leading-relaxed text-[#d5e0ec]">
-								Premier échange gratuit de 30 minutes pour en parler. Vous
-								recevez ensuite un devis clair, sans engagement.
-							</p>
-							<ContactButtons source="/realisations" onDark />
-						</div>
-					</section>
-				</Reveal>
+				<FlyerCta
+					id="realisations-cta-title"
+					title={["Et si le prochain,", "c'était le vôtre ?"]}
+					text="Premier échange gratuit de 30 minutes pour en parler. Vous recevez ensuite un devis clair, sans engagement."
+				>
+					<ContactButtons source="/realisations" />
+				</FlyerCta>
 			</main>
 
 			<LocalFooter className="max-w-7xl" />

@@ -10,7 +10,7 @@ import {
 import { cn } from "#/lib/utils";
 
 const BUTTON =
-	"flex-1 cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f25353]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf5ec] dark:focus-visible:ring-offset-[#172231]";
+	"flex-1 cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3a13f]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf5ec] dark:focus-visible:ring-offset-[#172231]";
 
 /**
  * Bandeau de consentement à la mesure d'audience. Accepter et Refuser ont le
@@ -59,7 +59,7 @@ export function CookieBanner() {
 		<section
 			aria-labelledby="cookie-banner-title"
 			className={cn(
-				"fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[24rem]",
+				"fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[24rem] print:hidden",
 				"rounded-3xl border border-[#d2c4a4] bg-[#faf5ec]/95 p-5 shadow-2xl shadow-[#253c59]/15 backdrop-blur-md dark:border-[#253c59] dark:bg-[#172231]/95 dark:shadow-black/40",
 				"transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
 				shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
@@ -68,7 +68,7 @@ export function CookieBanner() {
 			<div className="flex items-start gap-3">
 				<span
 					aria-hidden="true"
-					className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f25353]/12 text-[#d93a3a] dark:bg-[#f25353]/15 dark:text-[#ff7a7a]"
+					className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e3a13f]/12 text-[#8c5a12] dark:bg-[#e3a13f]/15 dark:text-[#f2b45a]"
 				>
 					<Cookie className="size-5" />
 				</span>
@@ -85,7 +85,7 @@ export function CookieBanner() {
 						<Link
 							to="/confidentialite"
 							hash="cookies"
-							className="whitespace-nowrap font-semibold text-[#b52f2f] underline underline-offset-4 hover:no-underline dark:text-[#ff7a7a]"
+							className="whitespace-nowrap font-semibold text-[#8c5a12] underline underline-offset-4 hover:no-underline dark:text-[#f2b45a]"
 						>
 							En savoir plus
 						</Link>
@@ -106,7 +106,10 @@ export function CookieBanner() {
 				<button
 					type="button"
 					onClick={() => choose("granted")}
-					className={cn(BUTTON, "bg-[#d93a3a] text-white hover:bg-[#c93434]")}
+					className={cn(
+						BUTTON,
+						"bg-[#f2b45a] text-[#1b314a] hover:bg-[#e9a440]",
+					)}
 				>
 					Accepter
 				</button>

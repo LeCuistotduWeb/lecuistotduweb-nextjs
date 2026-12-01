@@ -54,7 +54,7 @@ function DesignPanel() {
 						key={label}
 						className={`flex items-center justify-center gap-1.5 rounded-full border border-[#d2c4a4] py-1.5 text-xs font-semibold dark:border-[#253c59] ${STRONG}`}
 					>
-						<Icon aria-hidden="true" className="size-3.5 text-[#f25353]" />
+						<Icon aria-hidden="true" className="size-3.5 text-[#e3a13f]" />
 						{label}
 					</li>
 				))}
@@ -62,7 +62,7 @@ function DesignPanel() {
 			{/* Fenêtre de navigateur */}
 			<div className="overflow-hidden rounded-2xl bg-white shadow-lg shadow-[#253c59]/10 ring-1 ring-[#253c59]/10 dark:bg-[#0f1924] dark:ring-white/10">
 				<div className="flex items-center gap-1.5 border-b border-[#253c59]/10 px-4 py-2.5 dark:border-white/10">
-					{["#f25353", "#e4b962", "#3aa17e"].map((color) => (
+					{["#e3a13f", "#e4b962", "#3aa17e"].map((color) => (
 						<span
 							key={color}
 							className="size-2.5 rounded-full"
@@ -97,7 +97,7 @@ function DesignPanel() {
 								Nous contacter
 							</span>
 						</div>
-						<div className="aspect-[4/3] rounded-xl bg-[linear-gradient(135deg,#e4b962,#f25353_60%,#7a2f4d)] opacity-90" />
+						<div className="aspect-[4/3] rounded-xl bg-[linear-gradient(135deg,#e4b962,#e3a13f_60%,#7a2f4d)] opacity-90" />
 					</div>
 					<div className="grid grid-cols-3 gap-2">
 						{[0, 1, 2].map((i) => (
@@ -132,7 +132,7 @@ function GooglePanel() {
 					restaurant vernon
 				</span>
 			</div>
-			<div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-lg shadow-[#253c59]/10 ring-2 ring-[#f25353]/60 dark:bg-[#0f1924]">
+			<div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-lg shadow-[#253c59]/10 ring-2 ring-[#e3a13f]/60 dark:bg-[#0f1924]">
 				<div className="flex items-start justify-between gap-3">
 					<div className="flex flex-col gap-1">
 						<span className="text-xs font-semibold text-[#3aa17e]">
@@ -156,7 +156,7 @@ function GooglePanel() {
 							Vernon · Ouvert
 						</span>
 					</div>
-					<div className="aspect-square w-16 shrink-0 rounded-xl bg-[linear-gradient(135deg,#e4b962,#f25353)]" />
+					<div className="aspect-square w-16 shrink-0 rounded-xl bg-[linear-gradient(135deg,#e4b962,#e3a13f)]" />
 				</div>
 				<div className="grid grid-cols-3 gap-2">
 					{["Site web", "Itinéraire", "Appeler"].map((action) => (
@@ -180,9 +180,9 @@ function GooglePanel() {
 				{checks.map((label) => (
 					<li
 						key={label}
-						className={`flex items-center gap-1.5 rounded-full bg-[#f25353]/10 px-3 py-1 text-xs font-semibold dark:bg-[#f25353]/15 ${STRONG}`}
+						className={`flex items-center gap-1.5 rounded-full bg-[#e3a13f]/10 px-3 py-1 text-xs font-semibold dark:bg-[#e3a13f]/15 ${STRONG}`}
 					>
-						<Check aria-hidden="true" className="size-3.5 text-[#f25353]" />
+						<Check aria-hidden="true" className="size-3.5 text-[#e3a13f]" />
 						{label}
 					</li>
 				))}
@@ -297,7 +297,7 @@ function CodePanel() {
 		<div className="flex flex-col gap-4">
 			<div className="overflow-hidden rounded-2xl bg-[#1e2430] shadow-lg shadow-[#253c59]/20 ring-1 ring-black/10">
 				<div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
-					{["#f25353", "#e4b962", "#3aa17e"].map((color) => (
+					{["#e3a13f", "#e4b962", "#3aa17e"].map((color) => (
 						<span
 							key={color}
 							className="size-2.5 rounded-full"
@@ -340,9 +340,9 @@ function CodePanel() {
 					(label) => (
 						<li
 							key={label}
-							className={`flex items-center gap-1.5 rounded-full bg-[#f25353]/10 px-3 py-1 text-xs font-semibold dark:bg-[#f25353]/15 ${STRONG}`}
+							className={`flex items-center gap-1.5 rounded-full bg-[#e3a13f]/10 px-3 py-1 text-xs font-semibold dark:bg-[#e3a13f]/15 ${STRONG}`}
 						>
-							<Check aria-hidden="true" className="size-3.5 text-[#f25353]" />
+							<Check aria-hidden="true" className="size-3.5 text-[#e3a13f]" />
 							{label}
 						</li>
 					),
@@ -357,7 +357,7 @@ function AppPanel() {
 	const rows = [
 		["À livrer", "#e4b962"],
 		["Livrée", "#3aa17e"],
-		["À relancer", "#f25353"],
+		["À relancer", "#e3a13f"],
 		["Livrée", "#3aa17e"],
 		["À livrer", "#e4b962"],
 		["Livrée", "#3aa17e"],
@@ -383,7 +383,7 @@ function AppPanel() {
 					))}
 				</div>
 			</div>
-			<span className="flex size-9 items-center justify-center rounded-full bg-[#f25353] shadow-md shadow-[#f25353]/30">
+			<span className="flex size-9 items-center justify-center rounded-full bg-[#e3a13f] shadow-md shadow-[#e3a13f]/30">
 				<ArrowRight aria-hidden="true" className="size-4 text-white" />
 			</span>
 			{/* Application */}
@@ -458,7 +458,7 @@ function Heading({ id }: { id: ZonePanelId }) {
 	const { eyebrow, title } = HEADINGS[id];
 	return (
 		<div className="relative flex flex-col gap-1">
-			<p className="text-xs font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]">
+			<p className="text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
 				{eyebrow}
 			</p>
 			<p className={`display-title text-2xl font-bold lg:text-3xl ${STRONG}`}>

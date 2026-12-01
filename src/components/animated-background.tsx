@@ -25,7 +25,7 @@ type Blob = {
 	dark: { rgb: Rgb; a: number };
 };
 
-const CORAL: Rgb = [242, 83, 83];
+const CORAL: Rgb = [227, 161, 63];
 const AMBER: Rgb = [228, 185, 98];
 const NAVY: Rgb = [37, 60, 89];
 const SKY: Rgb = [80, 150, 230];

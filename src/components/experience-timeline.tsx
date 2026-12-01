@@ -93,14 +93,14 @@ export function ExperienceTimeline() {
 						aria-hidden="true"
 						className="absolute top-0 bottom-0 left-3 w-px bg-[#253c59]/15 md:hidden dark:bg-white/15"
 					>
-						<span className="absolute inset-0 origin-top scale-y-[var(--scroll-progress,1)] bg-linear-to-b from-[#f25353] to-[#e4b962]" />
+						<span className="absolute inset-0 origin-top scale-y-[var(--scroll-progress,1)] bg-linear-to-b from-[#e3a13f] to-[#e4b962]" />
 					</span>
 					{/* Desktop : trait horizontal, plein à la fin de la course */}
 					<span
 						aria-hidden="true"
 						className="absolute top-[2.875rem] right-0 left-0 hidden h-px bg-[#253c59]/15 md:block dark:bg-white/15"
 					>
-						<span className="absolute inset-y-0 left-0 w-[calc(50vw+var(--scroll-progress,0)*(100%-50vw))] max-w-full bg-linear-to-r from-[#e4b962] to-[#f25353]" />
+						<span className="absolute inset-y-0 left-0 w-[calc(50vw+var(--scroll-progress,0)*(100%-50vw))] max-w-full bg-linear-to-r from-[#e4b962] to-[#e3a13f]" />
 					</span>
 
 					{STEPS.map((step) => {
@@ -115,7 +115,7 @@ export function ExperienceTimeline() {
 										"text-sm font-semibold tracking-wide",
 										formation
 											? "text-[#8a6a1f] dark:text-[#e4b962]"
-											: "text-[#b52f2f] dark:text-[#ff7a7a]",
+											: "text-[#8c5a12] dark:text-[#f2b45a]",
 									)}
 								>
 									{step.period}
@@ -129,13 +129,13 @@ export function ExperienceTimeline() {
 									aria-hidden="true"
 									className={cn(
 										"absolute top-0.5 -left-7 flex size-5 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-[#faf5ec] md:static md:my-4 md:translate-x-0 dark:bg-[#121e2a]",
-										formation ? "border-[#e4b962]" : "border-[#f25353]",
+										formation ? "border-[#e4b962]" : "border-[#e3a13f]",
 									)}
 								>
 									{formation ? (
 										<GraduationCap className="size-3 text-[#b8902e] dark:text-[#e4b962]" />
 									) : (
-										<span className="size-2.5 rounded-full bg-[#f25353]" />
+										<span className="size-2.5 rounded-full bg-[#e3a13f]" />
 									)}
 								</span>
 								<Reveal

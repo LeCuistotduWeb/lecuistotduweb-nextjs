@@ -24,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 function Laptop({ active, mounted }: { active: number; mounted: Set<number> }) {
 	return (
 		<div aria-hidden="true" className="relative w-full select-none">
-			<div className="absolute -inset-10 -z-10 rounded-[4rem] bg-[#f25353]/15 blur-3xl" />
+			<div className="absolute -inset-10 -z-10 rounded-[4rem] bg-[#e3a13f]/15 blur-3xl" />
 			<div className="relative aspect-video overflow-hidden rounded-t-2xl border-[10px] border-b-[14px] border-[#253c59] bg-[#1c2a3a] shadow-2xl shadow-[#253c59]/30 dark:border-[#0d1520]">
 				{WORKS.map((work, i) =>
 					mounted.has(i) ? (
@@ -64,11 +64,11 @@ function AllProjectsButton({ className }: { className?: string }) {
 			)}
 		>
 			<span
-				className={`underline-offset-4 decoration-[#f25353] group-hover:underline ${STRONG}`}
+				className={`underline-offset-4 decoration-[#e3a13f] group-hover:underline ${STRONG}`}
 			>
 				Voir toutes les réalisations
 			</span>
-			<span className="flex size-10 items-center justify-center rounded-full border border-[#253c59]/25 transition-[background-color,border-color,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:border-[#f25353] group-hover:bg-[#f25353] dark:border-white/25">
+			<span className="flex size-10 items-center justify-center rounded-full border border-[#253c59]/25 transition-[background-color,border-color,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:border-[#e3a13f] group-hover:bg-[#e3a13f] dark:border-white/25">
 				<ArrowUpRight
 					aria-hidden="true"
 					className="size-4 text-[#253c59] transition-colors group-hover:text-white dark:text-white"
@@ -161,7 +161,7 @@ export function ProjectsStory() {
 							)}
 						>
 							<p className={`text-sm font-semibold ${TEXT}`}>
-								<span className="text-[#b52f2f] dark:text-[#ff7a7a]">
+								<span className="text-[#8c5a12] dark:text-[#f2b45a]">
 									{WORK_KINDS[work.kind]}
 								</span>
 								{work.details.period && (
@@ -241,7 +241,7 @@ export function ProjectsStory() {
 											className={cn(
 												"block h-2 rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
 												index === current
-													? "w-8 bg-[#f25353]"
+													? "w-8 bg-[#e3a13f]"
 													: "w-2 bg-[#253c59]/25 group-hover/dot:bg-[#253c59]/50 dark:bg-white/25 dark:group-hover/dot:bg-white/50",
 											)}
 										/>
@@ -251,7 +251,7 @@ export function ProjectsStory() {
 							<p
 								className={`truncate text-sm font-semibold tabular-nums ${TEXT}`}
 							>
-								<span className="text-[#f25353]">{pad(current + 1)}</span> /{" "}
+								<span className="text-[#e3a13f]">{pad(current + 1)}</span> /{" "}
 								{pad(WORKS.length)} · {WORKS[current].label}
 							</p>
 						</div>

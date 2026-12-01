@@ -36,7 +36,7 @@ export function ProjectDetailsDialog({
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
-				className={`grid max-h-[92svh] gap-0 overflow-y-auto rounded-2xl border-[#d2c4a4] bg-[#faf5ec] p-0 sm:max-w-5xl md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:overflow-hidden dark:border-[#1c2a3a] dark:bg-[#121e2a] ${CLOSE}:top-4 ${CLOSE}:right-4 ${CLOSE}:z-10 ${CLOSE}:rounded-full ${CLOSE}:bg-white/90 ${CLOSE}:p-2 ${CLOSE}:text-[#253c59] ${CLOSE}:opacity-100 ${CLOSE}:shadow-md ${CLOSE}:backdrop-blur ${CLOSE}:transition-transform ${CLOSE}:hover:rotate-90 ${CLOSE}:focus:ring-0 ${CLOSE}:focus:ring-offset-0 ${CLOSE}:focus-visible:ring-2 ${CLOSE}:focus-visible:ring-[#f25353]`}
+				className={`grid max-h-[92svh] gap-0 overflow-y-auto rounded-2xl border-[#d2c4a4] bg-[#faf5ec] p-0 sm:max-w-5xl md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:overflow-hidden dark:border-[#1c2a3a] dark:bg-[#121e2a] ${CLOSE}:top-4 ${CLOSE}:right-4 ${CLOSE}:z-10 ${CLOSE}:rounded-full ${CLOSE}:bg-white/90 ${CLOSE}:p-2 ${CLOSE}:text-[#253c59] ${CLOSE}:opacity-100 ${CLOSE}:shadow-md ${CLOSE}:backdrop-blur ${CLOSE}:transition-transform ${CLOSE}:hover:rotate-90 ${CLOSE}:focus:ring-0 ${CLOSE}:focus:ring-offset-0 ${CLOSE}:focus-visible:ring-2 ${CLOSE}:focus-visible:ring-[#e3a13f]`}
 			>
 				<div className="relative flex items-center justify-center overflow-hidden bg-[#253c59] p-5 md:p-8">
 					{/* Fond : la même capture, floutée et agrandie */}
@@ -74,7 +74,7 @@ export function ProjectDetailsDialog({
 							style={delay(80)}
 							className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold ${RISE}`}
 						>
-							<span className="text-[#b52f2f] dark:text-[#ff7a7a]">
+							<span className="text-[#8c5a12] dark:text-[#f2b45a]">
 								{WORK_KINDS[work.kind]}
 							</span>
 							{details.period && (
@@ -108,7 +108,7 @@ export function ProjectDetailsDialog({
 								<li key={item} className="flex gap-3">
 									<span
 										aria-hidden="true"
-										className="mt-2 size-1.5 shrink-0 rounded-full bg-[#f25353]"
+										className="mt-2 size-1.5 shrink-0 rounded-full bg-[#e3a13f]"
 									/>
 									{item}
 								</li>
@@ -141,12 +141,12 @@ export function ProjectDetailsDialog({
 							onClick={() =>
 								trackEvent("click_project_link", { project: work.label })
 							}
-							className={`group mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-[#d93a3a] px-5 py-2.5 font-semibold shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434] ${RISE}`}
+							className={`group mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 font-semibold shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440] ${RISE}`}
 						>
 							{/* Couleur portée par un span : le style global `a { color }` est hors layer */}
-							<span className="text-white">Voir le site</span>
+							<span className="text-[#1b314a]">Voir le site</span>
 							<ArrowUpRight
-								className="size-4 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+								className="size-4 text-[#1b314a] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
 								aria-hidden="true"
 							/>
 						</a>
