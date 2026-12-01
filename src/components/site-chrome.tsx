@@ -12,6 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 // réalisations) et pied de page du site.
 
 const NAV = [
+	{ to: "/profil", hash: undefined, label: "Profil" },
 	{ to: "/realisations", hash: undefined, label: "Réalisations" },
 	{ to: "/tarifs", hash: undefined, label: "Tarifs" },
 ] as const;
@@ -91,6 +92,7 @@ export function SiteHeader({ className }: { className?: string }) {
 
 // Pages du site reprises dans le pied de page
 const SITE_LINKS = [
+	{ to: "/profil", hash: undefined, label: "Profil" },
 	{ to: "/realisations", hash: undefined, label: "Réalisations" },
 	{ to: "/", hash: "offre", label: "Offres" },
 	{ to: "/tarifs", hash: undefined, label: "Tarifs" },

@@ -92,9 +92,12 @@ test("contact form validates before sending", async ({ page }) => {
 	await expect(form.getByLabel("Nom")).toHaveAttribute("aria-invalid", "true");
 });
 
-test("/profil redirects to the experience chapter", async ({ page }) => {
+test("/profil shows the profile page", async ({ page }) => {
 	await page.goto("/profil");
-	await expect(page).toHaveURL(/\/#experience$/);
+	await expect(page).toHaveURL(/\/profil$/);
+	await expect(page.getByRole("heading", { level: 1 })).toContainText(
+		"développeur web freelance",
+	);
 });
 
 test("/freelance redirects to the offer chapter", async ({ page }) => {
