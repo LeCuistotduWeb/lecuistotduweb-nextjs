@@ -1,5 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import {
+	ArrowRight,
+	Award,
+	CalendarDays,
+	Code2,
+	MapPin,
+	Server,
+} from "lucide-react";
 import { siteConfig } from "#/config";
 import { trackEvent } from "#/lib/analytics";
 import { bookingUrl, openBooking } from "#/lib/booking";
@@ -13,68 +20,23 @@ import { FreelanceStatusBadge } from "./freelance-status-badge";
 import { OrbitAvatar } from "./orbit-avatar";
 
 // Hero de l'accueil, dans l'esprit du flyer : bandeau bleu nuit pleine
-// largeur, titre empilé crème / jaune, sceau de la carte de visite (cible du
-// vol de l'avatar à la fin de l'écran de chargement) et carte numérotée.
+// largeur, titre empilé crème / jaune, avatar orbital (cible du
+// vol de l'avatar à la fin de l'écran de chargement) et pastilles flottantes.
 
-const SOLUTIONS = [
-	"Site vitrine",
-	"Refonte de site",
-	"Boutique en ligne",
-	"Application sur mesure",
-	"Référencement local",
+const CHIPS = [
+	{ icon: Code2, label: "React / Next.js", className: "top-[6%] -left-[12%]" },
+	{
+		icon: Server,
+		label: "Node.js · TypeScript",
+		className: "top-[24%] -right-[16%]",
+	},
+	{
+		icon: Award,
+		label: "8 ans d'expérience",
+		className: "bottom-[20%] -left-[18%]",
+	},
+	{ icon: MapPin, label: "Vernon (27)", className: "bottom-[4%] -right-[6%]" },
 ];
-
-const FACTS = [
-	"8 ans d'expérience",
-	"React / Next.js",
-	"Node.js · TypeScript",
-	`${siteConfig.local.city} (27)`,
-];
-
-/** Anneaux et points décoratifs du flyer, placés autour du sceau */
-function Decor() {
-	return (
-		<div aria-hidden="true" className="pointer-events-none absolute inset-0">
-			<span className="absolute top-[4%] left-[6%] size-4 rounded-full border-2 border-[#f7ebd3] md:size-6" />
-			<span className="absolute top-[2%] right-[14%] size-2.5 rounded-full bg-[#f2b45a] md:size-3" />
-			<span className="absolute top-[18%] right-[2%] size-7 rounded-full border-[3px] border-[#f2b45a] md:size-10" />
-			<span className="absolute bottom-[10%] left-[1%] size-8 rounded-full border-[3px] border-[#f2b45a] md:size-11" />
-			<span className="absolute bottom-[4%] left-[18%] size-2 rounded-full bg-[#f2b45a] md:size-2.5" />
-			<span className="absolute right-[8%] bottom-[30%] size-3.5 rounded-full border-2 border-[#f7ebd3] md:size-5" />
-		</div>
-	);
-}
-
-/** Carte crème numérotée « Mes solutions » (comme sur le flyer) */
-function SolutionsCard({ className }: { className?: string }) {
-	return (
-		<div
-			className={cn(
-				"w-72 rounded-2xl bg-[#f7ebd3] p-5 shadow-[6px_8px_0_#16263a] md:w-76 md:p-6",
-				className,
-			)}
-		>
-			<p className="text-xs font-semibold text-[#253c59]/80">Mes solutions</p>
-			<p className="display-title mt-0.5 text-xl font-bold text-[#253c59] md:text-2xl">
-				Pour votre entreprise
-			</p>
-			<span className="mt-2 block h-1 w-12 rounded-full bg-[#f2b45a]" />
-			<ol className="mt-4 flex flex-col gap-2.5">
-				{SOLUTIONS.map((label, index) => (
-					<li
-						key={label}
-						className="flex items-baseline gap-3 text-sm font-semibold text-[#253c59] md:text-[0.95rem]"
-					>
-						<span className="w-5 shrink-0 tabular-nums text-[#c98a2e]">
-							{String(index + 1).padStart(2, "0")}
-						</span>
-						{label}
-					</li>
-				))}
-			</ol>
-		</div>
-	);
-}
 
 export function HomeHero() {
 	const avatarParallax = useParallax<HTMLDivElement>(-0.08);
@@ -157,52 +119,38 @@ export function HomeHero() {
 						/>
 					</Link>
 				</Reveal>
-				<Reveal
-					as="ul"
-					variant="fade"
-					delay={900}
-					className="flex flex-wrap gap-2"
-				>
-					{FACTS.map((fact) => (
-						<li
-							key={fact}
-							className="flex items-center gap-2 rounded-full bg-[#1b314a] px-3.5 py-1.5 text-sm font-semibold text-[#f7ebd3]"
-						>
-							<span
-								aria-hidden="true"
-								className="size-1.5 rounded-full bg-[#f2b45a]"
-							/>
-							{fact}
-						</li>
-					))}
-				</Reveal>
 			</div>
 
-			<div className="relative order-first flex justify-center py-6 md:order-none md:py-10">
-				{/* Grand disque sombre derrière le sceau, comme sur le flyer */}
+			<div className="relative order-first flex justify-center md:order-none">
 				<div
 					aria-hidden="true"
-					className="absolute top-1/2 left-1/2 size-[min(118%,40rem)] max-md:size-[22rem] -translate-1/2 rounded-full bg-[#1b314a]"
+					className="absolute top-1/2 left-1/2 size-[110%] max-w-[34rem] -translate-1/2 rounded-full bg-[radial-gradient(circle,#f2535333,transparent_65%)] blur-2xl"
 				/>
-				<Decor />
-				<div className="relative lg:-translate-x-[24%]">
-					<div ref={avatarParallax} className="relative">
-						{/* Pas de révélation : l'avatar de l'écran de chargement atterrit ici */}
-						<div data-avatar-target>
-							<OrbitAvatar
-								size={360}
-								ring
-								className="max-md:size-52! md:max-lg:size-72!"
-							/>
-						</div>
-						<Reveal
-							variant="rise"
-							delay={500}
-							className="absolute top-[56%] left-[66%] hidden lg:block"
-						>
-							<SolutionsCard />
-						</Reveal>
+				<div ref={avatarParallax} className="relative">
+					{/* Pas de révélation : l'avatar de l'écran de chargement atterrit ici */}
+					<div data-avatar-target>
+						<OrbitAvatar
+							size={380}
+							text="LE CUISTOT DU WEB"
+							repeat={2}
+							className="max-md:size-56! md:max-lg:size-80!"
+						/>
 					</div>
+					<ul aria-hidden="true" className="hidden xl:block">
+						{CHIPS.map(({ icon: Icon, label, className }, index) => (
+							<li
+								key={label}
+								className={cn(
+									"absolute flex items-center gap-2 whitespace-nowrap rounded-full border border-[#d2c4a4] bg-[#faf5ec]/90 px-4 py-2 text-sm font-semibold text-[#253c59] shadow-lg shadow-[#253c59]/10 backdrop-blur-sm animate-[hero-float_6s_ease-in-out_infinite] motion-reduce:animate-none dark:border-[#253c59] dark:bg-[#172231]/90 dark:text-white",
+									className,
+								)}
+								style={{ animationDelay: `${index * -1.5}s` }}
+							>
+								<Icon className="size-4 text-[#f25353]" />
+								{label}
+							</li>
+						))}
+					</ul>
 				</div>
 			</div>
 		</div>

@@ -1,28 +1,21 @@
 import { useId } from "react";
 import { cn } from "#/lib/utils";
 
-// Sceau de la carte de visite : disque bleu nuit, texte en cercle et avatar
-// sur son disque jaune au centre (proportions de la carte Figma).
-const AVATAR_RATIO = 0.68;
-// Rayon du chemin du texte dans le viewBox 200 (entre l'avatar et le bord)
-const TEXT_RADIUS = 83;
-const ORBIT_LENGTH = 2 * Math.PI * TEXT_RADIUS;
-
-export const SEAL_TEXT = "LE CUISTOT DU WEB • DÉVELOPPEUR WEB INDÉPENDANT";
+// L'avatar occupe 110px pour un cercle de 176px
+const AVATAR_RATIO = 150 / 176;
+// Circonférence du chemin de l'anneau (rayon 88 dans le viewBox 200)
+const ORBIT_LENGTH = 2 * Math.PI * 88;
 
 export function OrbitAvatar({
 	size = 176,
-	text = SEAL_TEXT,
-	repeat = 1,
-	ring = false,
+	text = "OPEN TO WORK",
+	repeat = 3,
 	className,
 }: {
 	size?: number;
 	text?: string;
 	/** Nombre de répétitions du texte sur l'anneau (moins si le texte est long) */
 	repeat?: number;
-	/** Anneau jaune autour du sceau, comme sur le flyer */
-	ring?: boolean;
 	className?: string;
 }) {
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -34,50 +27,29 @@ export function OrbitAvatar({
 			className={cn("relative shrink-0", className)}
 			style={{ width: size, height: size }}
 		>
-			{ring && (
-				<span
-					aria-hidden="true"
-					className="absolute -inset-[7%] rounded-full border-[3px] border-[#f2b45a] md:border-4"
-				/>
-			)}
 			<svg
 				viewBox="0 0 200 200"
-				className="absolute inset-0 h-full w-full"
+				className="absolute inset-0 w-full h-full animate-orbit"
 				aria-hidden="true"
 			>
-				<circle cx="100" cy="100" r="100" fill="#2e4a6b" />
-				<g
-					className="animate-orbit"
-					style={{
-						animationDuration: "40s",
-						transformBox: "view-box",
-						transformOrigin: "100px 100px",
-					}}
-				>
-					<defs>
-						<path
-							id={orbitId}
-							d={`M 100,100 m -${TEXT_RADIUS},0 a ${TEXT_RADIUS},${TEXT_RADIUS} 0 1,1 ${2 * TEXT_RADIUS},0 a ${TEXT_RADIUS},${TEXT_RADIUS} 0 1,1 -${2 * TEXT_RADIUS},0`}
-							fill="none"
-						/>
-					</defs>
-					<text
-						fontSize="10.5"
-						fontWeight="700"
-						fill="#f25353"
-						dominantBaseline="central"
+				<defs>
+					<path
+						id={orbitId}
+						d="M 100,100 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"
+						fill="none"
+					/>
+				</defs>
+				<text fontSize="11" fontWeight="700" fill="#f25353" letterSpacing={0}>
+					<textPath
+						href={`#${orbitId}`}
+						// L'espacement des lettres s'ajuste pour que le texte fasse tout le tour
+						textLength={ORBIT_LENGTH}
+						lengthAdjust="spacing"
 					>
-						<textPath
-							href={`#${orbitId}`}
-							// L'espacement des lettres s'ajuste pour que le texte fasse tout le tour
-							textLength={ORBIT_LENGTH}
-							lengthAdjust="spacing"
-						>
-							{/* Espace insécable final : sinon il est rogné et le « • » colle au début du texte */}
-							{`${text} • `.repeat(repeat)}
-						</textPath>
-					</text>
-				</g>
+						{/* Espace insécable final : sinon il est rogné et le « • » colle au début du texte */}
+						{`${text} •\u00A0`.repeat(repeat)}
+					</textPath>
+				</text>
 			</svg>
 			<div className="absolute inset-0 flex items-center justify-center">
 				<img
