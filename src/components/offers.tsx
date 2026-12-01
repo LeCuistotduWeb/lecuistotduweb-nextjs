@@ -6,14 +6,17 @@ import {
 	Code2,
 	LifeBuoy,
 	type LucideIcon,
+	MapPin,
 } from "lucide-react";
 import { FEATURED_OFFER, SECONDARY_OFFERS, STEPS } from "#/data/offers";
 import { trackEvent } from "#/lib/analytics";
 import { bookingUrl, openBooking } from "#/lib/booking";
 import { requestContactTopic } from "#/lib/contact";
+import { METIER_LINKS, type ServiceLink, ZONE_LINKS } from "#/lib/navigation";
 import { Reveal, useScrollProgress } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 import { BentoCard } from "./bento-card";
+import { IconDot } from "./flyer";
 import { Spotlight, trackSpotlight } from "./spotlight";
 
 // Le style global `a { color }` n'est pas dans un layer : la couleur du texte
@@ -297,6 +300,89 @@ export function ProcessCard({ className }: { className?: string }) {
 					</a>
 				)}
 			</div>
+		</BentoCard>
+	);
+}
+
+function ZoneLink({ link, text }: { link: ServiceLink; text?: string }) {
+	return (
+		<Link
+			to={link.to}
+			onClick={() => trackEvent("click_home_zone", { to: link.to })}
+			className="group/link font-semibold"
+		>
+			<span className="text-[#253c59] underline decoration-[#f2b45a] decoration-2 underline-offset-4 group-hover/link:text-[#8c5a12] dark:text-[#f7ebd3] dark:group-hover/link:text-[#f2b45a]">
+				{text ?? link.label}
+			</span>
+		</Link>
+	);
+}
+
+/**
+ * Sites par métier (cartes cliquables vers les pages métier) et zones
+ * d'intervention (liens vers les pages locales).
+ */
+export function ServicesCard({ className }: { className?: string }) {
+	const [vernon, evreux, eure] = ZONE_LINKS;
+	return (
+		<BentoCard className={cn("flex flex-col gap-8 p-6 md:p-10", className)}>
+			<div className="flex flex-col gap-2">
+				<h3 className="display-title text-2xl md:text-3xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
+					Un site pensé pour votre métier
+				</h3>
+				<span
+					aria-hidden="true"
+					className="h-1 w-12 rounded-full bg-[#f2b45a]"
+				/>
+			</div>
+			<ul className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-5">
+				{METIER_LINKS.map((link, index) => {
+					const Icon = link.icon;
+					return (
+						<Reveal as="li" key={link.to} variant="rise" delay={index * 120}>
+							<Link
+								to={link.to}
+								onClick={() =>
+									trackEvent("click_home_service", { to: link.to })
+								}
+								className="group/tile flex h-full flex-col gap-4 rounded-2xl border border-[#253c59]/12 p-5 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[#f2b45a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:border-[#f7ebd3]/12 dark:hover:border-[#f2b45a] dark:focus-visible:outline-[#f7ebd3]"
+							>
+								<IconDot className="transition-transform duration-300 group-hover/tile:-rotate-6 group-hover/tile:scale-110">
+									<Icon />
+								</IconDot>
+								<span className="flex flex-col gap-1.5">
+									<span className="display-title text-lg md:text-xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
+										{link.label}
+									</span>
+									<span className="text-sm font-medium leading-relaxed text-[#253c59]/75 dark:text-[#f7ebd3]/75">
+										{link.text}
+									</span>
+								</span>
+								<span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold">
+									<span className="text-[#8c5a12] dark:text-[#f2b45a]">
+										En savoir plus
+									</span>
+									<ArrowRight
+										aria-hidden="true"
+										className="size-4 text-[#8c5a12] transition-transform group-hover/tile:translate-x-0.5 dark:text-[#f2b45a]"
+									/>
+								</span>
+							</Link>
+						</Reveal>
+					);
+				})}
+			</ul>
+			<p className="flex items-start gap-2 border-t border-[#d2c4a4] pt-6 text-sm font-medium leading-relaxed text-[#253c59]/80 md:text-base dark:border-[#f7ebd3]/12 dark:text-[#f7ebd3]/80">
+				<MapPin
+					aria-hidden="true"
+					className="mt-0.5 size-4 shrink-0 text-[#c98a2e] md:mt-1 dark:text-[#f2b45a]"
+				/>
+				<span>
+					J'interviens à <ZoneLink link={vernon} />, <ZoneLink link={evreux} />{" "}
+					et dans <ZoneLink link={eure} text="toute l'Eure" />, en visio ou sur
+					place.
+				</span>
+			</p>
 		</BentoCard>
 	);
 }

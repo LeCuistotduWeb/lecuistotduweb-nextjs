@@ -7,7 +7,12 @@ import type { ParcoursId } from "#/lib/views";
 import { ContactCard } from "./contact-card";
 import { ExperienceTimeline } from "./experience-timeline";
 import { HomeHero } from "./home-hero";
-import { FeaturedOffer, ProcessCard, SecondaryOffer } from "./offers";
+import {
+	FeaturedOffer,
+	ProcessCard,
+	SecondaryOffer,
+	ServicesCard,
+} from "./offers";
 import { ProjectsStory } from "./projects-story";
 import { LocalFooter } from "./site-chrome";
 import { StackBand } from "./stack-band";
@@ -131,6 +136,9 @@ export function Chapters() {
 				</Item>
 				<Item className="col-span-1 md:col-span-2" delay={240}>
 					<SecondaryOffer index={1} />
+				</Item>
+				<Item className={FULL} delay={120}>
+					<ServicesCard />
 				</Item>
 				<Item className={FULL} delay={120}>
 					<ProcessCard />

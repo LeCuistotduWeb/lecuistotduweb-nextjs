@@ -27,6 +27,7 @@ import { ScrollyStory } from "./local-scrolly";
 import { LocalShowcase, PhoneMockup, ZoneMap } from "./local-showcase";
 import { OrbitAvatar } from "./orbit-avatar";
 import { ProcessTimeline } from "./process-timeline";
+import { RelatedPages } from "./related-pages";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
 // Gabarit des pages locales, au style du flyer (comme l'accueil et la page
@@ -458,6 +459,9 @@ export function LocalEditorialPage({ path }: { path: string }) {
 						))}
 					</BentoCard>
 				</Section>
+
+				{/* Maillage : autres métiers et zones */}
+				<RelatedPages path={path} />
 
 				<FlyerCta
 					id="local-cta-title"

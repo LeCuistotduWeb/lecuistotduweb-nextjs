@@ -11,6 +11,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { trackEvent } from "#/lib/analytics";
 import { cn } from "#/lib/utils";
 import { VIEWS, type ViewId, viewHash } from "#/lib/views";
+import { ServicesMenu } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 const VIEW_ICONS: Record<ViewId, LucideIcon> = {
@@ -133,6 +134,12 @@ export function ViewNav({
 						);
 					})}
 				</ul>
+				{/* Pages métier et de zone (desktop ; en mobile, liens dans le
+				    chapitre Offres et le pied de page) */}
+				<ServicesMenu
+					className="hidden shrink-0 sm:block"
+					buttonClassName="px-4 py-1.5 hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15"
+				/>
 				<span
 					aria-hidden="true"
 					className="mx-1.5 h-5 w-px shrink-0 bg-[#d2c4a4] dark:bg-[#253c59]"
