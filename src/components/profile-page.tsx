@@ -1,6 +1,6 @@
 import {
-	ChefHat,
 	Code2,
+	Cpu,
 	Gamepad2,
 	Gem,
 	GraduationCap,
@@ -31,8 +31,8 @@ const WIDTH = "max-w-7xl";
 const { local } = siteConfig;
 
 const FACTS = [
-	"Ancien cuisinier",
 	"Développeur depuis 2017",
+	"8 ans d'expérience",
 	`${local.city} (27), ${local.region}`,
 ];
 
@@ -67,7 +67,7 @@ const VALEURS: Item[] = [
 	{
 		icon: Gem,
 		title: "Le travail soigné",
-		text: "La cuisine m'a appris qu'un plat se juge aux détails. Je soigne de la même façon chaque page, chaque ligne de code, jusqu'à la dernière finition.",
+		text: "Un site se juge aux détails : rapidité, accessibilité, code propre, testé et documenté. Je soigne chaque page et chaque ligne, jusqu'à la dernière finition.",
 	},
 	{
 		icon: MapPin,
@@ -82,7 +82,7 @@ const VALEURS: Item[] = [
 	{
 		icon: Telescope,
 		title: "La curiosité",
-		text: "Touche-à-tout dans l'âme, j'aime découvrir, tester et repousser mes limites. C'est ce qui me garde à jour, pour vous proposer les bonnes solutions.",
+		text: "Je fais de la veille en continu et je teste les nouveaux outils avant de vous les proposer. Touche-à-tout, j'aime apprendre et repousser mes limites.",
 	},
 	{
 		icon: GraduationCap,
@@ -93,14 +93,14 @@ const VALEURS: Item[] = [
 
 const PASSIONS: Item[] = [
 	{
-		icon: ChefHat,
-		title: "La cuisine",
-		text: "Mon premier métier, et l'origine du Cuistot du Web. J'y ai gagné la rigueur, la précision et le goût de faire plaisir.",
-	},
-	{
 		icon: Code2,
 		title: "Le code",
-		text: "Ma deuxième cuisine depuis 2017 : imaginer, assembler, goûter, ajuster, jusqu'à ce que tout tombe juste.",
+		text: "Une passion avant d'être un métier : comprendre comment ça marche, construire, optimiser. Je développe aussi mes propres projets, comme l'application Rangeo.",
+	},
+	{
+		icon: Cpu,
+		title: "L'IA",
+		text: "Claude Code, MCP, assistants sur mesure : j'explore l'IA au quotidien pour coder mieux et plus vite, et pour l'intégrer à vos projets quand elle est utile.",
 	},
 	{
 		icon: Guitar,
@@ -120,7 +120,7 @@ const PASSIONS: Item[] = [
 	{
 		icon: Gamepad2,
 		title: "Les jeux vidéo",
-		text: "Joueur occasionnel et nostalgique : la saga Zelda, GoldenEye sur Nintendo 64 et Counter-Strike sur PC.",
+		text: "Joueur occasionnel et un brin nostalgique : les jeux qui ont bercé mon enfance m'ont aussi donné envie de créer.",
 	},
 ];
 
@@ -256,9 +256,10 @@ export function ProfilePage() {
 							delay={550}
 							className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 md:text-xl dark:text-[#f7ebd3]/85"
 						>
-							Derrière Le Cuistot du Web, il y a un ancien cuisinier devenu
-							développeur. Voici ce qui me guide dans mon travail, et ce qui
-							m'anime en dehors. Pour le reste, on en parle autour d'un café, à{" "}
+							Développeur web depuis 2017, je conçois des sites et des
+							applications rapides, accessibles et faciles à faire évoluer.
+							Voici ce qui me guide dans mon travail et ce qui m'anime au
+							quotidien. Pour le reste, on en parle autour d'un café, à{" "}
 							{local.city} ou ailleurs dans l'Eure.
 						</Reveal>
 						<Reveal
@@ -375,7 +376,7 @@ export function ProfilePage() {
 								Ce qui m'anime,
 							</span>
 							<span className="text-[#a86d1a] dark:text-[#f2b45a]">
-								loin de l'écran.
+								dans le code et en dehors.
 							</span>
 						</h2>
 					</div>
