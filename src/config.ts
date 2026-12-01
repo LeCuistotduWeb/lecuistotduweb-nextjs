@@ -106,5 +106,5 @@ export const siteConfig = {
 	},
 	title: "Gaëtan Boyron — Développeur web freelance à Vernon (Eure)",
 	description:
-		"Développeur web freelance à Vernon (Eure), 8 ans d'expérience (Fnac Darty, Infogreffe). Sites internet sur mesure pour restaurants, salons et TPE/PME, applications React/Node.js en régie ou au forfait.",
+		"Développeur web freelance à Vernon (Eure), 8 ans d'expérience (Fnac Darty, Infogreffe). Sites internet sur mesure pour restaurants, salons et TPE/PME, applications React/Node.js en régie ou au forfait, sur site à Paris ou à distance.",
 } as const;

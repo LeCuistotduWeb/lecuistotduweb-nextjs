@@ -52,7 +52,8 @@ export function AboutTeaser() {
 				>
 					Développeur web depuis 2017, j'ai travaillé de la startup au grand
 					groupe, et je mets aujourd'hui cette expérience au service des
-					entreprises de l'Eure.
+					entreprises de Vernon et de l'Eure. J'accompagne aussi des équipes à
+					Paris ou à distance.
 				</p>
 				<ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
 					{FACTS.map(({ value, label }) => (

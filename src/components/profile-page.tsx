@@ -79,7 +79,7 @@ const VALEURS: Item[] = [
 	{
 		icon: MapPin,
 		title: "La proximité",
-		text: `Un seul interlocuteur, joignable et disponible. Rencontres possibles à ${local.city} et à Paris, ou en visioconférence partout en France.`,
+		text: `Un seul interlocuteur, joignable et disponible. Rencontrons-nous à ${local.city} ou à Paris, ou échangeons en visioconférence.`,
 	},
 	{
 		icon: ShieldCheck,
@@ -215,8 +215,8 @@ export function ProfilePage() {
 							Développeur web depuis 2017, je conçois des sites et des
 							applications rapides, accessibles et faciles à faire évoluer.
 							Voici mon parcours, ce qui me guide dans mon travail et ce qui
-							m'anime au quotidien. Pour le reste, on en parle autour d'un café,
-							à {local.city} ou ailleurs dans l'Eure.
+							m'anime au quotidien. Pour le reste, rencontrons-nous autour d'un
+							café à {local.city} ou à Paris, ou échangeons en visioconférence.
 						</Reveal>
 						<Reveal
 							as="ul"

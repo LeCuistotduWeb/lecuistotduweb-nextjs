@@ -257,7 +257,7 @@ export function ProcessCard({ className }: { className?: string }) {
 		<BentoCard className={cn("flex flex-col gap-8 p-6 md:p-10", className)}>
 			<div className="flex flex-col gap-2">
 				<h3 className="display-title text-2xl md:text-3xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
-					Comment ça se passe
+					Votre projet, étape par étape
 				</h3>
 				<span
 					aria-hidden="true"
@@ -410,9 +410,11 @@ export function ServicesCard({ className }: { className?: string }) {
 					className="mt-0.5 size-4 shrink-0 text-[#c98a2e] md:mt-1 dark:text-[#f2b45a]"
 				/>
 				<span>
-					J'interviens à <ZoneLink link={vernon} />, <ZoneLink link={evreux} />{" "}
-					et dans <ZoneLink link={eure} text="toute l'Eure" />, en visio ou sur
-					place.
+					Rencontrons-nous à <ZoneLink link={vernon} /> ou à Paris, ou
+					échangeons en visioconférence, que vous soyez à{" "}
+					<ZoneLink link={evreux} />, dans{" "}
+					<ZoneLink link={eure} text="le reste de l'Eure" /> ou ailleurs en
+					France.
 				</span>
 			</p>
 		</BentoCard>
