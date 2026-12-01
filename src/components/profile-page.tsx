@@ -34,7 +34,6 @@ const { local } = siteConfig;
 // grille de chiffres clés sur mobile (les pastilles y passaient à la ligne)
 const FACTS = [
 	{ pill: "8 ans d'expérience", value: "8 ans", label: "d'expérience" },
-	{ pill: "Fullstack React / Node.js", value: "React", label: "& Node.js" },
 	{
 		pill: `${local.city} (27), ${local.region}`,
 		value: local.city,
@@ -82,7 +81,7 @@ const VALEURS: Item[] = [
 	},
 	{
 		icon: ShieldCheck,
-		title: "L'honnêteté",
+		title: "La transparence",
 		text: "Un devis clair, sans jargon ni surprise. Je vous dis ce dont vous avez besoin, et aussi ce dont vous n'avez pas besoin. Votre site reste à vous.",
 	},
 	{
@@ -106,7 +105,7 @@ const PASSIONS: Item[] = [
 	{
 		icon: ChefHat,
 		title: "La cuisine",
-		text: "J'aime cuisiner et partager de bons repas avec mes proches. C'est d'ailleurs de là que vient le nom Le Cuistot du Web.",
+		text: "La cuisine, c'est mon premier métier, et j'aime toujours cuisiner et partager de bons repas avec mes proches. C'est d'ailleurs de là que vient le nom Le Cuistot du Web.",
 	},
 	{
 		icon: Guitar,
@@ -121,7 +120,7 @@ const PASSIONS: Item[] = [
 	{
 		icon: Hammer,
 		title: "Le bricolage",
-		text: "J'aime concrétiser les idées qui me passent par la tête. Ma plus belle réussite : ma propre borne d'arcade.",
+		text: "J'aime concrétiser les idées qui me passent par la tête. Mes plus belles réussites : ma propre borne d'arcade et la rénovation de ma maison.",
 	},
 	{
 		icon: Gamepad2,
@@ -176,7 +175,7 @@ function Portrait() {
 		<div className="relative flex justify-center py-6">
 			<div
 				aria-hidden="true"
-				className="absolute top-1/2 left-1/2 size-[min(115%,34rem)] -translate-1/2 rounded-full bg-[#253c59]/6 max-md:size-[21rem] dark:bg-[#253c59]"
+				className="absolute top-1/2 left-1/2 size-[min(115%,34rem)] -translate-1/2 rounded-full  max-md:size-[21rem]"
 			/>
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0">
 				<span className="absolute top-[6%] left-[8%] size-5 rounded-full border-2 border-[#253c59]/40 dark:border-[#f7ebd3]" />
@@ -199,14 +198,6 @@ function Portrait() {
 					fetchPriority="high"
 					className="size-60 rounded-full object-cover md:size-90"
 				/>
-				{/* L'avatar illustré, en clin d'œil, sur le bord de la photo */}
-				<img
-					src="/lcdw-avatar-300.webp"
-					alt=""
-					width={96}
-					height={96}
-					className="absolute -right-2 bottom-2 size-20 rounded-full bg-[#253c59] p-1 ring-4 ring-[#f7ebd3] dark:ring-[#1b314a] md:right-0 md:bottom-4 md:size-24"
-				/>
 			</div>
 		</div>
 	);
@@ -222,12 +213,9 @@ export function ProfilePage() {
 			<main className={cn("mx-auto flex w-full flex-1 flex-col px-4", WIDTH)}>
 				<section
 					aria-labelledby="profil-title"
-					className="relative grid items-center gap-6 pt-8 pb-20 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:pt-12 md:pb-24"
+					className="relative grid items-center gap-6 pt-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:pt-24 md:pb-24"
 				>
 					<div className="flex flex-col gap-6 md:gap-7">
-						<Reveal variant="fade" instant>
-							<FreelanceStatusBadge />
-						</Reveal>
 						<h1 id="profil-title" className="flex flex-col gap-4">
 							<Reveal
 								as="span"
@@ -249,7 +237,7 @@ export function ProfilePage() {
 								<RevealWords
 									as="span"
 									instant
-									text={`développeur web freelance à ${local.city}.`}
+									text={`Développeur web indépendant.`}
 									delay={400}
 									className="mt-2 text-3xl text-[#a86d1a] md:text-4xl lg:text-[min(2.6rem,3.2vw)] lg:whitespace-nowrap dark:text-[#f2b45a]"
 								/>
@@ -273,23 +261,23 @@ export function ProfilePage() {
 							variant="fade"
 							instant
 							delay={700}
-							className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap"
+							className="flex gap-3"
 						>
 							{FACTS.map(({ pill, value, label }) => (
 								<li
 									key={pill}
-									className="flex flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#1b314a] px-2 py-3 text-center dark:ring-1 dark:ring-[#f7ebd3]/25 sm:flex-row sm:gap-2 sm:rounded-full sm:px-3.5 sm:py-1.5"
+									className="flex flex-col items-center sm:justify-center gap-2 rounded-2xl bg-[#1b314a] px-4 py-3 text-center sm:flex-row sm:gap-2 sm:rounded-full sm:px-3.5 sm:py-1.5 w-full sm:w-auto"
 								>
+									<span
+										aria-hidden="true"
+										className="size-1.5 rounded-full bg-[#f2b45a] sm:block"
+									/>
 									<span className="display-title text-xl font-bold text-[#f7ebd3] sm:hidden">
 										{value}
 									</span>
 									<span className="text-xs font-semibold text-[#f7ebd3]/80 sm:hidden">
 										{label}
 									</span>
-									<span
-										aria-hidden="true"
-										className="hidden size-1.5 rounded-full bg-[#f2b45a] sm:block"
-									/>
 									<span className="hidden text-sm font-semibold text-[#f7ebd3] sm:inline">
 										{pill}
 									</span>
