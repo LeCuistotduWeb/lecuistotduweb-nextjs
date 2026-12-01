@@ -69,7 +69,7 @@ export function ViewNav({
 			aria-label="Chapitres"
 			className="fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex justify-center sm:sticky sm:inset-x-auto sm:top-3 sm:bottom-auto sm:mb-3 md:mb-4"
 		>
-			<div className="flex w-full sm:w-auto max-w-full items-center rounded-full border border-[#d2c4a4] dark:border-[#f7ebd3]/12 bg-[#faf5ec]/90 dark:bg-[#253c59]/90 backdrop-blur-md p-1 shadow-lg sm:shadow-sm">
+			<div className="flex w-full sm:w-auto max-w-full items-center rounded-full border border-[#d2c4a4] dark:border-[#253c59] bg-[#faf5ec]/90 dark:bg-[#172231]/90 backdrop-blur-md p-1 shadow-lg sm:shadow-sm">
 				<ul
 					ref={listRef}
 					className="relative flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -135,7 +135,7 @@ export function ViewNav({
 				</ul>
 				<span
 					aria-hidden="true"
-					className="mx-1.5 h-5 w-px shrink-0 bg-[#d2c4a4] dark:bg-[#f7ebd3]/20"
+					className="mx-1.5 h-5 w-px shrink-0 bg-[#d2c4a4] dark:bg-[#253c59]"
 				/>
 				<ThemeToggle variant="nav" />
 			</div>
