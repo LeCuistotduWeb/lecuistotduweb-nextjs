@@ -198,7 +198,7 @@ export function AiChatModal({
 			<DialogContent
 				showCloseButton={false}
 				onInteractOutside={(e) => e.preventDefault()}
-				className="flex flex-col gap-0 overflow-hidden p-0 top-auto translate-x-0 translate-y-0 right-4 left-4 w-auto max-w-none sm:left-auto sm:right-6 sm:w-[26rem] sm:max-w-[calc(100%-3rem)] bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+8rem)] sm:bottom-24 h-[min(38rem,calc(100dvh-11rem))] sm:h-[min(38rem,calc(100dvh-8rem))] rounded-3xl origin-bottom-right border-[#d2c4a4] bg-[#faf5ec] shadow-2xl shadow-[#253c59]/20 dark:border-[#253c59] dark:bg-[#172231] dark:shadow-black/40"
+				className="flex flex-col gap-0 overflow-hidden p-0 top-auto translate-x-0 translate-y-0 right-4 left-4 w-auto max-w-none sm:left-auto sm:right-6 sm:w-[26rem] sm:max-w-[calc(100%-3rem)] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] sm:bottom-24 h-[min(38rem,calc(100dvh-7.5rem))] sm:h-[min(38rem,calc(100dvh-8rem))] rounded-3xl origin-bottom-right border-[#d2c4a4] bg-[#faf5ec] shadow-2xl shadow-[#253c59]/20 dark:border-[#253c59] dark:bg-[#172231] dark:shadow-black/40"
 			>
 				{/* En-tête : avatar + nom, comme une messagerie */}
 				<div className="flex shrink-0 items-center gap-3 border-b border-[#d2c4a4] px-4 py-3 dark:border-[#253c59]">

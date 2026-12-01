@@ -1,10 +1,18 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+	type ReactNode,
+	useCallback,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
 import { trackEvent } from "#/lib/analytics";
 import {
 	CONTACT_LINK,
 	MAIN_NAV,
+	type NavLink,
 	OFFERS_LINK,
 	SERVICE_GROUPS,
 	type ServiceLink,
@@ -23,6 +31,11 @@ const FOCUS =
 	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-[#f7ebd3]";
 const PANEL =
 	"rounded-3xl border border-[#253c59]/8 bg-white shadow-[0_18px_40px_-20px_rgba(37,60,89,0.45)] dark:border-[#f7ebd3]/8 dark:bg-[#253c59]";
+
+const CONTACT_CTA = cn(
+	"flex w-full items-center justify-center rounded-full bg-[#f2b45a] px-4 py-3 font-semibold shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]",
+	FOCUS,
+);
 
 const SERVICE_PATHS = SERVICE_GROUPS.flatMap((g) => g.items.map((i) => i.to));
 
@@ -212,7 +225,7 @@ export function ServicesMenu({
 					);
 				}}
 				className={cn(
-					"group flex cursor-pointer items-center gap-1 rounded-full text-sm font-semibold transition-colors",
+					"group flex cursor-pointer items-center gap-1 rounded-full text-sm font-semibold transition-colors lg:text-[0.9375rem]",
 					FOCUS,
 					buttonClassName,
 				)}
@@ -275,23 +288,33 @@ export function ServicesMenu({
 
 /**
  * Menu mobile : bouton burger dans la pilule de l'en-tête, panneau déroulé
- * en dessous, « Services » en accordéon.
+ * en dessous, « Services » en accordéon. `before` ajoute une section en tête
+ * du panneau (les chapitres sur l'accueil).
  */
 export function MobileMenu({
 	className,
-	placement = "below",
+	before,
+	links = [...MAIN_NAV, OFFERS_LINK],
+	onOpenChange,
+	onContact,
 }: {
 	className?: string;
-	/** `above` : panneau au-dessus du bouton (barre fixée en bas de l'accueil),
-	 *  Services déjà déplié */
-	placement?: "below" | "above";
+	before?: (close: () => void) => ReactNode;
+	onOpenChange?: (open: boolean) => void;
+	/** « Me contacter » : action à la place du lien vers le chapitre Contact
+	 *  de l'accueil (modale de formulaire sur les autres pages) */
+	onContact?: () => void;
+	/** Pages listées après « Services » */
+	links?: NavLink[];
 }) {
 	const [open, setOpen] = useState(false);
-	const [servicesOpen, setServicesOpen] = useState(placement === "above");
+	const [servicesOpen, setServicesOpen] = useState(false);
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const panelId = useId();
 	const servicesId = useId();
 	const active = useIsServicePage();
+
+	useEffect(() => onOpenChange?.(open), [open, onOpenChange]);
 
 	const close = useCallback(() => setOpen(false), []);
 
@@ -343,11 +366,11 @@ export function MobileMenu({
 				aria-label="Menu"
 				hidden={!open}
 				className={cn(
-					"absolute inset-x-0 z-50 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain p-2",
-					placement === "above" ? "bottom-full mb-2" : "top-full mt-2",
+					"absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain p-2",
 					PANEL,
 				)}
 			>
+				{before?.(close)}
 				<ul className="flex flex-col">
 					<li>
 						<button
@@ -382,7 +405,7 @@ export function MobileMenu({
 							<ServiceGroups onNavigate={close} compact />
 						</div>
 					</li>
-					{[...MAIN_NAV, OFFERS_LINK].map((link) => (
+					{links.map((link) => (
 						<li key={link.label}>
 							<Link
 								to={link.to}
@@ -399,20 +422,34 @@ export function MobileMenu({
 					))}
 				</ul>
 				<div className="mt-2 border-t border-[#253c59]/12 p-2 pt-4 dark:border-[#f7ebd3]/12">
-					<Link
-						to={CONTACT_LINK.to}
-						hash={CONTACT_LINK.hash}
-						onClick={() => {
-							trackEvent("click_header_contact");
-							close();
-						}}
-						className={cn(
-							"flex w-full items-center justify-center rounded-full bg-[#f2b45a] px-4 py-3 font-semibold shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]",
-							FOCUS,
-						)}
-					>
-						<span className="text-[#1b314a]">Me contacter</span>
-					</Link>
+					{onContact ? (
+						<button
+							type="button"
+							aria-haspopup="dialog"
+							onClick={() => {
+								trackEvent("click_header_contact");
+								close();
+								onContact();
+							}}
+							className={cn("cursor-pointer", CONTACT_CTA)}
+						>
+							<span className="text-[#1b314a]">Me contacter</span>
+						</button>
+					) : (
+						<Link
+							to={CONTACT_LINK.to}
+							hash={CONTACT_LINK.hash}
+							resetScroll={false}
+							hashScrollIntoView={false}
+							onClick={() => {
+								trackEvent("click_header_contact");
+								close();
+							}}
+							className={CONTACT_CTA}
+						>
+							<span className="text-[#1b314a]">Me contacter</span>
+						</Link>
+					)}
 				</div>
 			</nav>
 		</div>

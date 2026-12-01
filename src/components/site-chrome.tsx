@@ -1,12 +1,14 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
+import { useState } from "react";
 import { siteConfig } from "#/config";
 import { LOCAL_PAGES } from "#/data/local-pages";
+import { useHideOnScroll } from "#/hooks/use-hide-on-scroll";
 import { trackEvent } from "#/lib/analytics";
 import { openConsentBanner } from "#/lib/consent";
 import { CONTACT_LINK, FOOTER_SITE_LINKS, MAIN_NAV } from "#/lib/navigation";
 import { cn } from "#/lib/utils";
-import { StickyContactBar } from "./contact-actions";
+import { QuoteDialog, StickyContactBar } from "./contact-actions";
 import { MobileMenu, ServicesMenu } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -20,80 +22,107 @@ const FOOTER_LINK_DARK =
 /**
  * En-tête des pages autonomes (pages locales, réalisations) : barre en pilule
  * comme la nav de l'accueil, avatar + nom, page en cours en texte foncé, contact
- * en bouton rouge et choix du thème intégré.
+ * en bouton (formulaire en modale) et choix du thème intégré. L'en-tête suit le
+ * scroll : il se cache quand on descend et revient dès qu'on remonte.
  */
 export function SiteHeader({ className }: { className?: string }) {
 	const pathname = useLocation({ select: (location) => location.pathname });
+	const [menuOpen, setMenuOpen] = useState(false);
+	const [hidden, setHidden] = useHideOnScroll();
+	const [contactOpen, setContactOpen] = useState(false);
+	const openContact = () => {
+		trackEvent("click_header_contact");
+		setContactOpen(true);
+	};
 	return (
-		<header
-			className={cn(
-				"relative z-40 mx-auto w-full px-4 pt-4 pb-2 md:pt-6",
-				className,
-			)}
-		>
-			<div className="relative flex items-center justify-between gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/80 p-1.5 shadow-sm backdrop-blur-md dark:border-[#253c59] dark:bg-[#172231]/80">
-				<Link
-					to="/"
-					aria-label={`${siteConfig.alias}, accueil`}
-					className="group flex shrink-0 items-center gap-2.5 rounded-full sm:pr-2"
-				>
-					<img
-						src="/lcdw-avatar-300.webp"
-						alt=""
-						width={36}
-						height={36}
-						className="size-9 rounded-full bg-[#e6d3ae] ring-2 ring-[#e3a13f]/25 transition-transform duration-500 group-hover:-rotate-6"
-					/>
-					<span
-						className={`display-title hidden text-lg font-bold sm:inline ${STRONG}`}
-					>
-						{siteConfig.alias}
-					</span>
-				</Link>
-				<nav
-					aria-label="Navigation principale"
-					className="flex min-w-0 items-center gap-0.5 sm:gap-1"
-				>
-					{/* Desktop : Services (sous-menu) puis les pages principales */}
-					<ul className="hidden items-center gap-0.5 text-sm font-semibold md:flex">
-						<li>
-							<ServicesMenu buttonClassName="px-3 py-2" />
-						</li>
-						{MAIN_NAV.map(({ to, hash, label }) => (
-							<li key={label}>
-								<Link
-									to={to}
-									hash={hash}
-									activeOptions={{ exact: true, includeHash: true }}
-									className="group block whitespace-nowrap rounded-full px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-[#f7ebd3]"
-								>
-									<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] group-data-[status=active]:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a] dark:group-data-[status=active]:text-[#f2b45a]">
-										{label}
-									</span>
-								</Link>
-							</li>
-						))}
-					</ul>
+		<>
+			{/* biome-ignore lint/a11y/noStaticElementInteractions: ne fait que réafficher l'en-tête quand le focus clavier y entre */}
+			<header
+				onFocus={() => setHidden(false)}
+				className={cn(
+					"sticky top-0 z-40 mx-auto w-full px-4 pt-4 pb-2 transition-[translate] duration-300 ease-out motion-reduce:transition-none md:pt-6",
+					hidden && !menuOpen && "-translate-y-full",
+					className,
+				)}
+			>
+				<div className="relative flex items-center justify-between gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/80 p-1.5 shadow-sm backdrop-blur-md dark:border-[#253c59] dark:bg-[#172231]/80">
 					<Link
-						to={CONTACT_LINK.to}
-						hash={CONTACT_LINK.hash}
-						onClick={() => trackEvent("click_header_contact")}
-						className="whitespace-nowrap rounded-full bg-[#f2b45a] px-3 py-2 text-sm font-semibold sm:px-4 shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]"
+						to="/"
+						aria-label={`${siteConfig.alias}, accueil`}
+						className="group flex shrink-0 items-center gap-2.5 rounded-full sm:pr-2"
 					>
-						<span className="text-[#1b314a]">{CONTACT_LINK.label}</span>
+						<img
+							src="/lcdw-avatar-300.webp"
+							alt=""
+							width={36}
+							height={36}
+							className="size-9 md:size-10 rounded-full bg-[#e6d3ae] ring-2 ring-[#e3a13f]/25 transition-transform duration-500 group-hover:-rotate-6"
+						/>
+						<span
+							className={`display-title text-lg font-bold md:text-xl ${STRONG}`}
+						>
+							{siteConfig.alias}
+						</span>
 					</Link>
-					{/* Mobile : burger, le panneau se place sous la pilule */}
-					<MobileMenu className="md:hidden" />
-					<span
-						aria-hidden="true"
-						className="mx-0.5 hidden h-5 w-px bg-[#d2c4a4] sm:block dark:bg-[#253c59]"
-					/>
-					<ThemeToggle variant="nav" />
-				</nav>
-			</div>
-			{/* Boutons d'action toujours à portée (voir contact-actions.tsx) */}
+					<nav
+						aria-label="Navigation principale"
+						className="flex min-w-0 items-center gap-0.5 sm:gap-1"
+					>
+						{/* Desktop : Services (sous-menu) puis les pages principales */}
+						<ul className="hidden items-center gap-0.5 text-sm font-semibold md:flex md:text-[0.9375rem]">
+							<li>
+								<ServicesMenu buttonClassName="px-3 py-2 lg:px-3.5 lg:py-2.5" />
+							</li>
+							{MAIN_NAV.map(({ to, hash, label }) => (
+								<li key={label}>
+									<Link
+										to={to}
+										hash={hash}
+										activeOptions={{ exact: true, includeHash: true }}
+										className="group block whitespace-nowrap rounded-full px-3 py-2 lg:px-3.5 lg:py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-[#f7ebd3]"
+									>
+										<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] group-data-[status=active]:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a] dark:group-data-[status=active]:text-[#f2b45a]">
+											{label}
+										</span>
+									</Link>
+								</li>
+							))}
+						</ul>
+						{/* Contact : formulaire en modale (dans le menu en mobile) */}
+						<button
+							type="button"
+							aria-haspopup="dialog"
+							onClick={openContact}
+							className="hidden cursor-pointer whitespace-nowrap rounded-full bg-[#f2b45a] px-4 py-2 text-sm font-semibold shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440] md:block md:px-5 md:py-2.5 md:text-[0.9375rem]"
+						>
+							<span className="text-[#1b314a]">{CONTACT_LINK.label}</span>
+						</button>
+						{/* Mobile : burger, le panneau se place sous la pilule */}
+						<MobileMenu
+							className="md:hidden"
+							onOpenChange={setMenuOpen}
+							onContact={() => setContactOpen(true)}
+						/>
+						<span
+							aria-hidden="true"
+							className="mx-0.5 hidden h-5 w-px bg-[#d2c4a4] sm:block dark:bg-[#253c59]"
+						/>
+						<ThemeToggle variant="nav" />
+					</nav>
+				</div>
+			</header>
+			{/* Boutons d'action toujours à portée (voir contact-actions.tsx), hors
+			    de l'en-tête : sa translation casserait le position: fixed */}
 			<StickyContactBar source={pathname} />
-		</header>
+			{contactOpen && (
+				<QuoteDialog
+					open={contactOpen}
+					onOpenChange={setContactOpen}
+					topic=""
+					variant="contact"
+				/>
+			)}
+		</>
 	);
 }
 

@@ -135,7 +135,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<CookieBanner />
 				<TanStackDevtools
 					config={{
-						position: "bottom-right",
+						position: "bottom-left",
 					}}
 					plugins={[
 						{
