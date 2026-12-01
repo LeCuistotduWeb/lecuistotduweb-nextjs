@@ -46,7 +46,7 @@ export function HomeHero() {
 				<Reveal variant="fade" delay={100}>
 					<FreelanceStatusBadge />
 				</Reveal>
-				<h1 className="flex flex-col gap-4">
+				<h1 className="@container flex flex-col gap-4">
 					<Reveal
 						as="span"
 						variant="fade"
@@ -60,7 +60,7 @@ export function HomeHero() {
 						as="span"
 						text="Votre projet web, cuisiné sur mesure."
 						delay={250}
-						className="display-title text-5xl font-bold leading-[1.02] text-[#253c59] text-balance md:text-6xl lg:text-7xl 2xl:text-8xl dark:text-white"
+						className="display-title text-[min(3rem,10.5cqi)] font-bold leading-[1.02] text-[#253c59] text-balance md:text-[min(3.75rem,10.5cqi)] lg:text-[min(4.5rem,10.5cqi)] 2xl:text-[min(6rem,10.5cqi)] dark:text-white"
 					/>
 				</h1>
 				<Reveal
