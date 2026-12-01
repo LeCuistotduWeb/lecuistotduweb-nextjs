@@ -33,8 +33,8 @@ const { local } = siteConfig;
 // Repères du haut de page : en pastilles à partir de la tablette, en petite
 // grille de chiffres clés sur mobile (les pastilles y passaient à la ligne)
 const FACTS = [
-	{ pill: "Développeur depuis 2017", value: "2017", label: "mes débuts" },
 	{ pill: "8 ans d'expérience", value: "8 ans", label: "d'expérience" },
+	{ pill: "Fullstack React / Node.js", value: "React", label: "& Node.js" },
 	{
 		pill: `${local.city} (27), ${local.region}`,
 		value: local.city,
