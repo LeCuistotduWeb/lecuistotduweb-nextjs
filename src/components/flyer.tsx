@@ -129,7 +129,7 @@ export function SectionHeading({
 	className?: string;
 }) {
 	return (
-		<div className={cn("flex flex-col gap-3", className)}>
+		<div data-reveal-group="" className={cn("flex flex-col gap-3", className)}>
 			{kicker && <Kicker number={number}>{kicker}</Kicker>}
 			<StackedTitle
 				id={id}

@@ -378,10 +378,15 @@ a {
   opacity: 0;
 }
 .reveal-ready [data-reveal="rise"]:not([data-revealed]) {
-  transform: translateY(56px) scale(0.98);
+  transform: translateY(40px) scale(0.98);
 }
 .reveal-ready [data-reveal="scale"]:not([data-revealed]) {
   transform: scale(0.9);
+}
+/* Imbriqué dans un bloc qui monte déjà (puces d'une carte) : mouvement
+   léger, pour ne pas cumuler deux grandes montées. */
+.reveal-ready [data-reveal] [data-reveal="rise"]:not([data-revealed]) {
+  transform: translateY(16px);
 }
 .reveal-word {
   display: inline-block;
@@ -417,7 +422,7 @@ a {
 @keyframes reveal-instant-rise {
   from {
     opacity: 0;
-    transform: translateY(56px) scale(0.98);
+    transform: translateY(40px) scale(0.98);
   }
 }
 @keyframes reveal-instant-word {
