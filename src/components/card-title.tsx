@@ -10,7 +10,7 @@ export function CardTitle({
 	return (
 		<h2
 			className={cn(
-				`text-sm font-semibold text-[#93a8be] dark:text-[#7a8fa0] uppercase tracking-widest mb-4`,
+				`text-sm font-bold text-[#8c5a12] dark:text-[#f2b45a] uppercase tracking-widest mb-4`,
 				className,
 			)}
 		>

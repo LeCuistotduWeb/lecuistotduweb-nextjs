@@ -15,7 +15,7 @@ import { LocalFooter, SiteHeader } from "./site-chrome";
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG_TEXT = "text-[#253c59] dark:text-white";
 const EYEBROW =
-	"text-xs font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]";
+	"text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
 const RULE = "border-t border-[#d2c4a4] dark:border-[#253c59]";
 
 export type LegalSection = { id: string; title: string; content: ReactNode };
@@ -36,7 +36,7 @@ export function TextLink({
 		<a
 			href={href}
 			{...(external && { target: "_blank", rel: "noopener noreferrer" })}
-			className="font-semibold text-[#b52f2f] underline underline-offset-4 hover:no-underline dark:text-[#ff7a7a]"
+			className="font-semibold text-[#8c5a12] underline underline-offset-4 hover:no-underline dark:text-[#f2b45a]"
 		>
 			{children}
 		</a>
@@ -126,14 +126,14 @@ export function LegalPage({
 								>
 									<span
 										aria-hidden="true"
-										className="font-sans text-sm font-semibold tabular-nums text-[#b52f2f] dark:text-[#ff7a7a]"
+										className="font-sans text-sm font-semibold tabular-nums text-[#8c5a12] dark:text-[#f2b45a]"
 									>
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									{section.title}
 								</h2>
 								<div
-									className={`mt-5 flex flex-col gap-4 leading-relaxed [&_li]:pl-1 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5 [&_ul]:marker:text-[#f25353] ${TEXT}`}
+									className={`mt-5 flex flex-col gap-4 leading-relaxed [&_li]:pl-1 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5 [&_ul]:marker:text-[#e3a13f] ${TEXT}`}
 								>
 									{section.content}
 								</div>
@@ -196,7 +196,7 @@ function LegalToc({ sections }: { sections: LegalSection[] }) {
 				<span
 					aria-hidden="true"
 					className={cn(
-						"absolute -left-px w-0.5 rounded-full bg-[#f25353] transition-[translate,height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+						"absolute -left-px w-0.5 rounded-full bg-[#e3a13f] transition-[translate,height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
 						bar ? "opacity-100" : "opacity-0",
 					)}
 					style={{
@@ -225,8 +225,8 @@ function LegalToc({ sections }: { sections: LegalSection[] }) {
 										className={cn(
 											"w-5 shrink-0 tabular-nums transition-colors duration-300",
 											isActive
-												? "text-[#d93a3a] dark:text-[#ff7a7a]"
-												: "text-[#b52f2f]/60 dark:text-[#ff7a7a]/60",
+												? "text-[#8c5a12] dark:text-[#f2b45a]"
+												: "text-[#8c5a12]/60 dark:text-[#f2b45a]/60",
 										)}
 									>
 										{String(index + 1).padStart(2, "0")}

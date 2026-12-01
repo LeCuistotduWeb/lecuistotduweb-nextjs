@@ -36,7 +36,7 @@ export function QuoteDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="max-h-[92svh] gap-6 overflow-y-auto rounded-2xl border-[#d2c4a4] bg-[#faf5ec] p-6 sm:max-w-xl md:p-8 dark:border-[#1c2a3a] dark:bg-[#121e2a]">
 				<div className="flex flex-col gap-2 pr-8">
-					<p className="text-xs font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]">
+					<p className="text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
 						Gratuit et sans engagement
 					</p>
 					<DialogTitle
@@ -88,12 +88,12 @@ export function ContactButtons({
 					rel="noopener noreferrer"
 					onClick={(event) => openBooking(event, source)}
 					className={cn(
-						"inline-flex items-center gap-2 rounded-full bg-[#d93a3a] font-semibold whitespace-nowrap shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434]",
+						"inline-flex items-center gap-2 rounded-full bg-[#f2b45a] font-semibold whitespace-nowrap shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440]",
 						size,
 					)}
 				>
-					<CalendarDays aria-hidden="true" className="size-4 text-white" />
-					<span className="text-white">
+					<CalendarDays aria-hidden="true" className="size-4 text-[#1b314a]" />
+					<span className="text-[#1b314a]">
 						{compact ? (
 							<>
 								Discutons

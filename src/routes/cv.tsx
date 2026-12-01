@@ -107,7 +107,7 @@ const MAX_BULLETS = 5;
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
 		<section className="mt-8 first:mt-0">
-			<h2 className="display-title text-xs font-semibold uppercase tracking-[0.2em] text-[#b52f2f] dark:text-[#ff7a7a]">
+			<h2 className="display-title text-xs font-semibold uppercase tracking-[0.2em] text-[#8c5a12] dark:text-[#f2b45a]">
 				{title}
 			</h2>
 			<div className="mt-4 border-t border-[#d2c4a4] pt-4 dark:border-[#253c59] print:border-[#d2c4a4]">
@@ -227,7 +227,7 @@ function CvPage() {
 										</span>
 									</div>
 									{xp.description && xp.description.length > 0 && (
-										<ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#3a5570] marker:text-[#f25353] dark:text-[#c5d5e5] print:text-black">
+										<ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#3a5570] marker:text-[#e3a13f] dark:text-[#c5d5e5] print:text-black">
 											{xp.description.slice(0, MAX_BULLETS).map((line) => (
 												<li key={line}>{line}</li>
 											))}

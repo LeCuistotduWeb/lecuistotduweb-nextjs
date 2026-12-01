@@ -118,7 +118,7 @@ function MentionsLegales() {
 					d'audience : tout est expliqué dans la{" "}
 					<Link
 						to="/confidentialite"
-						className="font-semibold text-[#b52f2f] underline underline-offset-4 hover:no-underline dark:text-[#ff7a7a]"
+						className="font-semibold text-[#8c5a12] underline underline-offset-4 hover:no-underline dark:text-[#f2b45a]"
 					>
 						politique de confidentialité
 					</Link>

@@ -80,7 +80,7 @@ export const Route = createRootRoute({
 function NotFound() {
 	return (
 		<main className="page-wrap flex min-h-dvh flex-col items-center justify-center gap-4 text-center">
-			<p className="text-sm font-semibold uppercase tracking-widest text-[#f25353]">
+			<p className="text-sm font-semibold uppercase tracking-widest text-[#e3a13f]">
 				404
 			</p>
 			<h1 className="display-title text-4xl">Page introuvable</h1>

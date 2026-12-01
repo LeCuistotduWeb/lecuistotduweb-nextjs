@@ -21,7 +21,7 @@ const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const WIDTH = "max-w-7xl";
 const OUTLINE =
-	"display-title font-bold text-transparent [-webkit-text-stroke:1.5px_#f25353]";
+	"display-title font-bold text-transparent [-webkit-text-stroke:1.5px_#e3a13f]";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 type Filter = "tous" | WorkKind;
@@ -132,7 +132,7 @@ function WorkCard({
 				type="button"
 				onClick={onOpen}
 				aria-label={`Voir le projet ${work.label}`}
-				className="flex w-full cursor-pointer flex-col gap-5 rounded-3xl text-left transition-opacity duration-500 group-hover/list:opacity-60 hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#f25353]"
+				className="flex w-full cursor-pointer flex-col gap-5 rounded-3xl text-left transition-opacity duration-500 group-hover/list:opacity-60 hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#e3a13f]"
 			>
 				<span className="relative block overflow-hidden rounded-3xl shadow-xl shadow-[#253c59]/10 ring-1 ring-[#253c59]/10 dark:shadow-black/30 dark:ring-white/10">
 					<img
@@ -147,13 +147,13 @@ function WorkCard({
 						className="aspect-[16/10] w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.04] motion-reduce:transition-none"
 					/>
 					{/* Flèche qui apparaît au survol (toujours visible au tactile) */}
-					<span className="absolute top-4 right-4 flex size-12 scale-75 items-center justify-center rounded-full bg-[#f25353] opacity-0 shadow-lg shadow-black/20 transition-[opacity,scale,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-100 group-hover/card:rotate-45 group-hover/card:opacity-100 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+					<span className="absolute top-4 right-4 flex size-12 scale-75 items-center justify-center rounded-full bg-[#e3a13f] opacity-0 shadow-lg shadow-black/20 transition-[opacity,scale,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-100 group-hover/card:rotate-45 group-hover/card:opacity-100 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
 						<ArrowUpRight aria-hidden="true" className="size-5 text-white" />
 					</span>
 				</span>
 				<span className="flex flex-col gap-2 px-1">
 					<span className={`text-sm font-semibold ${TEXT}`}>
-						<span className="text-[#b52f2f] dark:text-[#ff7a7a]">
+						<span className="text-[#8c5a12] dark:text-[#f2b45a]">
 							{WORK_KINDS[work.kind]}
 						</span>
 						{work.details.period && (
@@ -164,7 +164,7 @@ function WorkCard({
 						className={`display-title text-3xl leading-tight font-bold md:text-4xl ${STRONG}`}
 					>
 						{/* Soulignement qui se dessine au survol */}
-						<span className="bg-[linear-gradient(#f25353,#f25353)] bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:bg-[length:100%_3px]">
+						<span className="bg-[linear-gradient(#e3a13f,#e3a13f)] bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:bg-[length:100%_3px]">
 							{work.label}
 						</span>
 					</span>
@@ -210,7 +210,7 @@ export function RealisationsPage() {
 						<Reveal
 							as="p"
 							variant="fade"
-							className="text-sm font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]"
+							className="text-sm font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]"
 						>
 							Portfolio · depuis {FIRST_YEAR}
 						</Reveal>
@@ -284,7 +284,7 @@ export function RealisationsPage() {
 					<section className="relative overflow-hidden rounded-3xl bg-[#253c59] p-8 md:p-14 dark:bg-[#1c2d44]">
 						<div
 							aria-hidden="true"
-							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#f25353]/30 blur-3xl"
+							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#e3a13f]/30 blur-3xl"
 						/>
 						<div
 							aria-hidden="true"

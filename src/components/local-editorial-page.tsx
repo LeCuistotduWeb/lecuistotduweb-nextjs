@@ -48,7 +48,7 @@ const STEPS = [
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const EYEBROW =
-	"text-xs font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]";
+	"text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
 const RULE = "border-t border-[#d2c4a4] dark:border-[#253c59]";
 const H2 = `display-title text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-5xl lg:text-6xl ${STRONG}`;
 
@@ -128,7 +128,7 @@ function Hero({ path }: { path: string }) {
 				instant
 				as="p"
 				variant="fade"
-				className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#f25353]/10 px-3 py-1 text-sm font-semibold text-[#b52f2f] dark:bg-[#f25353]/15 dark:text-[#ff7a7a]"
+				className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e3a13f]/10 px-3 py-1 text-sm font-semibold text-[#8c5a12] dark:bg-[#e3a13f]/15 dark:text-[#f2b45a]"
 			>
 				<MapPin aria-hidden="true" className="size-4" />
 				Développeur web à {local.city} ({local.postalCode.slice(0, 2)})
@@ -208,7 +208,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 						<ul className={`${RULE} grid gap-10 py-16 md:grid-cols-3`}>
 							{page.highlights.map(({ icon: Icon, title, text }, index) => (
 								<Reveal as="li" key={title} delay={index * 120}>
-									<Icon aria-hidden="true" className="size-6 text-[#f25353]" />
+									<Icon aria-hidden="true" className="size-6 text-[#e3a13f]" />
 									<h2
 										className={`display-title mt-4 text-2xl font-semibold ${STRONG}`}
 									>
@@ -270,12 +270,12 @@ export function LocalEditorialPage({ path }: { path: string }) {
 										/>
 										<span
 											aria-hidden="true"
-											className="absolute top-0 left-0 h-px w-full origin-left scale-x-0 bg-[#f25353] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+											className="absolute top-0 left-0 h-px w-full origin-left scale-x-0 bg-[#e3a13f] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
 										/>
-										<span className="flex size-9 items-center justify-center rounded-full bg-[#f25353]/10 transition-colors duration-500 group-hover:bg-[#f25353] dark:bg-[#f25353]/15">
+										<span className="flex size-9 items-center justify-center rounded-full bg-[#e3a13f]/10 transition-colors duration-500 group-hover:bg-[#e3a13f] dark:bg-[#e3a13f]/15">
 											<Check
 												aria-hidden="true"
-												className="size-4 text-[#f25353] transition-colors duration-500 group-hover:text-white"
+												className="size-4 text-[#e3a13f] transition-colors duration-500 group-hover:text-white"
 											/>
 										</span>
 										<span
@@ -294,7 +294,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 									index === 0 ? (
 										<p
 											key={paragraph}
-											className={`max-w-2xl border-l-2 border-[#f25353] pl-6 text-xl leading-relaxed font-semibold md:text-2xl ${STRONG}`}
+											className={`max-w-2xl border-l-2 border-[#e3a13f] pl-6 text-xl leading-relaxed font-semibold md:text-2xl ${STRONG}`}
 										>
 											{paragraph}
 										</p>
@@ -323,11 +323,11 @@ export function LocalEditorialPage({ path }: { path: string }) {
 							className="group inline-flex shrink-0 items-center gap-3 text-sm font-semibold whitespace-nowrap"
 						>
 							<span
-								className={`underline-offset-4 decoration-[#f25353] group-hover:underline ${STRONG}`}
+								className={`underline-offset-4 decoration-[#e3a13f] group-hover:underline ${STRONG}`}
 							>
 								Voir les tarifs
 							</span>
-							<span className="flex size-10 items-center justify-center rounded-full border border-[#253c59]/25 transition-[background-color,border-color,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:border-[#f25353] group-hover:bg-[#f25353] dark:border-white/25">
+							<span className="flex size-10 items-center justify-center rounded-full border border-[#253c59]/25 transition-[background-color,border-color,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:border-[#e3a13f] group-hover:bg-[#e3a13f] dark:border-white/25">
 								<ArrowUpRight
 									aria-hidden="true"
 									className="size-4 text-[#253c59] transition-colors group-hover:text-white dark:text-white"
@@ -352,11 +352,11 @@ export function LocalEditorialPage({ path }: { path: string }) {
 							className="group inline-flex shrink-0 items-center gap-3 text-sm font-semibold whitespace-nowrap"
 						>
 							<span
-								className={`underline-offset-4 decoration-[#f25353] group-hover:underline ${STRONG}`}
+								className={`underline-offset-4 decoration-[#e3a13f] group-hover:underline ${STRONG}`}
 							>
 								Voir toutes les réalisations
 							</span>
-							<span className="flex size-10 items-center justify-center rounded-full border border-[#253c59]/25 transition-[background-color,border-color,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:border-[#f25353] group-hover:bg-[#f25353] dark:border-white/25">
+							<span className="flex size-10 items-center justify-center rounded-full border border-[#253c59]/25 transition-[background-color,border-color,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:border-[#e3a13f] group-hover:bg-[#e3a13f] dark:border-white/25">
 								<ArrowUpRight
 									aria-hidden="true"
 									className="size-4 text-[#253c59] transition-colors group-hover:text-white dark:text-white"
@@ -384,7 +384,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 									</span>
 									<span className="flex flex-col gap-1.5 px-1">
 										<span className={`text-sm font-semibold ${TEXT}`}>
-											<span className="text-[#b52f2f] dark:text-[#ff7a7a]">
+											<span className="text-[#8c5a12] dark:text-[#f2b45a]">
 												{WORK_KINDS[work.kind]}
 											</span>
 											{work.details.period && (
@@ -419,7 +419,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 									<h3>{question}</h3>
 									<Plus
 										aria-hidden="true"
-										className="mt-1 size-5 shrink-0 text-[#f25353] transition-transform duration-300 group-open:rotate-45"
+										className="mt-1 size-5 shrink-0 text-[#e3a13f] transition-transform duration-300 group-open:rotate-45"
 									/>
 								</summary>
 								<p
@@ -437,7 +437,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 					<section className="relative overflow-hidden rounded-3xl bg-[#253c59] p-8 md:p-14 dark:bg-[#1c2d44]">
 						<div
 							aria-hidden="true"
-							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#f25353]/30 blur-3xl"
+							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#e3a13f]/30 blur-3xl"
 						/>
 						<div
 							aria-hidden="true"

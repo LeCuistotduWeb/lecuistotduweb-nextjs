@@ -35,7 +35,7 @@ import { LocalFooter, SiteHeader } from "./site-chrome";
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const EYEBROW =
-	"text-xs font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]";
+	"text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
 const RULE = "border-t border-[#d2c4a4] dark:border-[#253c59]";
 const H2 = `display-title text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-5xl lg:text-6xl ${STRONG}`;
 
@@ -82,18 +82,18 @@ function QuoteButton({ topic, onDark }: { topic: string; onDark?: boolean }) {
 				className={cn(
 					"group/quote mt-auto inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors",
 					onDark
-						? "bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]"
+						? "bg-[#f2b45a] shadow-lg shadow-[#e3a13f]/30 hover:bg-[#e9a440]"
 						: "border border-[#253c59]/25 hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10",
 				)}
 			>
-				<span className={onDark ? "text-white" : STRONG}>
+				<span className={onDark ? "text-[#1b314a]" : STRONG}>
 					Demander un devis
 				</span>
 				<ArrowRight
 					aria-hidden="true"
 					className={cn(
 						"size-4 transition-transform group-hover/quote:translate-x-0.5",
-						onDark ? "text-white" : STRONG,
+						onDark ? "text-[#1b314a]" : STRONG,
 					)}
 				/>
 			</button>
@@ -121,7 +121,7 @@ function RenfortLink() {
 					setOpen(true);
 					trackEvent("open_quote_dialog", { page: "/tarifs", offer: topic });
 				}}
-				className="cursor-pointer font-semibold text-[#b52f2f] underline underline-offset-4 hover:no-underline dark:text-[#ff7a7a]"
+				className="cursor-pointer font-semibold text-[#8c5a12] underline underline-offset-4 hover:no-underline dark:text-[#f2b45a]"
 			>
 				Parlons-en
 			</button>
@@ -138,14 +138,14 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 			className={cn(
 				"relative isolate flex flex-col gap-6 overflow-hidden rounded-3xl p-7 md:p-8",
 				dark
-					? "border border-[#253c59] bg-linear-to-br from-[#253c59] to-[#16253a] shadow-2xl dark:border-[#f25353]/40 shadow-[#253c59]/25 lg:-my-6 lg:py-12 dark:from-[#1f3550] dark:to-[#0f1824]"
+					? "border border-[#253c59] bg-linear-to-br from-[#253c59] to-[#16253a] shadow-2xl dark:border-[#e3a13f]/40 shadow-[#253c59]/25 lg:-my-6 lg:py-12 dark:from-[#1f3550] dark:to-[#0f1824]"
 					: "border border-[#d2c4a4] bg-[#faf5ec]/70 dark:border-[#253c59] dark:bg-[#172231]/60",
 			)}
 		>
 			{dark && (
 				<div
 					aria-hidden="true"
-					className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#f25353]/25 blur-3xl"
+					className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#e3a13f]/25 blur-3xl"
 				/>
 			)}
 			<div className="flex flex-col gap-2">
@@ -153,7 +153,7 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 					<h3
 						className={cn(
 							"text-sm font-semibold uppercase tracking-widest",
-							dark ? "text-[#ff9a9a]" : "text-[#b52f2f] dark:text-[#ff7a7a]",
+							dark ? "text-[#ff9a9a]" : "text-[#8c5a12] dark:text-[#f2b45a]",
 						)}
 					>
 						{formula.title}
@@ -201,7 +201,7 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 					<li key={feature} className="flex gap-3">
 						<Check
 							aria-hidden="true"
-							className="mt-0.5 size-4 shrink-0 text-[#f25353]"
+							className="mt-0.5 size-4 shrink-0 text-[#e3a13f]"
 						/>
 						<span className={dark ? "text-white" : STRONG}>{feature}</span>
 					</li>
@@ -235,7 +235,7 @@ function MenuList({ lines }: { lines: PriceLine[] }) {
 				>
 					<div className="flex min-w-0 flex-col sm:max-w-[60%]">
 						<span
-							className={`text-lg font-semibold leading-snug transition-colors group-hover:text-[#d93a3a] dark:group-hover:text-[#ff7a7a] ${STRONG}`}
+							className={`text-lg font-semibold leading-snug transition-colors group-hover:text-[#8c5a12] dark:group-hover:text-[#f2b45a] ${STRONG}`}
 						>
 							{line.label}
 						</span>
@@ -251,7 +251,7 @@ function MenuList({ lines }: { lines: PriceLine[] }) {
 					/>
 					<span
 						className={cn(
-							"display-title text-xl font-semibold text-[#b52f2f] sm:text-right dark:text-[#ff7a7a]",
+							"display-title text-xl font-semibold text-[#8c5a12] sm:text-right dark:text-[#f2b45a]",
 							// Prix courts sur une ligne ; les longs passent à la ligne
 							line.price.length <= 16
 								? "whitespace-nowrap"
@@ -306,7 +306,7 @@ function Plans() {
 								<li key={feature} className="flex gap-3">
 									<Check
 										aria-hidden="true"
-										className="mt-0.5 size-4 shrink-0 text-[#f25353]"
+										className="mt-0.5 size-4 shrink-0 text-[#e3a13f]"
 									/>
 									<span className={STRONG}>{feature}</span>
 								</li>
@@ -325,7 +325,7 @@ function Plans() {
 					>
 						<span
 							aria-hidden="true"
-							className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f25353]/10 text-[#d93a3a] dark:bg-[#f25353]/15 dark:text-[#ff7a7a]"
+							className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#e3a13f]/10 text-[#8c5a12] dark:bg-[#e3a13f]/15 dark:text-[#f2b45a]"
 						>
 							<Icon className="size-5" />
 						</span>
@@ -450,7 +450,7 @@ export function PricingPage() {
 					<p className="flex items-start gap-2">
 						<FileText
 							aria-hidden="true"
-							className="mt-0.5 size-4 shrink-0 text-[#f25353]"
+							className="mt-0.5 size-4 shrink-0 text-[#e3a13f]"
 						/>
 						<span>
 							Prix nets en euros : {siteConfig.legal.vat}. Prestations réservées
@@ -466,7 +466,7 @@ export function PricingPage() {
 					<section className="relative overflow-hidden rounded-3xl bg-[#253c59] p-8 md:p-14 dark:bg-[#1c2d44]">
 						<div
 							aria-hidden="true"
-							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#f25353]/30 blur-3xl"
+							className="absolute -top-24 -right-24 size-80 rounded-full bg-[#e3a13f]/30 blur-3xl"
 						/>
 						<div
 							aria-hidden="true"

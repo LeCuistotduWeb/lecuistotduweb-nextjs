@@ -50,7 +50,7 @@ function TypingDots() {
 			{[0, 150, 300].map((delay) => (
 				<span
 					key={delay}
-					className="size-1.5 rounded-full bg-[#f25353]/70 animate-bounce"
+					className="size-1.5 rounded-full bg-[#e3a13f]/70 animate-bounce"
 					style={{ animationDelay: `${delay}ms` }}
 				/>
 			))}
@@ -79,11 +79,11 @@ function MessageBubble({ message }: { message: AIMessage }) {
 							"prose-p:my-1 prose-p:leading-relaxed",
 							"prose-ul:my-1 prose-ul:pl-4",
 							"prose-ol:my-1 prose-ol:pl-4",
-							"prose-li:my-0 prose-li:marker:text-[#f25353]",
+							"prose-li:my-0 prose-li:marker:text-[#e3a13f]",
 							"prose-strong:font-semibold prose-strong:text-[#253c59] dark:prose-strong:text-white",
 							"prose-code:text-xs prose-code:bg-[#e6d3ae]/50 dark:prose-code:bg-white/10 prose-code:px-1 prose-code:py-0.5 prose-code:rounded",
 							"prose-pre:bg-[#e6d3ae]/40 dark:prose-pre:bg-white/5 prose-pre:text-xs prose-pre:rounded-lg prose-pre:p-3",
-							"prose-a:text-[#d93a3a] dark:prose-a:text-[#ff7a7a] prose-a:underline",
+							"prose-a:text-[#8c5a12] dark:prose-a:text-[#f2b45a] prose-a:underline",
 							"prose-headings:text-[#253c59] dark:prose-headings:text-white prose-headings:font-semibold",
 							"text-[#253c59] dark:text-white",
 						)}
@@ -239,7 +239,7 @@ export function AiChatModal({
 					{messages.length === 0 && !loading && (
 						<div className="my-auto flex flex-col gap-4">
 							<div className="flex flex-col gap-2">
-								<p className="text-xs font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]">
+								<p className="text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
 									Posez-moi une question
 								</p>
 								<p className="text-sm leading-relaxed font-medium text-[#4a6a8a] dark:text-[#a1adbc]">
@@ -257,7 +257,7 @@ export function AiChatModal({
 										key={s}
 										type="button"
 										onClick={() => sendMessage(s, [])}
-										className="cursor-pointer rounded-full border border-[#d2c4a4] bg-[#fdf8ee] px-3 py-1.5 text-left text-xs font-semibold text-[#253c59] transition-colors hover:border-[#f25353]/60 hover:text-[#d93a3a] dark:border-[#253c59] dark:bg-[#1c2a3a] dark:text-white dark:hover:border-[#ff7a7a]/60 dark:hover:text-[#ff7a7a]"
+										className="cursor-pointer rounded-full border border-[#d2c4a4] bg-[#fdf8ee] px-3 py-1.5 text-left text-xs font-semibold text-[#253c59] transition-colors hover:border-[#e3a13f]/60 hover:text-[#8c5a12] dark:border-[#253c59] dark:bg-[#1c2a3a] dark:text-white dark:hover:border-[#f2b45a]/60 dark:hover:text-[#f2b45a]"
 									>
 										{s}
 									</button>
@@ -281,7 +281,7 @@ export function AiChatModal({
 
 				{/* Saisie */}
 				<div className="shrink-0 border-t border-[#d2c4a4] px-3 pt-3 pb-2 dark:border-[#253c59]">
-					<div className="flex items-end gap-2 rounded-2xl border border-[#d2c4a4] bg-[#fdf8ee] p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-[#f25353] focus-within:ring-2 focus-within:ring-[#f25353]/25 dark:border-[#253c59] dark:bg-[#15212f]">
+					<div className="flex items-end gap-2 rounded-2xl border border-[#d2c4a4] bg-[#fdf8ee] p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-[#e3a13f] focus-within:ring-2 focus-within:ring-[#e3a13f]/25 dark:border-[#253c59] dark:bg-[#15212f]">
 						<textarea
 							ref={inputRef}
 							value={input}
@@ -299,7 +299,7 @@ export function AiChatModal({
 							onClick={handleSend}
 							disabled={!input.trim() || loading}
 							aria-label="Envoyer"
-							className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#d93a3a] text-white shadow-md shadow-[#f25353]/30 transition-colors hover:bg-[#c93434] disabled:cursor-default disabled:bg-[#d2c4a4] disabled:shadow-none dark:disabled:bg-[#253c59]"
+							className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f2b45a] text-[#1b314a] shadow-md shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440] disabled:cursor-default disabled:bg-[#d2c4a4] disabled:shadow-none dark:disabled:bg-[#253c59]"
 						>
 							<ArrowUp className="size-4" />
 						</button>

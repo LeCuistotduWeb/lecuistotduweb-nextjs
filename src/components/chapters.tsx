@@ -88,12 +88,12 @@ function ScrollCue() {
 				hashScrollIntoView={false}
 				className="group flex flex-col items-center gap-1 text-sm font-semibold"
 			>
-				<span className="text-[#4a6a8a] dark:text-[#a1adbc] group-hover:text-[#253c59] dark:group-hover:text-white transition-colors">
+				<span className="text-[#f7ebd3]/75 group-hover:text-[#f7ebd3] transition-colors">
 					Découvrir mon parcours
 				</span>
 				<ChevronDown
 					aria-hidden="true"
-					className="scroll-cue-arrow size-5 text-[#f25353]"
+					className="scroll-cue-arrow size-5 text-[#f2b45a]"
 				/>
 			</Link>
 		</Reveal>
@@ -106,8 +106,16 @@ export function Chapters() {
 			<section
 				id="accueil"
 				aria-label="Présentation"
-				className="scroll-mt-4 sm:scroll-mt-20 flex min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-9rem)] flex-col justify-center gap-10"
+				className="relative isolate scroll-mt-4 sm:scroll-mt-20 flex min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-9rem)] flex-col justify-center gap-10 pb-10 md:pb-16"
 			>
+				{/* Bandeau bleu nuit pleine largeur (recto du flyer), qui remonte
+				    sous la barre de navigation */}
+				<div
+					aria-hidden="true"
+					className="absolute -top-40 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#253c59]"
+				>
+					<div className="absolute -bottom-[45%] -left-[10%] h-[70%] w-[120%] rounded-[50%] bg-[#1b314a]/70" />
+				</div>
 				<HomeHero />
 				<ScrollCue />
 			</section>
@@ -145,7 +153,7 @@ export function Chapters() {
 
 			{/* Pied de page : nom, ville, contact (cohérence NAP) et zones
 			    d'intervention (maillage vers les pages locales) */}
-			<LocalFooter className="mt-8 max-w-7xl px-1 pb-4 sm:pb-4 md:px-1 lg:px-1" />
+			<LocalFooter className="mt-24 max-w-7xl px-1 pb-4 sm:pb-4 md:px-1 lg:px-1 [--footer-bleed:6rem] sm:[--footer-bleed:1rem] md:[--footer-bleed:2.5rem]" />
 		</>
 	);
 }

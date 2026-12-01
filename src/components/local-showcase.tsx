@@ -97,7 +97,7 @@ function PhoneFrame({
 			aria-hidden="true"
 			className={cn("relative mx-auto w-60 shrink-0 select-none", className)}
 		>
-			<div className="absolute -inset-6 -z-10 rounded-[3rem] bg-[#f25353]/20 blur-2xl dark:bg-[#f25353]/15" />
+			<div className="absolute -inset-6 -z-10 rounded-[3rem] bg-[#e3a13f]/20 blur-2xl dark:bg-[#e3a13f]/15" />
 			<div className="rotate-2 rounded-[2.4rem] border-[7px] border-[#253c59] bg-[#fffaf2] shadow-2xl shadow-[#253c59]/30 transition-transform duration-500 hover:rotate-0 dark:border-[#0d1520] dark:bg-[#1d2a3b]">
 				<div className="mx-auto mt-2 h-1.5 w-16 rounded-full bg-[#253c59]/20 dark:bg-white/15" />
 				<div className="grid min-h-[25rem] p-4 text-[#253c59] dark:text-white">
@@ -111,7 +111,7 @@ function PhoneFrame({
 function ScreenTitle({ kicker, title }: { kicker: string; title: string }) {
 	return (
 		<div>
-			<p className="text-[10px] font-semibold uppercase tracking-widest text-[#f25353]">
+			<p className="text-[10px] font-semibold uppercase tracking-widest text-[#e3a13f]">
 				{kicker}
 			</p>
 			<p className="display-title text-xl font-bold leading-tight">{title}</p>
@@ -133,7 +133,7 @@ function MenuScreen({ updated = false }: { updated?: boolean }) {
 	];
 	return (
 		<>
-			<div className="relative h-24 rounded-xl bg-[linear-gradient(135deg,#f25353,#e4b962)] p-3">
+			<div className="relative h-24 rounded-xl bg-[linear-gradient(135deg,#e3a13f,#e4b962)] p-3">
 				<p className="w-fit rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-[#253c59]">
 					Ouvert ce midi
 				</p>
@@ -152,7 +152,7 @@ function MenuScreen({ updated = false }: { updated?: boolean }) {
 						className={cn(
 							"rounded-lg border px-3 py-2",
 							dish.fresh
-								? "border-[#f25353] bg-[#f25353]/10"
+								? "border-[#e3a13f] bg-[#e3a13f]/10"
 								: "border-[#253c59]/10 dark:border-white/10",
 						)}
 					>
@@ -162,7 +162,7 @@ function MenuScreen({ updated = false }: { updated?: boolean }) {
 				))}
 			</ul>
 			<div className="mt-auto flex gap-2">
-				<p className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#f25353] py-2 text-xs font-semibold text-white">
+				<p className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#e3a13f] py-2 text-xs font-semibold text-white">
 					<CalendarCheck className="size-3.5" />
 					Réserver une table
 				</p>
@@ -217,7 +217,7 @@ function ReservationScreen() {
 					</li>
 				))}
 			</ul>
-			<p className="mt-auto flex items-center justify-center gap-1.5 rounded-full bg-[#f25353] py-2 text-xs font-semibold text-white">
+			<p className="mt-auto flex items-center justify-center gap-1.5 rounded-full bg-[#e3a13f] py-2 text-xs font-semibold text-white">
 				<CalendarCheck className="size-3.5" />
 				Confirmer · 20:00, 2 pers.
 			</p>
@@ -237,7 +237,7 @@ function MapsScreen({ name, category }: { name: string; category: string }) {
 			<div className="relative -mx-4 -mt-1 h-40 overflow-hidden bg-[#e8efe4] dark:bg-[#22313f]">
 				<div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_47%,#fff_47%,#fff_53%,transparent_53%),linear-gradient(0deg,transparent_45%,#fff_45%,#fff_51%,transparent_51%)] bg-[length:80px_70px] opacity-70 dark:opacity-10" />
 				<div className="absolute top-0 bottom-0 left-[62%] w-5 -skew-x-12 bg-[#a8cbe8] dark:bg-[#2f4d6b]" />
-				<MapPin className="absolute top-12 left-1/2 size-9 -translate-x-1/2 animate-bounce fill-[#f25353] text-[#b52f2f] motion-reduce:animate-none" />
+				<MapPin className="absolute top-12 left-1/2 size-9 -translate-x-1/2 animate-bounce fill-[#e3a13f] text-[#8c5a12] motion-reduce:animate-none" />
 			</div>
 			<div>
 				<p className="display-title text-lg font-bold leading-tight">{name}</p>
@@ -285,7 +285,7 @@ function BookingScreen() {
 						className={cn(
 							"flex items-center justify-between rounded-lg border px-3 py-2 text-sm",
 							service.active
-								? "border-[#f25353] bg-[#f25353]/10 font-semibold"
+								? "border-[#e3a13f] bg-[#e3a13f]/10 font-semibold"
 								: "border-[#253c59]/10 dark:border-white/10",
 						)}
 					>
@@ -313,7 +313,7 @@ function BookingScreen() {
 					</li>
 				))}
 			</ul>
-			<p className="mt-auto rounded-full bg-[#f25353] py-2 text-center text-xs font-semibold text-white">
+			<p className="mt-auto rounded-full bg-[#e3a13f] py-2 text-center text-xs font-semibold text-white">
 				Confirmer le rendez-vous
 			</p>
 		</>
@@ -325,13 +325,13 @@ function VitrineScreen() {
 	return (
 		<>
 			<div className="flex flex-col gap-2 rounded-xl bg-[#253c59] p-4 text-white dark:bg-[#0d1520]">
-				<p className="text-[10px] font-semibold uppercase tracking-widest text-[#ff8a8a]">
+				<p className="text-[10px] font-semibold uppercase tracking-widest text-[#f2b45a]">
 					Depuis Vernon
 				</p>
 				<p className="display-title text-lg font-bold leading-tight">
 					Votre entreprise, votre savoir-faire
 				</p>
-				<p className="w-fit rounded-full bg-[#f25353] px-3 py-1 text-[11px] font-semibold">
+				<p className="w-fit rounded-full bg-[#e3a13f] px-3 py-1 text-[11px] font-semibold">
 					Demander un devis
 				</p>
 			</div>
@@ -353,7 +353,7 @@ function VitrineScreen() {
 					MUTED,
 				)}
 			>
-				<MapPin className="size-3.5 shrink-0 text-[#f25353]" />
+				<MapPin className="size-3.5 shrink-0 text-[#e3a13f]" />
 				Vernon et alentours · Appelez-nous
 			</div>
 		</>
@@ -374,7 +374,7 @@ function BookingConfirmedScreen() {
 			<div
 				className={cn("flex items-start gap-2 rounded-lg p-3 text-xs", LINE)}
 			>
-				<BellRing className="mt-0.5 size-3.5 shrink-0 text-[#f25353]" />
+				<BellRing className="mt-0.5 size-3.5 shrink-0 text-[#e3a13f]" />
 				<p>
 					<span className="font-semibold">Rappel automatique</span>
 					<span className={cn("block", MUTED)}>Envoyé la veille par SMS</span>
@@ -383,7 +383,7 @@ function BookingConfirmedScreen() {
 			<div
 				className={cn("flex items-start gap-2 rounded-lg p-3 text-xs", LINE)}
 			>
-				<CalendarCheck className="mt-0.5 size-3.5 shrink-0 text-[#f25353]" />
+				<CalendarCheck className="mt-0.5 size-3.5 shrink-0 text-[#e3a13f]" />
 				<p>
 					<span className="font-semibold">Ajouté à votre agenda</span>
 					<span className={cn("block", MUTED)}>Le salon le voit aussitôt</span>
@@ -399,13 +399,13 @@ function BookingConfirmedScreen() {
 /** Salon : l'ambiance et l'équipe, puis le lien vers l'outil de réservation */
 function SalonScreen() {
 	const team = [
-		{ role: "Coiffeuse", tone: "from-[#f25353] to-[#e4b962]" },
-		{ role: "Coloriste", tone: "from-[#b56fd8] to-[#f25353]" },
+		{ role: "Coiffeuse", tone: "from-[#e3a13f] to-[#e4b962]" },
+		{ role: "Coloriste", tone: "from-[#b56fd8] to-[#e3a13f]" },
 		{ role: "Barbier", tone: "from-[#253c59] to-[#4a6a8a]" },
 	];
 	return (
 		<>
-			<div className="relative flex h-36 flex-col justify-end overflow-hidden rounded-xl bg-linear-to-br from-[#e4b962] via-[#f25353] to-[#b56fd8] p-3 text-white">
+			<div className="relative flex h-36 flex-col justify-end overflow-hidden rounded-xl bg-linear-to-br from-[#e4b962] via-[#e3a13f] to-[#b56fd8] p-3 text-white">
 				<Sparkles className="absolute top-3 right-3 size-4 opacity-80" />
 				<p className="text-[10px] font-semibold uppercase tracking-widest opacity-90">
 					Bienvenue
@@ -426,10 +426,10 @@ function SalonScreen() {
 				))}
 			</ul>
 			<p className={cn("flex items-center gap-1.5 text-[11px]", MUTED)}>
-				<MapPin className="size-3.5 shrink-0 text-[#f25353]" />
+				<MapPin className="size-3.5 shrink-0 text-[#e3a13f]" />
 				Centre-ville · Ouvert du mardi au samedi
 			</p>
-			<p className="mt-auto rounded-full bg-[#f25353] py-2 text-center text-xs font-semibold text-white">
+			<p className="mt-auto rounded-full bg-[#e3a13f] py-2 text-center text-xs font-semibold text-white">
 				Prendre rendez-vous
 			</p>
 		</>
@@ -462,7 +462,7 @@ function BookingLinkScreen() {
 				))}
 			</ul>
 			<div className="mt-auto flex flex-col gap-2">
-				<p className="flex items-center justify-center gap-1.5 rounded-full bg-[#f25353] py-2 text-center text-xs font-semibold text-white">
+				<p className="flex items-center justify-center gap-1.5 rounded-full bg-[#e3a13f] py-2 text-center text-xs font-semibold text-white">
 					Prendre rendez-vous
 					<ExternalLink className="size-3.5" />
 				</p>
@@ -476,11 +476,11 @@ function BookingLinkScreen() {
 
 function GalleryScreen() {
 	const tiles = [
-		{ icon: Scissors, label: "Coupes", tone: "from-[#f25353] to-[#e4b962]" },
-		{ icon: Palette, label: "Couleurs", tone: "from-[#b56fd8] to-[#f25353]" },
+		{ icon: Scissors, label: "Coupes", tone: "from-[#e3a13f] to-[#e4b962]" },
+		{ icon: Palette, label: "Couleurs", tone: "from-[#b56fd8] to-[#e3a13f]" },
 		{ icon: Sparkles, label: "Soins", tone: "from-[#e4b962] to-[#f7d9a8]" },
 		{ icon: Scissors, label: "Barbe", tone: "from-[#253c59] to-[#4a6a8a]" },
-		{ icon: Sparkles, label: "Ongles", tone: "from-[#f25353] to-[#b56fd8]" },
+		{ icon: Sparkles, label: "Ongles", tone: "from-[#e3a13f] to-[#b56fd8]" },
 	];
 	return (
 		<>
@@ -503,7 +503,7 @@ function GalleryScreen() {
 			<p className={cn("text-[11px]", MUTED)}>
 				Avant / après, nouveautés de la saison, votre équipe…
 			</p>
-			<p className="mt-auto rounded-full bg-[#f25353] py-2 text-center text-xs font-semibold text-white">
+			<p className="mt-auto rounded-full bg-[#e3a13f] py-2 text-center text-xs font-semibold text-white">
 				Réserver cette prestation
 			</p>
 		</>
@@ -542,7 +542,7 @@ function QuoteScreen() {
 			<p className={cn("h-16 rounded-lg px-3 py-2 text-xs", LINE, MUTED)}>
 				Décrivez votre projet…
 			</p>
-			<p className="mt-auto flex items-center justify-center gap-1.5 rounded-full bg-[#f25353] py-2 text-xs font-semibold text-white">
+			<p className="mt-auto flex items-center justify-center gap-1.5 rounded-full bg-[#e3a13f] py-2 text-xs font-semibold text-white">
 				<FileText className="size-3.5" />
 				Recevoir mon devis
 			</p>
@@ -558,7 +558,7 @@ function ShopScreen() {
 				<ScreenTitle kicker="Boutique en ligne" title="Votre commerce" />
 				<span className="relative mt-1 flex size-8 items-center justify-center rounded-full bg-[#253c59]/5 dark:bg-white/10">
 					<ShoppingCart className="size-4" />
-					<span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-[#f25353] text-[9px] font-bold text-white">
+					<span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-[#e3a13f] text-[9px] font-bold text-white">
 						2
 					</span>
 				</span>
@@ -573,7 +573,7 @@ function ShopScreen() {
 							className={cn(
 								"flex size-10 shrink-0 items-center justify-center rounded-md bg-linear-to-br text-white",
 								index === 0
-									? "from-[#f25353] to-[#e4b962]"
+									? "from-[#e3a13f] to-[#e4b962]"
 									: index === 1
 										? "from-[#253c59] to-[#4a6a8a]"
 										: "from-[#e4b962] to-[#f7d9a8]",
@@ -596,7 +596,7 @@ function ShopScreen() {
 			>
 				Livraison ou retrait en boutique
 			</p>
-			<p className="mt-auto rounded-full bg-[#f25353] py-2 text-center text-xs font-semibold text-white">
+			<p className="mt-auto rounded-full bg-[#e3a13f] py-2 text-center text-xs font-semibold text-white">
 				Voir mon panier
 			</p>
 		</>
@@ -611,7 +611,7 @@ function DashboardScreen() {
 			<ScreenTitle kicker="Votre outil métier" title="Tableau de bord" />
 			<div className={cn("rounded-xl p-3", LINE)}>
 				<p className="flex items-center gap-1.5 text-[11px] font-semibold">
-					<ChartColumn className="size-3.5 text-[#f25353]" />
+					<ChartColumn className="size-3.5 text-[#e3a13f]" />
 					Commandes de la semaine
 				</p>
 				<div className="mt-3 flex h-20 items-end gap-1.5">
@@ -622,7 +622,7 @@ function DashboardScreen() {
 							className={cn(
 								"flex-1 rounded-t-sm",
 								index === bars.length - 2
-									? "bg-[#f25353]"
+									? "bg-[#e3a13f]"
 									: "bg-[#253c59]/20 dark:bg-white/20",
 							)}
 							style={{ height: `${height}%` }}
@@ -733,7 +733,7 @@ export function ZoneMap({
 						className={cn(
 							"fill-none transition-[stroke] duration-700",
 							reach !== undefined && index < reach
-								? "stroke-[#f25353]/50"
+								? "stroke-[#e3a13f]/50"
 								: "stroke-[#253c59]/15 dark:stroke-white/10",
 						)}
 						strokeDasharray="3 6"
@@ -749,7 +749,7 @@ export function ZoneMap({
 						className={cn(
 							"transition-[stroke] duration-700",
 							isHot(town.name)
-								? "stroke-[#f25353]/40"
+								? "stroke-[#e3a13f]/40"
 								: "stroke-[#253c59]/10 dark:stroke-white/10",
 						)}
 						strokeWidth="1"
@@ -768,7 +768,7 @@ export function ZoneMap({
 									cx={town.x}
 									cy={town.y}
 									r="11"
-									className="fill-none stroke-[#f25353]"
+									className="fill-none stroke-[#e3a13f]"
 									strokeWidth="1.5"
 								/>
 							)}
@@ -778,7 +778,7 @@ export function ZoneMap({
 								r={hot ? 5 : 3.5}
 								className={cn(
 									"transition-[fill,r] duration-700",
-									hot ? "fill-[#f25353]" : "fill-[#4a6a8a] dark:fill-[#a1adbc]",
+									hot ? "fill-[#e3a13f]" : "fill-[#4a6a8a] dark:fill-[#a1adbc]",
 								)}
 							/>
 							<text
@@ -802,13 +802,13 @@ export function ZoneMap({
 					cx={VERNON.x}
 					cy={VERNON.y}
 					r="10"
-					className="animate-ping fill-[#f25353]/40 [transform-box:fill-box] [transform-origin:center] motion-reduce:hidden"
+					className="animate-ping fill-[#e3a13f]/40 [transform-box:fill-box] [transform-origin:center] motion-reduce:hidden"
 				/>
 				<circle
 					cx={VERNON.x}
 					cy={VERNON.y}
 					r="8"
-					className="fill-[#f25353] stroke-[#faf5ec] dark:stroke-[#172231]"
+					className="fill-[#e3a13f] stroke-[#faf5ec] dark:stroke-[#172231]"
 					strokeWidth="3"
 				/>
 				<text

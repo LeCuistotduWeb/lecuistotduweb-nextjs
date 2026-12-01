@@ -17,7 +17,8 @@ const NAV = [
 ] as const;
 
 const STRONG = "text-[#253c59] dark:text-white";
-const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
+const FOOTER_LINK_DARK =
+	"text-[#f7ebd3]/80 underline-offset-4 group-hover:text-[#f7ebd3] group-hover:underline";
 
 /**
  * En-tête des pages autonomes (pages locales, réalisations) : barre en pilule
@@ -39,7 +40,7 @@ export function SiteHeader({ className }: { className?: string }) {
 						alt=""
 						width={36}
 						height={36}
-						className="size-9 rounded-full bg-[#e6d3ae] ring-2 ring-[#f25353]/25 transition-transform duration-500 group-hover:-rotate-6"
+						className="size-9 rounded-full bg-[#e6d3ae] ring-2 ring-[#e3a13f]/25 transition-transform duration-500 group-hover:-rotate-6"
 					/>
 					<span
 						className={`display-title hidden text-lg font-bold sm:inline ${STRONG}`}
@@ -71,9 +72,9 @@ export function SiteHeader({ className }: { className?: string }) {
 						to="/"
 						hash="contact"
 						onClick={() => trackEvent("click_header_contact")}
-						className="rounded-full bg-[#d93a3a] px-3 py-2 text-sm font-semibold sm:px-4 shadow-md shadow-[#f25353]/25 transition-colors hover:bg-[#c93434]"
+						className="rounded-full bg-[#f2b45a] px-3 py-2 text-sm font-semibold sm:px-4 shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]"
 					>
-						<span className="text-white">Contact</span>
+						<span className="text-[#1b314a]">Contact</span>
 					</Link>
 					<span
 						aria-hidden="true"
@@ -96,9 +97,6 @@ const SITE_LINKS = [
 	{ to: "/cv", hash: undefined, label: "CV" },
 	{ to: "/", hash: "contact", label: "Contact" },
 ] as const;
-
-const FOOTER_LINK =
-	"text-[#4a6a8a] underline-offset-4 group-hover:text-[#253c59] group-hover:underline dark:text-[#a1adbc] dark:group-hover:text-white";
 
 /**
  * Pied de page du site (accueil et pages locales) : nom, ville et contact
@@ -123,15 +121,19 @@ export function LocalFooter({
 	return (
 		<footer
 			className={cn(
-				"mx-auto flex w-full flex-col gap-10 border-t border-[#d2c4a4] px-4 pt-10 pb-24 text-sm sm:pb-8 dark:border-[#253c59]",
+				"relative isolate mx-auto mt-16 flex w-full flex-col gap-10 px-4 pt-14 pb-24 text-sm text-[#f7ebd3]/75 sm:pb-8",
 				wide ? "max-w-[110rem] md:px-8 lg:px-12" : "max-w-5xl",
-				TEXT,
 				className,
 			)}
 		>
+			{/* Bandeau bleu nuit pleine largeur, comme le bas du verso du flyer */}
+			<div
+				aria-hidden="true"
+				className="absolute top-0 bottom-[calc(-1*var(--footer-bleed,0px))] left-1/2 -z-10 w-screen -translate-x-1/2 bg-[#1b314a] dark:bg-[#132438]"
+			/>
 			<div className="grid gap-10 sm:grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.6fr)] md:gap-16">
 				<div className="flex flex-col gap-3">
-					<p className={`display-title text-2xl font-bold ${STRONG}`}>
+					<p className={`display-title text-2xl font-bold text-[#f7ebd3]`}>
 						{local.businessName}
 					</p>
 					<p className="max-w-xs leading-relaxed">
@@ -142,7 +144,9 @@ export function LocalFooter({
 						href={`mailto:${siteConfig.email}`}
 						className="group w-fit font-semibold"
 					>
-						<span className={FOOTER_LINK}>{siteConfig.email}</span>
+						<span className="text-[#f2b45a] underline-offset-4 group-hover:underline">
+							{siteConfig.email}
+						</span>
 					</a>
 					{local.googleBusinessUrl && (
 						<a
@@ -152,8 +156,8 @@ export function LocalFooter({
 							onClick={() => trackEvent("click_google_business")}
 							className="group inline-flex w-fit items-center gap-1.5 font-semibold"
 						>
-							<MapPin aria-hidden="true" className="size-4 text-[#f25353]" />
-							<span className="text-[#b52f2f] underline-offset-4 group-hover:underline dark:text-[#ff7a7a]">
+							<MapPin aria-hidden="true" className="size-4 text-[#f2b45a]" />
+							<span className="text-[#f2b45a] underline-offset-4 group-hover:underline">
 								Ma fiche et mes avis Google
 							</span>
 						</a>
@@ -162,7 +166,7 @@ export function LocalFooter({
 				<nav aria-labelledby="footer-site-title">
 					<h2
 						id="footer-site-title"
-						className="text-xs font-semibold uppercase tracking-widest text-[#93a8be] dark:text-[#7a8fa0]"
+						className="text-xs font-semibold uppercase tracking-widest text-[#f2b45a]"
 					>
 						Le site
 					</h2>
@@ -170,7 +174,7 @@ export function LocalFooter({
 						{SITE_LINKS.map(({ to, hash, label }) => (
 							<li key={label}>
 								<Link to={to} hash={hash} className="group font-medium">
-									<span className={FOOTER_LINK}>{label}</span>
+									<span className={FOOTER_LINK_DARK}>{label}</span>
 								</Link>
 							</li>
 						))}
@@ -182,19 +186,19 @@ export function LocalFooter({
 				>
 					<h2
 						id="footer-local-title"
-						className="text-xs font-semibold uppercase tracking-widest text-[#93a8be] dark:text-[#7a8fa0]"
+						className="text-xs font-semibold uppercase tracking-widest text-[#f2b45a]"
 					>
 						Près de chez vous : Vernon, Évreux et l'Eure
 					</h2>
 					<div className="mt-4 grid gap-6 sm:grid-cols-2">
 						{groups.map(({ label, items }) => (
 							<div key={label}>
-								<p className={`font-semibold ${STRONG}`}>{label}</p>
+								<p className={`font-semibold text-[#f7ebd3]`}>{label}</p>
 								<ul className="mt-2 flex flex-col gap-1.5">
 									{items.map((p) => (
 										<li key={p.path}>
 											<Link to={p.path} className="group font-medium">
-												<span className={FOOTER_LINK}>{p.label}</span>
+												<span className={FOOTER_LINK_DARK}>{p.label}</span>
 											</Link>
 										</li>
 									))}
@@ -212,12 +216,12 @@ export function LocalFooter({
 				<ul className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
 					<li>
 						<Link to="/mentions-legales" className="group">
-							<span className={FOOTER_LINK}>Mentions légales</span>
+							<span className={FOOTER_LINK_DARK}>Mentions légales</span>
 						</Link>
 					</li>
 					<li>
 						<Link to="/confidentialite" className="group">
-							<span className={FOOTER_LINK}>Confidentialité</span>
+							<span className={FOOTER_LINK_DARK}>Confidentialité</span>
 						</Link>
 					</li>
 					<li>
@@ -226,7 +230,7 @@ export function LocalFooter({
 							onClick={openConsentBanner}
 							className="group cursor-pointer"
 						>
-							<span className={FOOTER_LINK}>Gérer les cookies</span>
+							<span className={FOOTER_LINK_DARK}>Gérer les cookies</span>
 						</button>
 					</li>
 				</ul>

@@ -65,7 +65,7 @@ export function ScrollyStory({
 							)}
 						>
 							{numbered && (
-								<p className="display-title text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_#f25353] md:text-7xl">
+								<p className="display-title text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_#e3a13f] md:text-7xl">
 									{String(index + 1).padStart(2, "0")}
 								</p>
 							)}
@@ -128,7 +128,7 @@ export function ScrollyStory({
 								className={cn(
 									"h-1.5 rounded-full transition-all duration-500",
 									active === index
-										? "w-8 bg-[#f25353]"
+										? "w-8 bg-[#e3a13f]"
 										: "w-1.5 bg-[#253c59]/20 dark:bg-white/20",
 								)}
 							/>

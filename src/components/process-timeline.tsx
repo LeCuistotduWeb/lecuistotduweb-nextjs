@@ -31,10 +31,10 @@ export function ProcessTimeline({
 					{index < segments && (
 						<span
 							aria-hidden="true"
-							className="absolute top-12 -bottom-8 left-6 w-px bg-[#f25353]/20 md:top-6 md:-right-6 md:bottom-auto md:left-14 md:h-px md:w-auto"
+							className="absolute top-12 -bottom-8 left-6 w-px bg-[#e3a13f]/20 md:top-6 md:-right-6 md:bottom-auto md:left-14 md:h-px md:w-auto"
 						>
 							<span
-								className="absolute inset-0 origin-top scale-y-[var(--seg)] bg-[#f25353] md:origin-left md:scale-x-[var(--seg)] md:scale-y-100"
+								className="absolute inset-0 origin-top scale-y-[var(--seg)] bg-[#e3a13f] md:origin-left md:scale-x-[var(--seg)] md:scale-y-100"
 								style={
 									{
 										"--seg": `clamp(0, ${level(index)}, 1)`,
@@ -44,7 +44,7 @@ export function ProcessTimeline({
 						</span>
 					)}
 					<span
-						className="display-title relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[#d93a3a] text-lg font-bold text-white shadow-lg shadow-[#f25353]/30"
+						className="display-title relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[#f2b45a] text-lg font-bold text-[#1b314a] shadow-lg shadow-[#e3a13f]/30"
 						style={{ scale: `clamp(0.75, ${level(index, 1)}, 1)` }}
 					>
 						{index + 1}

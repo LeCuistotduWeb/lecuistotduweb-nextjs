@@ -10,7 +10,7 @@ import {
 import { cn } from "#/lib/utils";
 
 const BUTTON =
-	"flex-1 cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f25353]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf5ec] dark:focus-visible:ring-offset-[#172231]";
+	"flex-1 cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3a13f]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf5ec] dark:focus-visible:ring-offset-[#172231]";
 
 /**
  * Bandeau de consentement à la mesure d'audience. Accepter et Refuser ont le
@@ -68,7 +68,7 @@ export function CookieBanner() {
 			<div className="flex items-start gap-3">
 				<span
 					aria-hidden="true"
-					className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f25353]/12 text-[#d93a3a] dark:bg-[#f25353]/15 dark:text-[#ff7a7a]"
+					className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e3a13f]/12 text-[#8c5a12] dark:bg-[#e3a13f]/15 dark:text-[#f2b45a]"
 				>
 					<Cookie className="size-5" />
 				</span>
@@ -85,7 +85,7 @@ export function CookieBanner() {
 						<Link
 							to="/confidentialite"
 							hash="cookies"
-							className="whitespace-nowrap font-semibold text-[#b52f2f] underline underline-offset-4 hover:no-underline dark:text-[#ff7a7a]"
+							className="whitespace-nowrap font-semibold text-[#8c5a12] underline underline-offset-4 hover:no-underline dark:text-[#f2b45a]"
 						>
 							En savoir plus
 						</Link>
@@ -106,7 +106,10 @@ export function CookieBanner() {
 				<button
 					type="button"
 					onClick={() => choose("granted")}
-					className={cn(BUTTON, "bg-[#d93a3a] text-white hover:bg-[#c93434]")}
+					className={cn(
+						BUTTON,
+						"bg-[#f2b45a] text-[#1b314a] hover:bg-[#e9a440]",
+					)}
 				>
 					Accepter
 				</button>

@@ -25,7 +25,7 @@ function ConsentButton() {
 		<button
 			type="button"
 			onClick={openConsentBanner}
-			className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-[#d93a3a] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#f25353]/25 transition-colors hover:bg-[#c93434]"
+			className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 text-sm font-semibold text-[#1b314a] shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440]"
 		>
 			<Cookie aria-hidden="true" className="size-4" />
 			Modifier mon choix

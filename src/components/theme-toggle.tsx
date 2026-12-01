@@ -67,7 +67,7 @@ export function ThemeToggle({
 					className,
 				)}
 			>
-				<Icon className="size-4 text-[#4a6a8a] dark:text-[#a1adbc] group-hover:text-[#f25353] dark:group-hover:text-[#f25353] transition-colors" />
+				<Icon className="size-4 text-[#4a6a8a] dark:text-[#a1adbc] group-hover:text-[#e3a13f] dark:group-hover:text-[#e3a13f] transition-colors" />
 			</button>
 		);
 	}
@@ -80,7 +80,7 @@ export function ThemeToggle({
 			aria-label={ariaLabel}
 			className={cn("fixed bottom-6 left-1/2 -translate-x-1/2 z-50", className)}
 		>
-			<Icon className="size-4 text-[#7a95ad] dark:text-[#a1adbc] group-hover:text-[#f25353] dark:group-hover:text-[#f25353] transition-colors" />
+			<Icon className="size-4 text-[#7a95ad] dark:text-[#a1adbc] group-hover:text-[#e3a13f] dark:group-hover:text-[#e3a13f] transition-colors" />
 			<span className="text-xs font-medium text-[#3a5570] dark:text-[#c5d5e5]">
 				{label}
 			</span>

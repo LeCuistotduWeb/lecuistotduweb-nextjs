@@ -64,9 +64,9 @@ const PILL =
 // Boutons pleins dans l'ordre bleu, blanc, rouge : appel, RDV, devis
 const PILL_BLUE = `${PILL} border-2 border-transparent bg-[#253c59] shadow-lg shadow-[#253c59]/25 hover:bg-[#1c2d44] dark:border-white/25`;
 const PILL_WHITE = `${PILL} border-2 border-[#253c59]/20 bg-white shadow-lg shadow-[#253c59]/10 hover:bg-[#f3f6fa] dark:border-white`;
-const PILL_RED = `${PILL} border-2 border-transparent bg-[#d93a3a] shadow-lg shadow-[#f25353]/30 hover:bg-[#c93434]`;
+const PILL_RED = `${PILL} border-2 border-transparent bg-[#f2b45a] shadow-lg shadow-[#e3a13f]/30 hover:bg-[#e9a440]`;
 const EYEBROW =
-	"text-sm font-semibold uppercase tracking-widest text-[#b52f2f] dark:text-[#ff7a7a]";
+	"text-sm font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]";
 
 export const Route = createFileRoute("/carte")({
 	head: () => ({
@@ -104,7 +104,7 @@ function CartePage() {
 						<div className="relative">
 							<div
 								aria-hidden="true"
-								className="absolute top-1/2 left-1/2 size-[110%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#f2535333,transparent_65%)] blur-2xl"
+								className="absolute top-1/2 left-1/2 size-[110%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#e3a13f33,transparent_65%)] blur-2xl"
 							/>
 							<OrbitAvatar
 								size={200}
@@ -190,8 +190,11 @@ function CartePage() {
 								}}
 								className={cn(PILL_RED, "cursor-pointer lg:col-span-2")}
 							>
-								<FileText aria-hidden="true" className="size-5 text-white" />
-								<span className="text-white">Demander votre devis</span>
+								<FileText
+									aria-hidden="true"
+									className="size-5 text-[#1b314a]"
+								/>
+								<span className="text-[#1b314a]">Demander votre devis</span>
 							</button>
 						</div>
 						<div className="flex items-center justify-center gap-6 text-sm font-semibold lg:justify-start">
@@ -227,7 +230,7 @@ function CartePage() {
 								>
 									<Icon
 										aria-hidden="true"
-										className="size-4 shrink-0 text-[#f25353]"
+										className="size-4 shrink-0 text-[#e3a13f]"
 									/>
 									{label}
 								</li>
@@ -273,7 +276,7 @@ function CartePage() {
 													{work.label}
 													<ArrowUpRight
 														aria-hidden="true"
-														className="size-4 shrink-0 text-[#b52f2f] transition-transform group-hover:translate-x-0.5 dark:text-[#ff7a7a]"
+														className="size-4 shrink-0 text-[#8c5a12] transition-transform group-hover:translate-x-0.5 dark:text-[#f2b45a]"
 													/>
 												</span>
 												<span className={cn("text-sm leading-snug", TEXT)}>
@@ -295,7 +298,7 @@ function CartePage() {
 							</span>
 							<ArrowRight
 								aria-hidden="true"
-								className="size-4 text-[#b52f2f] transition-transform group-hover/link:translate-x-0.5 dark:text-[#ff7a7a]"
+								className="size-4 text-[#8c5a12] transition-transform group-hover/link:translate-x-0.5 dark:text-[#f2b45a]"
 							/>
 						</Link>
 					</BentoCard>
@@ -315,7 +318,7 @@ function CartePage() {
 							>
 								<Star
 									aria-hidden="true"
-									className="size-4 text-[#f25353]"
+									className="size-4 text-[#e3a13f]"
 									fill="currentColor"
 								/>
 								<span className={cn("underline underline-offset-4", TEXT)}>

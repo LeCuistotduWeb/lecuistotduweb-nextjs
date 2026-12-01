@@ -20,7 +20,7 @@ import { cn } from "#/lib/utils";
 import { sendContactFn } from "#/server/contact";
 
 const inputClass =
-	"w-full rounded-xl border border-[#d2c4a4] dark:border-[#253c59] bg-[#fdf8ee] dark:bg-[#15212f] px-4 py-2.5 text-[#253c59] dark:text-white placeholder:text-[#8a7560]/70 dark:placeholder:text-[#a1adbc]/60 outline-none focus-visible:border-[#f25353] focus-visible:ring-2 focus-visible:ring-[#f25353]/25 aria-invalid:border-[#d93a3a]";
+	"w-full rounded-xl border border-[#d2c4a4] dark:border-[#253c59] bg-[#fdf8ee] dark:bg-[#15212f] px-4 py-2.5 text-[#253c59] dark:text-white placeholder:text-[#8a7560]/70 dark:placeholder:text-[#a1adbc]/60 outline-none focus-visible:border-[#e3a13f] focus-visible:ring-2 focus-visible:ring-[#e3a13f]/25 aria-invalid:border-[#c62f2f]";
 const labelClass = "text-sm font-semibold text-[#253c59] dark:text-white";
 
 type Status = "idle" | "sent" | "error" | "rate_limited";
@@ -153,7 +153,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
 							{error && (
 								<p
 									id={`${id}-message-error`}
-									className="text-sm text-[#d93a3a]"
+									className="text-sm text-[#c62f2f]"
 								>
 									{error}
 								</p>
@@ -180,7 +180,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
 			</form.Field>
 
 			{(status === "error" || status === "rate_limited") && (
-				<p role="alert" className="text-sm font-medium text-[#d93a3a]">
+				<p role="alert" className="text-sm font-medium text-[#c62f2f]">
 					{status === "rate_limited"
 						? "Plusieurs messages viennent d'être envoyés. Réessayez dans quelques minutes, ou écrivez-moi directement à "
 						: "L'envoi a échoué. Réessayez, ou écrivez-moi directement à "}
@@ -196,7 +196,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
 					<button
 						type="submit"
 						disabled={isSubmitting}
-						className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d93a3a] hover:bg-[#c93434] disabled:opacity-70 px-5 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
+						className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f2b45a] hover:bg-[#e9a440] disabled:opacity-70 px-5 py-3 text-sm font-semibold text-[#1b314a] transition-colors cursor-pointer"
 					>
 						{isSubmitting ? (
 							<LoaderCircle
@@ -254,7 +254,7 @@ function TextField({
 				className={inputClass}
 			/>
 			{error && (
-				<p id={`${id}-error`} className="text-sm text-[#d93a3a]">
+				<p id={`${id}-error`} className="text-sm text-[#c62f2f]">
 					{error}
 				</p>
 			)}
@@ -383,7 +383,7 @@ function TopicCombobox({
 							>
 								{topic}
 								{selected && (
-									<Check aria-hidden="true" className="size-4 text-[#f25353]" />
+									<Check aria-hidden="true" className="size-4 text-[#e3a13f]" />
 								)}
 							</li>
 						);
@@ -391,7 +391,7 @@ function TopicCombobox({
 				</ul>
 			</div>
 			{error && (
-				<p id={`${id}-error`} className="text-sm text-[#d93a3a]">
+				<p id={`${id}-error`} className="text-sm text-[#c62f2f]">
 					{error}
 				</p>
 			)}
