@@ -92,11 +92,11 @@ test("contact form validates before sending", async ({ page }) => {
 	await expect(form.getByLabel("Nom")).toHaveAttribute("aria-invalid", "true");
 });
 
-test("/profil shows the profile page", async ({ page }) => {
+test("/profil redirects to the about page", async ({ page }) => {
 	await page.goto("/profil");
-	await expect(page).toHaveURL(/\/profil$/);
+	await expect(page).toHaveURL(/\/a-propos$/);
 	await expect(page.getByRole("heading", { level: 1 })).toContainText(
-		"développeur web freelance",
+		"Développeur web indépendant",
 	);
 });
 
@@ -166,7 +166,7 @@ async function filterCount(page: Page, name: RegExp) {
 test("/realisations lists every project with details", async ({ page }) => {
 	await page.goto("/realisations");
 	await expect(
-		page.getByRole("heading", { level: 1, name: /Réalisations/ }),
+		page.getByRole("heading", { level: 1, name: /réalisations/i }),
 	).toBeVisible();
 	const rows = page.getByRole("button", { name: /^Voir le projet / });
 	const total = await filterCount(page, /^Tous/);

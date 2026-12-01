@@ -8,7 +8,7 @@ import { LOCAL_PAGES } from "#/data/local-pages";
 const PAGES: { path: string; priority: string }[] = [
 	{ path: "/", priority: "1.0" },
 	...LOCAL_PAGES.map((page) => ({ path: page.path, priority: "0.9" })),
-	{ path: "/profil", priority: "0.8" },
+	{ path: "/a-propos", priority: "0.8" },
 	{ path: "/realisations", priority: "0.8" },
 	{ path: "/tarifs", priority: "0.8" },
 	{ path: "/cv", priority: "0.5" },
