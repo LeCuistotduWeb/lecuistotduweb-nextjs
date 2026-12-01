@@ -135,7 +135,7 @@ export function LocalFooter({
 						{local.businessName}
 					</p>
 					<p className="max-w-xs leading-relaxed">
-						{siteConfig.name}, développeur web freelance à {local.city} (
+						{siteConfig.name}, développeur web indépendant à {local.city} (
 						{local.department}, {local.region})
 					</p>
 					<a

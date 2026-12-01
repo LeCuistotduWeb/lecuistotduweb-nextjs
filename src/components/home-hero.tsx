@@ -46,21 +46,21 @@ export function HomeHero() {
 				<Reveal variant="fade" delay={100}>
 					<FreelanceStatusBadge />
 				</Reveal>
-				<h1 className="flex flex-col gap-4">
+				<h1 className="@container flex flex-col gap-4">
 					<Reveal
 						as="span"
 						variant="fade"
 						delay={150}
 						className="text-sm font-semibold uppercase tracking-widest text-[#b52f2f] md:text-base dark:text-[#ff7a7a]"
 					>
-						{siteConfig.name} · Développeur web freelance à{" "}
+						{siteConfig.name} · Développeur web indépendant à{" "}
 						{siteConfig.local.city}
 					</Reveal>
 					<RevealWords
 						as="span"
-						text="Du web fait maison, servi avec soin."
+						text="Votre projet web, cuisiné sur mesure."
 						delay={250}
-						className="display-title text-5xl font-bold leading-[1.02] text-[#253c59] text-balance md:text-6xl lg:text-7xl 2xl:text-8xl dark:text-white"
+						className="display-title text-[min(3rem,10.5cqi)] font-bold leading-[1.02] text-[#253c59] text-balance md:text-[min(3.75rem,10.5cqi)] lg:text-[min(4.5rem,10.5cqi)] 2xl:text-[min(6rem,10.5cqi)] dark:text-white"
 					/>
 				</h1>
 				<Reveal
@@ -86,7 +86,7 @@ export function HomeHero() {
 							target="_blank"
 							rel="noopener noreferrer"
 							onClick={(event) => openBooking(event, "hero")}
-							className="inline-flex items-center gap-2 rounded-full bg-[#d93a3a] px-6 py-3 font-semibold shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434]"
+							className="inline-flex w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-[#d93a3a] px-6 py-3 font-semibold shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434]"
 						>
 							<CalendarDays aria-hidden="true" className="size-4 text-white" />
 							<span className="text-white">Discutons de votre projet</span>
@@ -98,7 +98,7 @@ export function HomeHero() {
 						resetScroll={false}
 						hashScrollIntoView={false}
 						onClick={() => trackEvent("click_hero_projects")}
-						className="group inline-flex items-center gap-2 rounded-full border border-[#253c59]/25 px-6 py-3 font-semibold transition-colors hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10"
+						className="group inline-flex w-full items-center justify-center gap-2 rounded-full sm:w-auto border border-[#253c59]/25 px-6 py-3 font-semibold transition-colors hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10"
 					>
 						<span className="text-[#253c59] dark:text-white">
 							Voir mes réalisations

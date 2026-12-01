@@ -138,7 +138,7 @@ export function StackBand() {
 					<RevealWords
 						as="h3"
 						id="stack-title"
-						text="L'IA et les outils avec lesquels je conçois, teste et livre au quotidien."
+						text="Les technologies que je maîtrise, et l'IA qui m'assiste au quotidien."
 						delay={100}
 						className="display-title max-w-3xl text-3xl font-semibold leading-[1.1] tracking-tight text-[#253c59] text-balance md:text-5xl dark:text-white"
 					/>

@@ -29,7 +29,7 @@ export function vcard() {
 		`N:${esc(lastName)};${esc(firstName)};;;`,
 		`FN:${esc(name)}`,
 		`ORG:${esc(alias)}`,
-		"TITLE:Développeur web freelance",
+		"TITLE:Développeur web indépendant",
 		`TEL;TYPE=CELL,VOICE:${phone.e164}`,
 		`EMAIL;TYPE=INTERNET,WORK:${email}`,
 		`URL:${url}`,

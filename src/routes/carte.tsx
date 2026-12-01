@@ -37,7 +37,7 @@ import { cn } from "#/lib/utils";
 const PATH = "/carte";
 const SOURCE = "carte";
 const TITLE = `${siteConfig.name} — Carte de visite`;
-const DESCRIPTION = `${siteConfig.name} (${siteConfig.alias}), développeur web freelance à ${siteConfig.local.city} : appeler, prendre rendez-vous ou enregistrer le contact.`;
+const DESCRIPTION = `${siteConfig.name} (${siteConfig.alias}), développeur web indépendant à ${siteConfig.local.city} : appeler, prendre rendez-vous ou enregistrer le contact.`;
 
 /** Trois réalisations montrées sur la carte (libellés de src/data/works.ts) */
 const SHOWCASE = ["Mon VDI Assistant", "La Classe de Fleur", "Fnac Darty"];
@@ -123,7 +123,7 @@ function CartePage() {
 								{siteConfig.name}
 							</h1>
 							<p className={EYEBROW}>
-								Développeur web freelance à {local.city}
+								Développeur web indépendant à {local.city}
 							</p>
 							<p
 								className={cn(

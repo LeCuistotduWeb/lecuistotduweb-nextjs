@@ -9,7 +9,7 @@
 
 :root {
   /* Body / layout */
-  --hero-a: rgba(242, 83, 83, 0.1);
+  --hero-a: rgba(228, 185, 98, 0.16);
   --hero-b: rgba(37, 60, 89, 0.06);
   --hero-c: rgba(228, 185, 98, 0.1);
   --bg-base: #f7ebd3;
@@ -515,12 +515,12 @@ html::after {
   background:
     radial-gradient(
       900px 560px at 88% -8%,
-      rgba(37, 60, 89, 0.16),
+      rgba(214, 182, 138, 0.22),
       transparent 65%
     ),
     radial-gradient(
       700px 480px at -10% 55%,
-      rgba(74, 106, 138, 0.1),
+      rgba(232, 204, 158, 0.3),
       transparent 70%
     );
 }
@@ -533,7 +533,7 @@ html::after {
     ),
     radial-gradient(
       800px 500px at 100% 70%,
-      rgba(242, 83, 83, 0.07),
+      rgba(232, 204, 158, 0.24),
       transparent 70%
     );
 }
@@ -541,12 +541,12 @@ html::after {
   background:
     radial-gradient(
       900px 560px at 85% -10%,
-      rgba(242, 83, 83, 0.14),
+      rgba(228, 185, 98, 0.24),
       transparent 62%
     ),
     radial-gradient(
       800px 520px at -5% 60%,
-      rgba(37, 60, 89, 0.14),
+      rgba(214, 182, 138, 0.2),
       transparent 70%
     );
 }
@@ -554,12 +554,12 @@ html::after {
   background:
     radial-gradient(
       1000px 600px at 50% -15%,
-      rgba(242, 83, 83, 0.16),
+      rgba(228, 185, 98, 0.24),
       transparent 62%
     ),
     radial-gradient(
       700px 480px at 100% 90%,
-      rgba(37, 60, 89, 0.08),
+      rgba(232, 204, 158, 0.24),
       transparent 70%
     );
 }

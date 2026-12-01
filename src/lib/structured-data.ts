@@ -105,7 +105,7 @@ export function structuredData() {
 			}),
 			hasOfferCatalog: {
 				"@type": "OfferCatalog",
-				name: "Offre freelance",
+				name: "Offre développeur web indépendant",
 				itemListElement: OFFERS.map((offer) => ({
 					"@type": "Offer",
 					itemOffered: {

@@ -280,7 +280,7 @@ test("intro ends on its own and reveals the page", async ({ page }) => {
 		page.locator("[data-avatar-target]"),
 	).toBeVisible();
 	await expect(
-		page.getByRole("heading", { level: 1, name: /Du web fait maison/ }),
+		page.getByRole("heading", { level: 1, name: /Votre projet web, cuisiné sur mesure/ }),
 	).toBeInViewport();
 });
 

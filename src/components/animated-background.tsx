@@ -29,7 +29,9 @@ const CORAL: Rgb = [242, 83, 83];
 const AMBER: Rgb = [228, 185, 98];
 const NAVY: Rgb = [37, 60, 89];
 const SKY: Rgb = [80, 150, 230];
-const STEEL: Rgb = [74, 106, 138];
+/** Tons crème du mode clair (sable, biscuit) */
+const SAND: Rgb = [232, 204, 158];
+const BISCUIT: Rgb = [214, 182, 138];
 
 const BLOBS: Blob[] = [
 	{
@@ -42,7 +44,7 @@ const BLOBS: Blob[] = [
 		phase: 0,
 		r: 0.42,
 		pull: 0.18,
-		light: { rgb: CORAL, a: 0.22 },
+		light: { rgb: SAND, a: 0.34 },
 		dark: { rgb: CORAL, a: 0.16 },
 	},
 	{
@@ -68,7 +70,7 @@ const BLOBS: Blob[] = [
 		phase: 3.1,
 		r: 0.5,
 		pull: 0.14,
-		light: { rgb: STEEL, a: 0.16 },
+		light: { rgb: BISCUIT, a: 0.2 },
 		dark: { rgb: NAVY, a: 0.45 },
 	},
 	{
@@ -94,7 +96,7 @@ const BLOBS: Blob[] = [
 		phase: 5.6,
 		r: 0.3,
 		pull: 0.26,
-		light: { rgb: CORAL, a: 0.16 },
+		light: { rgb: SAND, a: 0.26 },
 		dark: { rgb: CORAL, a: 0.12 },
 	},
 ];
