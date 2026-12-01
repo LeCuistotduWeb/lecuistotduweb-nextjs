@@ -2,30 +2,37 @@ export type Offer = {
 	title: string;
 	text: string;
 	benefits: string[];
+	/** Références clients affichées sous l'offre */
+	references?: string;
+	/** Ancre de la section correspondante sur /tarifs */
+	pricingHash?: "creation" | "maintenance";
 };
 
 /** Offre principale, mise en avant dans le chapitre Offre. */
-export const FEATURED_OFFER: Offer & { references: string } = {
-	title: "Renfort fullstack React / Node.js",
-	text: "J'intègre votre équipe en régie pour développer, structurer ou accélérer votre produit.",
+export const FEATURED_OFFER: Offer = {
+	title: "Projet sur mesure",
+	text: "Application web, SaaS, e-commerce ou site vitrine, de la conception à la mise en ligne.",
 	benefits: [
-		"Opérationnel rapidement sur votre base React, Next.js, Node.js et TypeScript",
-		"Architecture frontend, Design System et performances",
-		"Code testé, revu et documenté, transmis à votre équipe",
-		"À distance ou sur site : Paris et Rouen en ligne directe",
+		"Un seul interlocuteur, du besoin à la livraison",
+		"Un site rapide, accessible et bien référencé",
+		"Mise en ligne et prise en main incluses",
+		"Un devis clair et détaillé, sans surprise",
 	],
-	references: "Fnac Darty · Infogreffe · Blissim",
+	references: "Le Poudrier de Fleur · La classe de Fleur · Mon VDI Assistant",
+	pricingHash: "creation",
 };
 
 export const SECONDARY_OFFERS: Offer[] = [
 	{
-		title: "Projet sur mesure",
-		text: "Application web, SaaS, e-commerce ou site vitrine, de la conception à la mise en ligne.",
+		title: "Renfort fullstack React / Node.js",
+		text: "J'intègre votre équipe en régie pour développer, structurer ou accélérer votre produit.",
 		benefits: [
-			"Un seul interlocuteur, du besoin à la livraison",
-			"Un site rapide, accessible et bien référencé",
-			"Mise en ligne et prise en main incluses",
+			"Opérationnel rapidement sur votre base React, Next.js, Node.js et TypeScript",
+			"Architecture frontend, Design System et performances",
+			"Code testé, revu et documenté, transmis à votre équipe",
+			"À distance ou sur site : Paris et Rouen en ligne directe",
 		],
+		references: "Fnac Darty · Infogreffe · Blissim",
 	},
 	{
 		title: "Maintenance et évolutions",
@@ -35,6 +42,7 @@ export const SECONDARY_OFFERS: Offer[] = [
 			"Nouvelles fonctionnalités",
 			"Sites sur mesure ou WordPress",
 		],
+		pricingHash: "maintenance",
 	},
 ];
 

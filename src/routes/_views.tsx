@@ -20,8 +20,8 @@ import {
 	viewHash,
 } from "#/lib/views";
 
-// Page d'accueil en chapitres, adressés par ancre (/#experience, /#projets…) ;
-// les anciennes routes (/experience…) redirigent vers l'ancre :
+// Page d'accueil en chapitres, adressés par ancre (/#projets, /#offre…) ;
+// les anciennes routes (/projets…) redirigent vers l'ancre :
 // - arriver sur une ancre (ou cliquer dans le menu) fait défiler au chapitre ;
 // - défiler met à jour le chapitre actif, puis l'ancre de l'URL (replace).
 export const Route = createFileRoute("/_views")({
@@ -124,8 +124,7 @@ function ViewsLayout() {
 	return (
 		<>
 			<IntroLoader onDone={() => setIntroDone(true)} />
-			{/* En mobile, pb-24 laisse la place à la nav fixée en bas */}
-			<main className="min-h-screen px-4 pt-4 pb-24 sm:pb-4 md:px-10 md:pt-10 md:pb-10">
+			<main className="min-h-screen px-4 pt-4 pb-4 md:px-10 md:pt-10 md:pb-10">
 				{/* Halo d'ambiance par chapitre (voir .chapter-ambient dans styles.css) */}
 				{PARCOURS.map((id) => (
 					<div

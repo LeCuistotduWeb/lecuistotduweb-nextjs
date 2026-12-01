@@ -354,6 +354,15 @@ function CvPage() {
 										>
 											{f.period}
 										</span>
+										{f.description && f.description.length > 0 && (
+											<ul
+												className={`mt-1 w-full list-disc space-y-1 pl-5 text-[15px] leading-relaxed marker:text-[#c98a2e] print:space-y-0 print:text-[10pt] print:leading-snug ${BODY}`}
+											>
+												{f.description.map((line) => (
+													<li key={line}>{line}</li>
+												))}
+											</ul>
+										)}
 									</div>
 								))}
 							</div>

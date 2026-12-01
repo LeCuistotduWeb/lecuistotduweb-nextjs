@@ -37,9 +37,9 @@ test("has title", async ({ page }) => {
 	);
 });
 
-test("experience chapter links to the /cv page", async ({ page }) => {
+test("about chapter links to the /cv page", async ({ page }) => {
 	const link = page
-		.locator("#experience")
+		.locator("#profil")
 		.getByRole("link", { name: "Voir mon CV" });
 	await expect(link).toHaveAttribute("href", "/cv");
 });
@@ -112,8 +112,9 @@ test("offer link prefills the contact topic", async ({ page }) => {
 	const form = cardByTitle(page, "Contact").getByRole("form", {
 		name: "Formulaire de contact",
 	});
+	// Le premier « En parler » est celui de la première offre secondaire
 	await expect(form.getByRole("combobox", { name: "Sujet" })).toHaveValue(
-		"Projet sur mesure",
+		"Renfort fullstack React / Node.js",
 	);
 });
 
@@ -194,11 +195,11 @@ test("/realisations filters projects by kind", async ({ page }) => {
 	await expect(rows).toHaveCount(total);
 });
 
-const CHAPTERS: { id: string; label: string }[] = [
-	{ id: "experience", label: "Expérience" },
-	{ id: "projets", label: "Réalisations" },
-	{ id: "offre", label: "Offres" },
-	{ id: "contact", label: "Contact" },
+const CHAPTERS: { id: string; label: string; oldRoute?: boolean }[] = [
+	{ id: "projets", label: "Réalisations", oldRoute: true },
+	{ id: "offre", label: "Offres", oldRoute: true },
+	{ id: "profil", label: "À propos" },
+	{ id: "contact", label: "Contact", oldRoute: true },
 ];
 
 for (const chapter of CHAPTERS) {
@@ -218,11 +219,19 @@ for (const chapter of CHAPTERS) {
 			.toBeLessThan(120);
 	});
 
+	if (!chapter.oldRoute) continue;
 	test(`old route /${chapter.id} redirects to its anchor`, async ({ page }) => {
 		await page.goto(`/${chapter.id}`);
 		await expect(page).toHaveURL(new RegExp(`/#${chapter.id}$`));
 	});
 }
+
+test("old route /experience redirects to the parcours on /a-propos", async ({
+	page,
+}) => {
+	await page.goto("/experience");
+	await expect(page).toHaveURL(/\/a-propos#parcours$/);
+});
 
 test("scrolling updates the active chapter, URL and title", async ({ page }) => {
 	await waitForHydration(page);

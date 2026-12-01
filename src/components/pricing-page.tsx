@@ -13,8 +13,10 @@ import {
 	FORMULAS,
 	type Formula,
 	formatEuros,
+	monthsOffered,
 	OPTIONS,
 	PLANS,
+	type Plan,
 	type PriceLine,
 } from "#/data/pricing";
 import { trackEvent } from "#/lib/analytics";
@@ -223,7 +225,7 @@ function MenuList({ lines }: { lines: PriceLine[] }) {
 							"border-t border-[#253c59]/10 dark:border-[#f7ebd3]/12",
 					)}
 				>
-					<div className="flex min-w-0 flex-col sm:max-w-[60%]">
+					<div className="flex min-w-0 flex-col sm:max-w-[75%]">
 						<span
 							className={`text-lg font-semibold leading-snug transition-colors group-hover:text-[#8c5a12] dark:group-hover:text-[#f2b45a] ${STRONG}`}
 						>
@@ -260,7 +262,7 @@ const PROMISES = [
 	{
 		icon: Unlock,
 		title: "Sans engagement",
-		text: "Vous arrêtez quand vous voulez, sans frais.",
+		text: "Au mois, vous arrêtez quand vous voulez, sans frais.",
 	},
 	{
 		icon: MapPin,
@@ -274,43 +276,287 @@ const PROMISES = [
 	},
 ];
 
+/** Carte de l'en-tête, façon menu : les façons de travailler ensemble, sans
+ *  montant (les prix sont détaillés dans chaque section) */
+const MENU = [
+	{
+		href: "#creation",
+		label: "Une formule clé en main",
+		detail: "un site vitrine prêt en quelques semaines",
+		tag: "prêt à servir",
+	},
+	{
+		href: "#creation",
+		label: "Un projet sur mesure",
+		detail: "pensé pour votre besoin et votre budget",
+		tag: "sur devis",
+	},
+	{
+		href: "#options",
+		label: "Des options",
+		detail: "réservation, menu modifiable, Google…",
+		tag: "à la carte",
+	},
+	{
+		href: "#maintenance",
+		label: "Hébergement et maintenance",
+		detail: "je m'occupe de tout, sans engagement",
+		tag: "au mois",
+	},
+];
+
+function MenuSummary() {
+	return (
+		<Reveal
+			instant
+			delay={350}
+			className={cn(
+				"relative p-6 md:p-8 lg:rotate-1 lg:transition-transform lg:duration-500 lg:hover:rotate-0",
+				SHADOW_CARD,
+			)}
+		>
+			<p className={EYEBROW}>Au menu</p>
+			<ul className="mt-4 flex flex-col">
+				{MENU.map((item, index) => (
+					<li
+						key={item.label}
+						className={cn(
+							index > 0 &&
+								"border-t border-[#253c59]/10 dark:border-[#f7ebd3]/12",
+						)}
+					>
+						<a
+							href={item.href}
+							onClick={() =>
+								trackEvent("click_pricing_summary", { to: item.href })
+							}
+							className="group -mx-3 flex items-baseline gap-3 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#f7ebd3]/60 focus-visible:outline-2 focus-visible:outline-[#253c59] dark:hover:bg-[#f7ebd3]/10 dark:focus-visible:outline-[#f7ebd3]"
+						>
+							<span className="display-title w-6 shrink-0 text-sm font-bold tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
+								{pad2(index + 1)}
+							</span>
+							<span className="flex min-w-0 flex-col">
+								<span
+									className={`font-semibold leading-snug transition-colors group-hover:text-[#8c5a12] dark:group-hover:text-[#f2b45a] ${STRONG}`}
+								>
+									{item.label}
+								</span>
+								<span className={`hidden text-sm font-medium sm:block ${TEXT}`}>
+									{item.detail}
+								</span>
+							</span>
+							<span
+								aria-hidden="true"
+								className="hidden min-w-4 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-[#253c59]/20 sm:block dark:border-[#f7ebd3]/25"
+							/>
+							<span className="display-title ml-auto shrink-0 whitespace-nowrap text-base font-semibold italic text-[#8c5a12] md:text-lg dark:text-[#f2b45a]">
+								{item.tag}
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p
+				className={`mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t-2 border-dashed border-[#253c59]/20 pt-4 text-sm font-semibold dark:border-[#f7ebd3]/25 ${STRONG}`}
+			>
+				{["Devis détaillé", "Gratuit", "Sans engagement"].map((item) => (
+					<span key={item} className="flex items-center gap-1.5">
+						<Check
+							aria-hidden="true"
+							className="size-4 text-[#c98a2e] dark:text-[#f2b45a]"
+						/>
+						{item}
+					</span>
+				))}
+			</p>
+		</Reveal>
+	);
+}
+
+type Billing = "monthly" | "yearly";
+
+/** Choix du paiement : au mois (sans engagement) ou à l'année (mois offerts) */
+function BillingToggle({
+	value,
+	onChange,
+}: {
+	value: Billing;
+	onChange: (value: Billing) => void;
+}) {
+	const offered = monthsOffered(PLANS[0]);
+	const options: { id: Billing; label: string }[] = [
+		{ id: "monthly", label: "Au mois" },
+		{ id: "yearly", label: "À l'année" },
+	];
+	return (
+		<Reveal
+			variant="fade"
+			className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5"
+		>
+			<fieldset className="inline-flex w-fit rounded-full border border-[#d2c4a4] bg-[#faf5ec]/80 p-1 dark:border-[#253c59] dark:bg-[#172231]/80">
+				<legend className="sr-only">Paiement</legend>
+				{options.map((option) => {
+					const active = option.id === value;
+					return (
+						<button
+							key={option.id}
+							type="button"
+							aria-pressed={active}
+							onClick={() => {
+								onChange(option.id);
+								trackEvent("select_billing", { billing: option.id });
+							}}
+							className={cn(
+								"flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-[#f7ebd3]",
+								active
+									? "bg-[#253c59] dark:bg-[#f7ebd3]"
+									: "hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15",
+							)}
+						>
+							<span
+								className={
+									active
+										? "text-white dark:text-[#1b314a]"
+										: "text-[#4a6a8a] dark:text-[#f7ebd3]/80"
+								}
+							>
+								{option.label}
+							</span>
+							{option.id === "yearly" && (
+								<span className="rounded-full bg-[#f2b45a] px-2 py-0.5 text-xs font-bold text-[#1b314a]">
+									−{offered} mois
+								</span>
+							)}
+						</button>
+					);
+				})}
+			</fieldset>
+			<p className={`text-sm font-medium ${TEXT}`}>
+				{value === "monthly"
+					? "Sans engagement : vous arrêtez quand vous voulez."
+					: `Payé d'avance, engagement d'un an : ${offered} mois offerts.`}
+			</p>
+		</Reveal>
+	);
+}
+
+function PlanCard({
+	plan,
+	billing,
+	index,
+}: {
+	plan: Plan;
+	billing: Billing;
+	index: number;
+}) {
+	const dark = plan.highlighted;
+	const yearly = billing === "yearly";
+	return (
+		<Reveal
+			delay={100 + index * 120}
+			className={cn(
+				"relative isolate flex flex-col gap-6 overflow-hidden p-7 md:p-8",
+				dark
+					? "rounded-3xl bg-[#1b314a] shadow-[6px_8px_0_#f2b45a] dark:bg-[#132438]"
+					: SHADOW_CARD,
+			)}
+		>
+			{dark && (
+				<div aria-hidden="true" className="absolute inset-0 -z-10">
+					<span className="absolute -top-16 -right-16 size-48 rounded-full border-[3px] border-[#f2b45a]/40" />
+					<span className="absolute top-20 right-8 size-3 rounded-full bg-[#f2b45a]" />
+				</div>
+			)}
+			<div className="flex flex-col gap-2">
+				<div className="flex items-center justify-between gap-3">
+					<h3
+						className={cn(
+							"text-sm font-semibold uppercase tracking-widest",
+							dark ? "text-[#f2b45a]" : "text-[#8c5a12] dark:text-[#f2b45a]",
+						)}
+					>
+						{plan.title}
+					</h3>
+					{dark && (
+						<span className="rounded-full bg-[#f2b45a] px-2.5 py-1 text-xs font-bold text-[#1b314a]">
+							Recommandé
+						</span>
+					)}
+				</div>
+				<p
+					aria-live="polite"
+					className={cn(
+						"flex flex-wrap items-baseline gap-x-2",
+						dark ? "text-[#f7ebd3]" : STRONG,
+					)}
+				>
+					<span className="display-title text-5xl font-bold tracking-tight md:text-6xl">
+						{formatEuros(yearly ? plan.yearly : plan.monthly)}
+					</span>
+					<span
+						className={cn(
+							"text-base font-medium",
+							dark ? "text-[#f7ebd3]/75" : TEXT,
+						)}
+					>
+						{yearly ? "/ an" : "/ mois"}
+					</span>
+					{yearly && (
+						<span
+							className={cn(
+								"text-sm font-medium line-through",
+								dark
+									? "text-[#f7ebd3]/50"
+									: "text-[#253c59]/45 dark:text-[#f7ebd3]/45",
+							)}
+						>
+							{formatEuros(plan.monthly * 12)}
+						</span>
+					)}
+				</p>
+			</div>
+			<ul
+				className={cn(
+					"flex flex-col gap-3 border-t pt-6 text-[15px] leading-snug",
+					dark
+						? "border-[#f7ebd3]/15"
+						: "border-[#253c59]/12 dark:border-[#f7ebd3]/15",
+				)}
+			>
+				{plan.features.map((feature) => (
+					<li key={feature} className="flex gap-3">
+						<Check
+							aria-hidden="true"
+							className="mt-0.5 size-4 shrink-0 text-[#c98a2e] dark:text-[#f2b45a]"
+						/>
+						<span className={dark ? "text-[#f7ebd3]" : STRONG}>{feature}</span>
+					</li>
+				))}
+			</ul>
+			<QuoteButton
+				topic={`${plan.title} (${yearly ? "à l'année" : "au mois"})`}
+				onDark={dark}
+			/>
+		</Reveal>
+	);
+}
+
 function Plans() {
+	const [billing, setBilling] = useState<Billing>("monthly");
 	return (
 		<div className="flex flex-col gap-10">
-			<div className="grid gap-6 md:grid-cols-2">
-				{PLANS.map((plan, index) => (
-					<Reveal key={plan.title} delay={index * 120} className="*:h-full">
-						<BentoCard
-							as="div"
-							accent
-							className="flex flex-col gap-5 p-7 md:p-8"
-						>
-							<div className="flex items-center justify-between">
-								<h3 className={EYEBROW}>{plan.title}</h3>
-								<span className="display-title text-3xl font-bold tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
-									{pad2(index + 1)}
-								</span>
-							</div>
-							<p className={`flex items-baseline gap-1.5 ${STRONG}`}>
-								<span className="display-title text-5xl font-bold tracking-tight">
-									{formatEuros(plan.monthly)}
-								</span>
-								<span className={`font-medium ${TEXT}`}>/ mois</span>
-							</p>
-							<ul className="flex flex-col gap-2.5 text-[15px] leading-snug">
-								{plan.features.map((feature) => (
-									<li key={feature} className="flex gap-3">
-										<Check
-											aria-hidden="true"
-											className="mt-0.5 size-4 shrink-0 text-[#c98a2e] dark:text-[#f2b45a]"
-										/>
-										<span className={STRONG}>{feature}</span>
-									</li>
-								))}
-							</ul>
-						</BentoCard>
-					</Reveal>
-				))}
+			<div className="flex flex-col gap-6">
+				<BillingToggle value={billing} onChange={setBilling} />
+				<div className="grid gap-6 md:grid-cols-2 md:items-stretch">
+					{PLANS.map((plan, index) => (
+						<PlanCard
+							key={plan.title}
+							plan={plan}
+							billing={billing}
+							index={index}
+						/>
+					))}
+				</div>
 			</div>
 			<ul className="grid gap-8 md:grid-cols-3">
 				{PROMISES.map(({ icon: Icon, title, text }, index) => (
@@ -342,8 +588,8 @@ export function PricingPage() {
 		<div className="flex min-h-dvh flex-col">
 			<SiteHeader className="max-w-7xl" />
 			<main className="mx-auto w-full max-w-7xl flex-1 px-4">
-				<header className="grid gap-8 pt-10 pb-6 md:pt-20 md:pb-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-					<div className="flex flex-col gap-4">
+				<header className="grid gap-10 pt-10 md:pt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+					<div className="flex flex-col gap-5">
 						<Kicker instant>Tarifs · {siteConfig.local.businessName}</Kicker>
 						<StackedTitle
 							as="h1"
@@ -352,25 +598,30 @@ export function PricingPage() {
 							className="text-5xl leading-[1.02] md:text-6xl"
 						/>
 						<Bar />
+						<Reveal
+							instant
+							as="p"
+							delay={400}
+							className={`max-w-xl text-lg font-medium leading-relaxed md:text-xl ${TEXT}`}
+						>
+							Choisissez une formule toute prête, ou partons sur un projet sur
+							mesure, adapté à votre besoin et à votre budget. Dans les deux
+							cas, un devis détaillé, gratuit et sans engagement.
+						</Reveal>
 					</div>
-					<Reveal
-						instant
-						as="p"
-						delay={400}
-						className={`text-lg font-medium leading-relaxed md:text-xl ${TEXT}`}
-					>
-						Des prix « à partir de » pour vous faire une idée. Chaque projet
-						fait ensuite l'objet d'un devis détaillé, gratuit et sans
-						engagement.
-					</Reveal>
+					<MenuSummary />
 				</header>
 
-				<section id="creation" className="flex flex-col gap-14 pt-20 md:pt-28">
+				<section
+					id="creation"
+					className="flex scroll-mt-24 flex-col gap-14 pt-20 md:pt-28"
+				>
 					<div>
 						<SectionHeading
 							number="01"
 							kicker="Création de site"
 							title={["Trois formules,", "un site à votre image."]}
+							intro="Une formule pour démarrer, ou un projet sur mesure si votre besoin sort du cadre : on en parle, et je vous propose un devis adapté."
 						/>
 					</div>
 					<div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
@@ -393,9 +644,9 @@ export function PricingPage() {
 
 				<section
 					id="options"
-					className="grid gap-10 pt-20 md:pt-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
+					className="scroll-mt-24 grid gap-10 pt-20 md:pt-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
 				>
-					<div>
+					<div className="lg:sticky lg:top-28 lg:self-start">
 						<SectionHeading
 							number="02"
 							kicker="À la carte"
@@ -408,7 +659,7 @@ export function PricingPage() {
 
 				<section
 					id="maintenance"
-					className="flex flex-col gap-14 pt-20 md:pt-28"
+					className="scroll-mt-24 flex flex-col gap-14 pt-20 md:pt-28"
 				>
 					<div>
 						<SectionHeading
@@ -423,9 +674,9 @@ export function PricingPage() {
 
 				<section
 					id="hors-contrat"
-					className="grid gap-10 pt-20 md:pt-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
+					className="scroll-mt-24 grid gap-10 pt-20 md:pt-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
 				>
-					<div>
+					<div className="lg:sticky lg:top-28 lg:self-start">
 						<SectionHeading
 							number="04"
 							kicker="Hors contrat"

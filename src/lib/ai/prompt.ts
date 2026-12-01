@@ -14,9 +14,12 @@ export function buildSystemPrompt(): string {
 		return `- ${xp.title} chez ${xp.company} (${xp.period})${missions}`;
 	}).join("\n");
 
-	const formations = FORMATIONS.map(
-		(f) => `- ${f.title} à ${f.school} (${f.period})`,
-	).join("\n");
+	const formations = FORMATIONS.map((f) => {
+		const content = f.description
+			? `\n${f.description.map((d) => `    • ${d}`).join("\n")}`
+			: "";
+		return `- ${f.title} à ${f.school} (${f.period})${content}`;
+	}).join("\n");
 
 	const skills = SKILLS.join(", ");
 	const qualities = QUALITIES.join(", ");
@@ -38,7 +41,7 @@ export function buildSystemPrompt(): string {
 			.join("\n");
 	const plans = PLANS.map(
 		(p) =>
-			`- **${p.title}** : ${formatEuros(p.monthly)} / mois. ${p.features.join(" ; ")}.`,
+			`- **${p.title}** : ${formatEuros(p.monthly)} / mois sans engagement, ou ${formatEuros(p.yearly)} / an payé d'avance (engagement d'un an). ${p.features.join(" ; ")}.`,
 	).join("\n");
 
 	return `Tu es un assistant IA représentant ${siteConfig.name}, alias ${siteConfig.alias}, ${siteConfig.role}.

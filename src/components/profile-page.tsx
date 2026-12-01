@@ -20,11 +20,13 @@ import {
 import { cn } from "#/lib/utils";
 import { BentoCard } from "./bento-card";
 import { ContactButtons } from "./contact-actions";
+import { ExperienceTimeline } from "./experience-timeline";
 import { Confetti, FlyerCta, SectionHeading, SHADOW_CARD } from "./flyer";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
-// Page À propos : la vraie photo de Gaëtan, ses valeurs et ses passions (pas un
-// CV : ni clients ni stack détaillée), dans le style du flyer (bandeau bleu
+// Page À propos : la vraie photo de Gaëtan, ses valeurs, son parcours (la frise
+// des expériences et formations, venue de l'accueil) et ses passions, dans le
+// style du flyer (bandeau bleu
 // nuit, titres empilés crème / jaune, cartes numérotées à liseré jaune).
 
 const WIDTH = "max-w-7xl";
@@ -77,7 +79,7 @@ const VALEURS: Item[] = [
 	{
 		icon: MapPin,
 		title: "La proximité",
-		text: `Un seul interlocuteur, joignable et disponible. On se voit à ${local.city}, à Évreux ou ailleurs dans l'Eure, ou en visio si vous préférez.`,
+		text: `Un seul interlocuteur, joignable et disponible. Rencontres possibles à ${local.city} et à Paris, ou en visioconférence partout en France.`,
 	},
 	{
 		icon: ShieldCheck,
@@ -212,9 +214,9 @@ export function ProfilePage() {
 						>
 							Développeur web depuis 2017, je conçois des sites et des
 							applications rapides, accessibles et faciles à faire évoluer.
-							Voici ce qui me guide dans mon travail et ce qui m'anime au
-							quotidien. Pour le reste, on en parle autour d'un café, à{" "}
-							{local.city} ou ailleurs dans l'Eure.
+							Voici mon parcours, ce qui me guide dans mon travail et ce qui
+							m'anime au quotidien. Pour le reste, on en parle autour d'un café,
+							à {local.city} ou ailleurs dans l'Eure.
 						</Reveal>
 						<Reveal
 							as="ul"
@@ -303,12 +305,27 @@ export function ProfilePage() {
 				</section>
 
 				<section
+					id="parcours"
+					aria-labelledby="parcours-title"
+					className="flex scroll-mt-24 flex-col gap-10 pt-20 md:gap-4 md:pt-28"
+				>
+					<SectionHeading
+						number="02"
+						kicker="Mon parcours"
+						id="parcours-title"
+						title={["De la cuisine au code,", "8 ans de projets web."]}
+						intro="Mes formations, puis mes expériences, de la startup au grand groupe : chacune m'a appris à comprendre le besoin pour livrer un produit fiable et fidèle aux attentes."
+					/>
+					<ExperienceTimeline />
+				</section>
+
+				<section
 					aria-labelledby="passions-title"
 					className="relative isolate flex flex-col gap-10 pt-20 md:pt-28"
 				>
 					<Confetti />
 					<SectionHeading
-						number="02"
+						number="03"
 						kicker="Mes passions"
 						id="passions-title"
 						title={["Ce qui m'anime,", "dans le code et en dehors."]}

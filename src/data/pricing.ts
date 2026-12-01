@@ -79,8 +79,12 @@ export const OPTIONS: PriceLine[] = [
 
 export type Plan = {
 	title: string;
-	/** Prix mensuel, en euros */
+	/** Prix mensuel, en euros (sans engagement) */
 	monthly: number;
+	/** Prix annuel payé d'avance, en euros (engagement d'un an) */
+	yearly: number;
+	/** Formule mise en avant sur la page */
+	highlighted?: boolean;
 	features: string[];
 };
 
@@ -88,6 +92,7 @@ export const PLANS: Plan[] = [
 	{
 		title: "Hébergement seul",
 		monthly: 12,
+		yearly: 120,
 		features: [
 			"Hébergement rapide en France",
 			"Certificat SSL (https)",
@@ -98,6 +103,8 @@ export const PLANS: Plan[] = [
 	{
 		title: "Maintenance",
 		monthly: 49,
+		yearly: 490,
+		highlighted: true,
 		features: [
 			"Hébergement inclus",
 			"Mises à jour techniques et de sécurité",
@@ -127,6 +134,11 @@ export const EXTRAS: PriceLine[] = [
 		price: "au réel, env. 15 € / an",
 	},
 ];
+
+/** Mois offerts par le paiement annuel (144 € → 120 € : 2 mois) */
+export function monthsOffered(plan: Plan) {
+	return Math.round((plan.monthly * 12 - plan.yearly) / plan.monthly);
+}
 
 /** « 1 200 € », avec des espaces insécables : le prix ne se coupe jamais. */
 export function formatEuros(value: number) {

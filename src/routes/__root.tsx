@@ -100,7 +100,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t===
 // session, pages en chapitres uniquement, pas si mouvement réduit) et cacher
 // les éléments à révéler au scroll ? Si le JS de l'app n'a pas démarré après
 // 4 s, on réaffiche tout (secours).
-const experienceScript = `(function(){var d=document.documentElement;try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.hostname.indexOf('rangeo.')!==0&&/^\\/(experience|projets|offre|contact)?\\/?$/.test(location.pathname);if(!r){d.classList.add('reveal-ready');setTimeout(function(){if(!window.__lcdwAnim)d.classList.remove('reveal-ready')},4000)}if(r||!p||sessionStorage.getItem('lcdw-intro-seen'))d.classList.add('intro-skip');else d.classList.add('intro-playing')}catch(e){d.classList.add('intro-skip')}})();`;
+const experienceScript = `(function(){var d=document.documentElement;try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.hostname.indexOf('rangeo.')!==0&&/^\\/(projets|offre|contact)?\\/?$/.test(location.pathname);if(!r){d.classList.add('reveal-ready');setTimeout(function(){if(!window.__lcdwAnim)d.classList.remove('reveal-ready')},4000)}if(r||!p||sessionStorage.getItem('lcdw-intro-seen'))d.classList.add('intro-skip');else d.classList.add('intro-playing')}catch(e){d.classList.add('intro-skip')}})();`;
 
 // GA4 uniquement après accord du visiteur (voir #/lib/consent)
 const gaScript = consentScript(import.meta.env.PROD);
@@ -135,7 +135,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<CookieBanner />
 				<TanStackDevtools
 					config={{
-						position: "bottom-right",
+						position: "bottom-left",
 					}}
 					plugins={[
 						{

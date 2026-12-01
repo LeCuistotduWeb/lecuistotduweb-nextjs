@@ -63,7 +63,7 @@ export function ThemeToggle({
 				aria-label={ariaLabel}
 				title={`Thème : ${label}`}
 				className={cn(
-					"group flex size-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-white",
+					"group flex size-8 md:size-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-white",
 					className,
 				)}
 			>

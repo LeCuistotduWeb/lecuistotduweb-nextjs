@@ -175,7 +175,8 @@ function CartePage() {
 						<p className={cn("text-base leading-relaxed", STRONG)}>
 							<strong className="font-bold">Premier échange offert :</strong>{" "}
 							<span className={TEXT}>
-								<br className="sm:hidden" />je regarde votre site et votre fiche Google, et je vous dis ce
+								<br className="sm:hidden" />
+								je regarde votre site et votre fiche Google, et je vous dis ce
 								qui peut être amélioré.
 							</span>
 						</p>

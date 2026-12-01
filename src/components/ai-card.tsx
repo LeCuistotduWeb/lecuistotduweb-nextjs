@@ -4,8 +4,7 @@ import { trackEvent } from "#/lib/analytics";
 import { cn } from "#/lib/utils";
 import { AiChatModal } from "./ai-chat-modal";
 
-// Bouton flottant en bas à droite qui ouvre le chat IA. En mobile, il se place
-// au-dessus de la nav des chapitres fixée en bas.
+// Bouton flottant en bas à droite qui ouvre le chat IA.
 export function AiCard({ className }: { className?: string }) {
 	const [open, setOpen] = useState(false);
 
@@ -19,7 +18,7 @@ export function AiCard({ className }: { className?: string }) {
 			{/* .ai-glow impose position: relative, d'où le conteneur fixe séparé */}
 			<div
 				className={cn(
-					"fixed right-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.25rem)] z-40 sm:right-6 sm:bottom-6 print:hidden",
+					"fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:right-6 sm:bottom-6 print:hidden",
 					className,
 				)}
 			>

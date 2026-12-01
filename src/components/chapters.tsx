@@ -4,10 +4,15 @@ import type { ReactNode } from "react";
 import { Reveal } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 import type { ParcoursId } from "#/lib/views";
+import { AboutTeaser } from "./about-teaser";
 import { ContactCard } from "./contact-card";
-import { ExperienceTimeline } from "./experience-timeline";
 import { HomeHero } from "./home-hero";
-import { FeaturedOffer, ProcessCard, SecondaryOffer } from "./offers";
+import {
+	FeaturedOffer,
+	ProcessCard,
+	SecondaryOffer,
+	ServicesCard,
+} from "./offers";
 import { ProjectsStory } from "./projects-story";
 import { LocalFooter } from "./site-chrome";
 import { StackBand } from "./stack-band";
@@ -83,13 +88,13 @@ function ScrollCue() {
 		<Reveal variant="fade" delay={900} className="flex justify-center">
 			<Link
 				to="/"
-				hash="experience"
+				hash="projets"
 				resetScroll={false}
 				hashScrollIntoView={false}
 				className="group flex flex-col items-center gap-1 text-sm font-semibold"
 			>
 				<span className="text-[#253c59]/70 group-hover:text-[#253c59] dark:text-[#f7ebd3]/75 dark:group-hover:text-[#f7ebd3] transition-colors">
-					Découvrir mon parcours
+					Voir mes projets
 				</span>
 				<ChevronDown
 					aria-hidden="true"
@@ -112,11 +117,6 @@ export function Chapters() {
 				<ScrollCue />
 			</section>
 
-			<Chapter id="experience">
-				<ExperienceTimeline />
-				<StackBand />
-			</Chapter>
-
 			<Chapter id="projets" wide>
 				{/* Pas de Reveal autour : l'écran épinglé (sticky) doit rester libre */}
 				<ProjectsStory />
@@ -133,8 +133,18 @@ export function Chapters() {
 					<SecondaryOffer index={1} />
 				</Item>
 				<Item className={FULL} delay={120}>
+					<ServicesCard />
+				</Item>
+				<Item className={FULL} delay={120}>
 					<ProcessCard />
 				</Item>
+			</Chapter>
+
+			<Chapter id="profil">
+				<Item className={FULL}>
+					<AboutTeaser />
+				</Item>
+				<StackBand />
 			</Chapter>
 
 			<Chapter id="contact" className="min-h-svh justify-center pb-16">

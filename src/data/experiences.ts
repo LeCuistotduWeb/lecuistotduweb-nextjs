@@ -44,28 +44,23 @@ export const EXPERIENCES: Experience[] = [
 		company: "Infogreffe (ESN L'Atelier)",
 		period: "2023 — 2024",
 		description: [
-			"Intégration des maquettes et développement des parcours utilisateurs",
-			"Intégration des nouveaux composants du Design System",
-			"Création d'un constructeur de page avec StrapiJs",
-			"Amélioration SEO et des performances",
-			"Maintenance et montée en versions des différents plugins et packages",
-			"Rédaction de documentations (Confluence)",
-			"Code reviews et partage de connaissances techniques",
-			"Correction de bugs",
+			"Refonte complète du site Infogreffe en React, Gatsby et TypeScript",
+			"Parcours utilisateurs et composants du Design System (Storybook), à partir des maquettes",
+			"Création d'un constructeur de pages avec Strapi",
+			"SEO, performances et montée en version des dépendances",
+			"Code reviews, documentation Confluence et partage de connaissances, en Scrum",
 		],
 	},
 	{
 		title: "Développeur web",
-		company: "Blissim",
+		company: "Blissim (ex Birchbox France)",
 		period: "2019 — 2022",
 		description: [
-			"Amélioration du site existant et migration vers une Progressive Web App (PWA)",
-			"Développement des parcours utilisateurs : abonnement, espace client, shop, création de box sur-mesure, FAQ service client",
-			"Développement des projets marketing (offres promotionnelles, boutique de Noël, campagnes saisonnières)",
-			"Refonte et implémentation de la nouvelle charte graphique",
-			"Optimisation des performances du site et du référencement (SEO)",
-			"Développement de routes API personnalisées pour l'intégration de nouvelles fonctionnalités",
-			"Conception et développement d'une application analytics (Symfony 5, MySQL, Twig, Chart.js) pour le suivi des ventes et la gestion des avis produits",
+			"Migration du site e-commerce vers une Progressive Web App en React / Next.js",
+			"Parcours clés : abonnement, espace client, boutique, box sur mesure et FAQ",
+			"Application analytics interne (Symfony 5, MySQL, Chart.js) : ventes et avis produits",
+			"Campagnes marketing : offres promotionnelles, boutique de Noël, opérations saisonnières",
+			"Nouvelle charte graphique, performances et SEO, routes API sur mesure",
 		],
 	},
 	{
@@ -73,17 +68,37 @@ export const EXPERIENCES: Experience[] = [
 		company: "Nomad Education",
 		period: "2018 — 2019",
 		description: [
-			"Refonte du site vitrine (Jekyll)",
-			"Intégration de la charte graphique et conception des maquettes",
-			"Migration des fonctionnalités de l'ancienne plateforme Angular vers NuxtJs/Vuejs",
+			"Migration de l'outil d'administration d'Angular vers Nuxt.js / Vue.js",
+			"Refonte du site vitrine sous Jekyll, de la maquette à l'intégration",
+			"Écrans d'édition du contenu des applications mobiles, branchés sur l'API REST",
+			"Composants Vue sur mesure pour la nouvelle plateforme",
 		],
 	},
 	{
 		title: "Webdesigner (Stage)",
 		company: "Arkade Communication",
 		period: "2017",
+		description: [
+			"Amélioration de l'UX/UI et correction de bugs d'un site WordPress",
+			"Création du visuel d'habillage d'un véhicule utilitaire",
+		],
 	},
 ];
+
+/**
+ * Premier métier, résumé en un prologue au début de la frise du parcours
+ * (page À propos uniquement : ni CV, ni accueil) : postes occupés en
+ * pastilles, deux lignes de synthèse.
+ */
+export const EARLIER_CAREER = {
+	title: "Avant le web",
+	period: "2007 — 2016",
+	jobs: ["Cuisinier", "Chef de restauration", "Conducteur de ligne"],
+	description: [
+		"9 ans en restauration et en industrie, de l'apprentissage à la gestion d'une cuisine",
+		"Rigueur, organisation, sécurité et sens du service : des réflexes que je garde dans le code",
+	],
+};
 
 /** Nombre d'expériences affichées dans la card avant le bouton "Voir tout". */
 export const PREVIEW_COUNT = 4;
