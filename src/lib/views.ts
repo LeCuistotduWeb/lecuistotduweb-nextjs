@@ -76,7 +76,7 @@ export function viewHead() {
 			{ property: "og:image:height", content: "630" },
 			{
 				property: "og:image:alt",
-				content: `${siteConfig.name}, développeur web freelance`,
+				content: `${siteConfig.name}, développeur web indépendant`,
 			},
 			{ name: "twitter:card", content: "summary_large_image" },
 			{ name: "twitter:title", content: title },

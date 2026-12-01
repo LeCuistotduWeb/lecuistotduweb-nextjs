@@ -53,7 +53,7 @@ export function HomeHero() {
 						delay={150}
 						className="text-sm font-semibold uppercase tracking-widest text-[#b52f2f] md:text-base dark:text-[#ff7a7a]"
 					>
-						{siteConfig.name} · Développeur web freelance à{" "}
+						{siteConfig.name} · Développeur web indépendant à{" "}
 						{siteConfig.local.city}
 					</Reveal>
 					<RevealWords

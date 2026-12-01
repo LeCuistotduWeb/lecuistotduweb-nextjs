@@ -229,7 +229,7 @@ export const LOCAL_PAGES: LocalPage[] = [
 		highlights: [
 			{
 				icon: Handshake,
-				title: "Un freelance de l'Eure",
+				title: "Un indépendant de l'Eure",
 				text: "Basé dans l'Eure, joignable facilement en visio ou par téléphone.",
 			},
 			{
