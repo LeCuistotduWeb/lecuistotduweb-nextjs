@@ -77,7 +77,7 @@ export function ViewNav({
 					{pill && (
 						<li
 							aria-hidden="true"
-							className="pointer-events-none absolute inset-y-0 sm:inset-y-1 rounded-full bg-[#253c59] dark:bg-white transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+							className="pointer-events-none absolute inset-y-0 rounded-full bg-[#253c59] dark:bg-white transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
 							style={{ left: pill.left, width: pill.width }}
 						/>
 					)}
