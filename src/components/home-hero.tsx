@@ -58,7 +58,7 @@ export function HomeHero() {
 					</Reveal>
 					<RevealWords
 						as="span"
-						text="Du web fait maison, servi avec soin."
+						text="Votre projet web, cuisiné sur mesure."
 						delay={250}
 						className="display-title text-5xl font-bold leading-[1.02] text-[#253c59] text-balance md:text-6xl lg:text-7xl 2xl:text-8xl dark:text-white"
 					/>
