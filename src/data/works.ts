@@ -18,8 +18,8 @@ export type Work = {
 	 * d'illustration, données de démonstration), affichée sous l'image de la popup.
 	 */
 	coverNote?: string;
-	/** Mis en avant dans le chapitre Projets de l'accueil. */
-	featured?: boolean;
+	/** Mis en avant dans le chapitre Projets de l'accueil, à cette position. */
+	featured?: number;
 	/** Résumé d'une ligne affiché dans le carrousel. */
 	description: string;
 	src: string;
@@ -40,48 +40,57 @@ export const WORKS: Work[] = [
 	{
 		label: "Fnac Darty",
 		kind: "entreprise",
-		featured: true,
 		description:
-			"Architecture front React / Next.js, design system Storybook et i18n.",
+			"Architecture front de la marketplace, design system, multilingue et rôles fins.",
 		src: "/works/miniature-fnac-darty-1280.webp",
 		srcSet:
 			"/works/miniature-fnac-darty-640.webp 640w, /works/miniature-fnac-darty-1280.webp 1280w",
 		details: {
 			context:
-				"Mission longue chez Fnac Darty, via l'ESN L'Atelier : développement d'applications web marketplace, en lien quotidien avec les équipes Produit, UX et Backend.",
+				"Mission longue chez Fnac Darty, via l'ESN L'Atelier : développement des applications web de la marketplace, en lien quotidien avec les équipes Produit, UX et Backend (PHP / Symfony).",
 			period: "2024 — 2025",
 			contributions: [
-				"Conception de l'architecture frontend, modulaire et scalable",
-				"Développement et intégration du design system (Storybook)",
-				"Formulaires complexes et validation avancée (React Hook Form, Zod)",
-				"Internationalisation multi-langues et gestion fine des rôles et permissions",
-				"Performances et accessibilité (Core Web Vitals, lazy loading, sémantique HTML)",
-				"Tests unitaires et d'intégration, revues de code et accompagnement des juniors",
+				"Conception de l'architecture front-end, pensée pour évoluer : modules indépendants, conventions partagées par toute l'équipe",
+				"Développement du design system sous Storybook, base commune de toutes les interfaces",
+				"Pages de gestion complètes avec formulaires complexes et validation avancée (React Hook Form, Zod)",
+				"Interface multilingue et gestion fine des rôles et des permissions",
+				"Consommation des API REST et gestion d'état optimisée, en lien direct avec l'équipe backend",
+				"Performances et accessibilité : Core Web Vitals, chargement différé, HTML sémantique",
+				"Stratégie de tests unitaires et d'intégration (Jest, React Testing Library), revues de code et accompagnement des développeurs juniors",
 			],
-			stack: ["React", "Next.js", "TypeScript", "Storybook", "Jest"],
+			stack: [
+				"React",
+				"Next.js",
+				"TypeScript",
+				"Storybook",
+				"React Hook Form",
+				"Zod",
+				"Jest",
+			],
 		},
 	},
 	{
 		label: "Infogreffe",
 		kind: "entreprise",
-		featured: true,
+		featured: 2,
 		description:
-			"Parcours utilisateurs, Design System et constructeur de pages Strapi.",
+			"Refonte complète du site Infogreffe, optimisation des performances et du référencement, et création d'editeur de pages personnalisées pour les équipes éditoriales.",
 		src: "/works/miniature-site-web-portfolio-infogreffe-1280.webp",
 		srcSet:
 			"/works/miniature-site-web-portfolio-infogreffe-640.webp 640w, /works/miniature-site-web-portfolio-infogreffe-1280.webp 1280w",
 		details: {
 			context:
-				"Mission longue chez Infogreffe, via l'ESN L'Atelier : évolution du site, de ses parcours utilisateurs et de son Design System.",
+				"Mission longue chez Infogreffe, via l'ESN L'Atelier : refonte complète du site officiel des greffes des tribunaux de commerce, au sein d'une équipe Scrum.",
 			period: "2023 — 2024",
 			contributions: [
-				"Intégration des maquettes et développement des parcours utilisateurs",
-				"Intégration des nouveaux composants du Design System",
-				"Création d'un constructeur de pages avec Strapi",
-				"Amélioration du référencement (SEO) et des performances",
-				"Montées de version, documentation et revues de code",
+				"Refonte complète du site en React, Gatsby et TypeScript",
+				"Développement des parcours utilisateurs à partir des maquettes",
+				"Création des composants du Design System sous Storybook",
+				"Constructeur de pages sur Strapi : l'équipe éditoriale compose ses pages sans développeur",
+				"Référencement (SEO), performances et montées de version des dépendances",
+				"Revues de code, documentation Confluence et partage de connaissances",
 			],
-			stack: ["React", "Next.js", "TypeScript", "Strapi", "Storybook"],
+			stack: ["React", "Gatsby", "TypeScript", "Strapi", "Storybook"],
 		},
 	},
 	{
@@ -89,7 +98,7 @@ export const WORKS: Work[] = [
 		kind: "entreprise",
 		coverNote: "Captures avec des données de démonstration",
 		description:
-			"Outil métier pour qualifier et évaluer les dossiers de la MDPH des Hauts-de-Seine.",
+			"Outil métier qui traite les dossiers de la MDPH des Hauts-de-Seine, de l'import à l'évaluation.",
 		src: "/works/miniature-soliasso-1280.webp",
 		srcSet:
 			"/works/miniature-soliasso-640.webp 640w, /works/miniature-soliasso-1280.webp 1280w",
@@ -99,8 +108,8 @@ export const WORKS: Work[] = [
 			period: "2026",
 			contributions: [
 				"Développement du front-end de l'outil, du tableau de bord aux formulaires",
-				"Import des lots de dossiers (CSV, XLSX) et suivi de leur avancement : non démarré, en cours, qualifié, évalué",
-				"Formulaires de qualification et d'évaluation (enfant et adulte), avec calcul automatique du complément AEEH",
+				"Import des lots de dossiers (CSV, XLSX) et suivi de chaque dossier : non démarré, en cours, qualifié, évalué",
+				"Formulaires de qualification et d'évaluation (enfant et adulte), avec calcul automatique du complément AEEH : moins de saisie et moins d'erreurs",
 				"Liste des dossiers avec recherche, filtres par statut et par type, et téléchargement",
 				"Interface responsive, utilisable sur ordinateur comme sur mobile",
 			],
@@ -111,7 +120,7 @@ export const WORKS: Work[] = [
 		kind: "entreprise",
 		coverNote: "Visuel d'illustration",
 		description:
-			"Plateforme qui certifie l'origine des images : signature C2PA, détection IA et filigrane invisible.",
+			"Plateforme qui certifie l'origine des images face aux contenus générés par IA.",
 		src: "/works/miniature-trustmycontent-1280.webp",
 		srcSet:
 			"/works/miniature-trustmycontent-640.webp 640w, /works/miniature-trustmycontent-1280.webp 1280w",
@@ -120,9 +129,9 @@ export const WORKS: Work[] = [
 				"Pour TrustMyContent, via l'ESN L'Atelier : Provenance4Trust, une plateforme qui certifie l'origine et l'authenticité des contenus numériques pour les médias, les journalistes et les institutions.",
 			contributions: [
 				"Participation au développement de la plateforme de labellisation d'images (JPEG, PNG, TIFF)",
-				"Parcours en trois étapes : import et inspection des métadonnées (EXIF, IPTC, C2PA), étiquetage de la fiche de provenance, signature et publication",
-				"Intégration des services partenaires : détection de contenus générés par IA (UncovAI), filigrane invisible (IMATAG) et certification éditoriale JTI",
-				"Signature C2PA des contenus, interopérable avec les Content Credentials (Adobe, Google, Meta)",
+				"Parcours en trois étapes : import et inspection des métadonnées (EXIF, IPTC, C2PA), rédaction de la fiche de provenance, puis signature et publication",
+				"Intégration des services partenaires : détection des contenus générés par IA (UncovAI), filigrane invisible (IMATAG) et certification éditoriale JTI",
+				"Signature C2PA des contenus, reconnue par les Content Credentials d'Adobe, Google et Meta",
 			],
 			url: "https://www.provenance4trust.org",
 		},
@@ -130,41 +139,43 @@ export const WORKS: Work[] = [
 	{
 		label: "Blissim",
 		kind: "entreprise",
+		featured: 3,
 		description:
-			"E-commerce beauté migré en PWA : abonnement, shop et box sur-mesure.",
+			"Refonte et migration du site e-commerce, parcours clés, campagnes marketing et application analytics interne.",
 		src: "/works/miniature-site-web-1280.webp",
 		srcSet:
 			"/works/miniature-site-web-640.webp 640w, /works/miniature-site-web-1280.webp 1280w",
 		details: {
 			context:
-				"Développeur web chez Blissim, e-commerce beauté par abonnement : évolution du site et des outils internes.",
+				"Développeur web pendant trois ans chez Blissim (ex Birchbox France), leader français de la box beauté par abonnement : évolution du site e-commerce et des outils internes.",
 			period: "2019 — 2022",
 			contributions: [
-				"Migration du site existant vers une Progressive Web App (PWA)",
-				"Parcours abonnement, espace client, shop et création de box sur-mesure",
-				"Projets marketing : offres promotionnelles, boutique de Noël, campagnes saisonnières",
-				"Refonte de la charte graphique, optimisation des performances et du SEO",
-				"Application analytics pour le suivi des ventes et des avis produits",
+				"Migration du site e-commerce vers une Progressive Web App en React / Next.js",
+				"Parcours clés de la vente : abonnement, espace client, boutique, box sur mesure et FAQ",
+				"Campagnes marketing : offres promotionnelles, boutique de Noël, opérations saisonnières",
+				"Application analytics interne pour suivre les ventes et les avis produits (Symfony 5, MySQL, Chart.js)",
+				"Déploiement de la nouvelle charte graphique, performances, SEO et routes API sur mesure",
 			],
-			stack: ["React", "PWA", "WordPress", "Symfony", "MySQL"],
+			stack: ["React", "Next.js", "PWA", "Symfony", "MySQL", "WordPress"],
 		},
 	},
 	{
 		label: "Nomad Education",
 		kind: "entreprise",
 		description:
-			"Refonte du site vitrine et migration d'Angular vers Nuxt / Vue.",
+			"Migration de l'outil d'administration d'Angular vers Nuxt / Vue et refonte du site vitrine.",
 		src: "/works/thumbnail-worksite-web-nomad-education-1280.webp",
 		srcSet:
 			"/works/thumbnail-worksite-web-nomad-education-640.webp 640w, /works/thumbnail-worksite-web-nomad-education-1280.webp 1280w",
 		details: {
 			context:
-				"Stage chez Nomad Education : refonte du site vitrine et modernisation de la plateforme.",
+				"Stage chez Nomad Education, éditeur d'applications de révision pour les élèves et les étudiants : modernisation de la plateforme et refonte du site vitrine.",
 			period: "2018 — 2019",
 			contributions: [
-				"Refonte du site vitrine",
-				"Conception des maquettes et intégration de la charte graphique",
-				"Migration des fonctionnalités de l'ancienne plateforme Angular vers Nuxt / Vue",
+				"Migration de l'outil d'administration d'Angular vers Nuxt / Vue",
+				"Écrans d'édition du contenu des applications mobiles, branchés sur l'API REST",
+				"Composants Vue sur mesure pour la nouvelle plateforme",
+				"Refonte du site vitrine sous Jekyll, de la maquette à l'intégration",
 			],
 			stack: ["Jekyll", "Nuxt", "Vue.js"],
 		},
@@ -172,16 +183,30 @@ export const WORKS: Work[] = [
 	{
 		label: "Mon VDI Assistant",
 		kind: "perso",
-		description: "SaaS pour gérer clients, commandes, produits et réunions.",
+		featured: 1,
+		description:
+			"Développement d'un SaaS complet pour les vendeurs à domicile (VDI) : clients, commandes, réunions et statistiques. La boîte à outils pour gérer son activité et gagner du temps.",
 		src: "/works/mon-vdi-assistant-miniature-1280.webp",
 		srcSet:
 			"/works/mon-vdi-assistant-miniature-640.webp 640w, /works/mon-vdi-assistant-miniature-1280.webp 1280w",
 		details: {
 			context:
-				"Projet personnel : un outil SaaS simple et intuitif pour les vendeurs à domicile indépendants (VDI).",
+				"Projet personnel devenu produit : un SaaS par abonnement qui réunit en un seul outil toute l'activité des vendeurs à domicile indépendants (VDI).",
 			contributions: [
-				"Conception et développement de A à Z",
-				"Gestion centralisée des clients, des commandes, des produits et des réunions",
+				"Conception, développement et mise en production de A à Z, conçus avec une vendeuse en activité",
+				"Tableau de bord de l'activité : chiffre d'affaires, panier moyen, commandes à encaisser ou à livrer, clients à relancer",
+				"Gestion des clients, des produits (import CSV), du stock et des commandes",
+				"Mode réunion : chaque invitée commande depuis son téléphone et la vendeuse voit les commandes arriver en direct",
+				"Suivi des déclarations URSSAF et des cotisations, avec alerte à l'approche des plafonds",
+				"Abonnements et paiements Stripe, parrainage, connexion Google, interface en français et en anglais",
+			],
+			stack: [
+				"Next.js",
+				"TypeScript",
+				"PostgreSQL",
+				"Prisma",
+				"Stripe",
+				"Better Auth",
 			],
 			url: "https://mon-vdi-assistant.fr",
 		},
@@ -190,7 +215,7 @@ export const WORKS: Work[] = [
 		label: "Rangeo",
 		kind: "perso",
 		description:
-			"App Android de rangement et de déménagement : cartons QR, photos et checklist, 100 % hors ligne.",
+			"App Android pour ranger et déménager sans rien perdre : cartons à QR code, 100 % hors ligne.",
 		src: "/works/miniature-rangeo-1280.webp",
 		srcSet:
 			"/works/miniature-rangeo-640.webp 640w, /works/miniature-rangeo-1280.webp 1280w",
@@ -212,9 +237,8 @@ export const WORKS: Work[] = [
 	{
 		label: "La Classe de Fleur",
 		kind: "freelance",
-		featured: true,
 		description:
-			"Site pédagogique pour apprendre le français : vidéos, méthodologie et e-books.",
+			"Plateforme pour apprendre le français : formations en ligne, boutique d'e-books et paiement Stripe.",
 		src: "/works/miniature-site-web-laclassedefleur-1280.webp",
 		srcSet:
 			"/works/miniature-site-web-laclassedefleur-640.webp 640w, /works/miniature-site-web-laclassedefleur-1280.webp 1280w",
@@ -222,44 +246,58 @@ export const WORKS: Work[] = [
 			context:
 				"Projet pédagogique mené avec ma conjointe, professeure de français : un site web et une chaîne YouTube pour apprendre le français.",
 			contributions: [
-				"Conception et développement du site",
-				"Mise en avant des vidéos courtes et de la méthodologie",
-				"Vente d'e-books",
+				"Conception et développement de la plateforme de A à Z",
+				"Formations en ligne découpées en chapitres et en séquences, avec suivi de la progression de chaque élève",
+				"Boutique d'e-books avec paiement Stripe, téléchargement sécurisé et avis clients",
+				"Espace client : formations, commandes et avis",
+				"Back-office sur mesure pour gérer les formations, les produits, les commandes et les clients",
+				"Leçons, exercices et playlists YouTube mis en avant, pensés pour le référencement",
 			],
+			stack: ["Next.js", "TypeScript", "Prisma", "Stripe", "NextAuth"],
 			url: "https://laclassedefleur.fr",
 		},
 	},
 	{
 		label: "Le Poudrier de Fleur",
 		kind: "freelance",
-		description:
-			"Refonte complète et identité visuelle du site lepoudrierdefleur.fr.",
+		description: "Identité visuelle créée de zéro et refonte complète du site.",
 		src: "/works/miniature-lepoudrierdefleur-1280.webp",
 		srcSet:
 			"/works/miniature-lepoudrierdefleur-640.webp 640w, /works/miniature-lepoudrierdefleur-1280.webp 1280w",
 		details: {
-			context: "Refonte globale du site lepoudrierdefleur.fr.",
+			context:
+				"Refonte globale du site lepoudrierdefleur.fr, de l'identité visuelle à la mise en ligne.",
 			contributions: [
-				"Création de l'identité visuelle",
-				"Refonte complète du site web",
+				"Création de l'identité visuelle : logo, couleurs et typographies",
+				"Refonte complète du site sous WordPress",
+				"Contenus administrables en autonomie par la cliente",
 			],
+			stack: ["WordPress"],
 			url: "https://lepoudrierdefleur.fr",
 		},
 	},
 	{
 		label: "Marie Jade",
 		kind: "freelance",
-		description: "Portfolio sur mesure pour la danseuse Marie Jade Helmlinger.",
+		description:
+			"Portfolio sur mesure qui met en scène le parcours de la danseuse Marie Jade Helmlinger.",
 		src: "/works/miniature-marie-hlg-portfolio-1280.webp",
 		srcSet:
 			"/works/miniature-marie-hlg-portfolio-640.webp 640w, /works/miniature-marie-hlg-portfolio-1280.webp 1280w",
 		details: {
 			context:
 				"Site portfolio pour la danseuse Marie Jade Helmlinger, pour présenter son parcours et son travail.",
-			contributions: ["Conception et développement d'un site sur mesure"],
+			contributions: [
+				"Conception et développement d'un thème WordPress sur mesure",
+				"Mise en page pensée pour les photos et les vidéos de ses spectacles",
+				"Contenus administrables en autonomie par la danseuse",
+			],
+			stack: ["WordPress", "PHP"],
 		},
 	},
 ];
 
 /** Projets du chapitre Projets de l'accueil ; la liste complète est sur /realisations. */
-export const FEATURED_WORKS = WORKS.filter((work) => work.featured);
+export const FEATURED_WORKS = WORKS.filter((work) => work.featured).sort(
+	(a, b) => (a.featured ?? 0) - (b.featured ?? 0),
+);
