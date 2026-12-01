@@ -38,7 +38,7 @@ export function buildSystemPrompt(): string {
 			.join("\n");
 	const plans = PLANS.map(
 		(p) =>
-			`- **${p.title}** : ${formatEuros(p.monthly)} / mois. ${p.features.join(" ; ")}.`,
+			`- **${p.title}** : ${formatEuros(p.monthly)} / mois sans engagement, ou ${formatEuros(p.yearly)} / an payé d'avance (engagement d'un an). ${p.features.join(" ; ")}.`,
 	).join("\n");
 
 	return `Tu es un assistant IA représentant ${siteConfig.name}, alias ${siteConfig.alias}, ${siteConfig.role}.
