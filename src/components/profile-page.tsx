@@ -278,12 +278,12 @@ export function ProfilePage() {
 							{FACTS.map(({ pill, value, label }) => (
 								<li
 									key={pill}
-									className="flex flex-col items-center justify-center gap-0.5 rounded-2xl border-t-4 border-[#f2b45a] bg-white px-2 py-3 text-center shadow-[0_8px_20px_-14px_rgba(37,60,89,0.4)] sm:flex-row sm:gap-2 sm:rounded-full sm:border-t-0 sm:bg-[#253c59] sm:px-3.5 sm:py-1.5 sm:shadow-none dark:bg-[#253c59]"
+									className="flex flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#253c59] px-2 py-3 text-center sm:flex-row sm:gap-2 sm:rounded-full sm:px-3.5 sm:py-1.5"
 								>
-									<span className="display-title text-xl font-bold text-[#253c59] sm:hidden dark:text-[#f2b45a]">
+									<span className="display-title text-xl font-bold text-[#f7ebd3] sm:hidden">
 										{value}
 									</span>
-									<span className="text-xs font-semibold text-[#253c59]/75 sm:hidden dark:text-[#f7ebd3]/80">
+									<span className="text-xs font-semibold text-[#f7ebd3]/80 sm:hidden">
 										{label}
 									</span>
 									<span
