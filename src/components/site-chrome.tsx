@@ -30,7 +30,7 @@ export function SiteHeader({ className }: { className?: string }) {
 	const pathname = useLocation({ select: (location) => location.pathname });
 	return (
 		<header className={cn("mx-auto w-full px-4 pt-4 pb-2 md:pt-6", className)}>
-			<div className="flex items-center justify-between gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/80 p-1.5 shadow-sm backdrop-blur-md dark:border-[#253c59] dark:bg-[#172231]/80">
+			<div className="flex items-center justify-between gap-2 rounded-full border border-[#d2c4a4] bg-[#faf5ec]/80 p-1.5 shadow-sm backdrop-blur-md dark:border-[#f7ebd3]/12 dark:bg-[#253c59]/80">
 				<Link
 					to="/"
 					aria-label={`${siteConfig.alias}, accueil`}
@@ -62,7 +62,7 @@ export function SiteHeader({ className }: { className?: string }) {
 									activeOptions={{ exact: true, includeHash: true }}
 									className="group block px-2.5 py-2 sm:px-3"
 								>
-									<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] group-data-[status=active]:text-[#253c59] dark:text-[#a1adbc] dark:group-hover:text-white dark:group-data-[status=active]:text-white">
+									<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] group-data-[status=active]:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a] dark:group-data-[status=active]:text-[#f2b45a]">
 										{label}
 									</span>
 								</Link>
@@ -79,7 +79,7 @@ export function SiteHeader({ className }: { className?: string }) {
 					</Link>
 					<span
 						aria-hidden="true"
-						className="mx-0.5 hidden h-5 w-px bg-[#d2c4a4] sm:block dark:bg-[#253c59]"
+						className="mx-0.5 hidden h-5 w-px bg-[#d2c4a4] sm:block dark:bg-[#f7ebd3]/20"
 					/>
 					<ThemeToggle variant="nav" />
 				</nav>
