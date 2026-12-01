@@ -251,7 +251,7 @@ export function ProfilePage() {
 									instant
 									text={`développeur web freelance à ${local.city}.`}
 									delay={400}
-									className="mt-2 text-3xl text-[#a86d1a] md:text-4xl lg:text-5xl dark:text-[#f2b45a]"
+									className="mt-2 text-3xl text-[#a86d1a] md:text-4xl lg:text-[min(2.6rem,3.2vw)] lg:whitespace-nowrap dark:text-[#f2b45a]"
 								/>
 							</span>
 						</h1>
@@ -278,7 +278,7 @@ export function ProfilePage() {
 							{FACTS.map(({ pill, value, label }) => (
 								<li
 									key={pill}
-									className="flex flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#253c59] px-2 py-3 text-center sm:flex-row sm:gap-2 sm:rounded-full sm:px-3.5 sm:py-1.5"
+									className="flex flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#253c59] px-2 py-3 text-center dark:ring-1 dark:ring-[#f7ebd3]/25 sm:flex-row sm:gap-2 sm:rounded-full sm:px-3.5 sm:py-1.5"
 								>
 									<span className="display-title text-xl font-bold text-[#f7ebd3] sm:hidden">
 										{value}
