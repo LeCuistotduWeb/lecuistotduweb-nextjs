@@ -42,7 +42,7 @@ const BLOBS: Blob[] = [
 		phase: 0,
 		r: 0.42,
 		pull: 0.18,
-		light: { rgb: CORAL, a: 0.22 },
+		light: { rgb: SKY, a: 0.14 },
 		dark: { rgb: CORAL, a: 0.16 },
 	},
 	{
@@ -94,7 +94,7 @@ const BLOBS: Blob[] = [
 		phase: 5.6,
 		r: 0.3,
 		pull: 0.26,
-		light: { rgb: CORAL, a: 0.16 },
+		light: { rgb: STEEL, a: 0.1 },
 		dark: { rgb: CORAL, a: 0.12 },
 	},
 ];
