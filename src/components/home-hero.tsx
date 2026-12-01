@@ -86,7 +86,7 @@ export function HomeHero() {
 							target="_blank"
 							rel="noopener noreferrer"
 							onClick={(event) => openBooking(event, "hero")}
-							className="inline-flex items-center gap-2 rounded-full bg-[#d93a3a] px-6 py-3 font-semibold shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434]"
+							className="inline-flex w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-[#d93a3a] px-6 py-3 font-semibold shadow-lg shadow-[#f25353]/30 transition-colors hover:bg-[#c93434]"
 						>
 							<CalendarDays aria-hidden="true" className="size-4 text-white" />
 							<span className="text-white">Discutons de votre projet</span>
@@ -98,7 +98,7 @@ export function HomeHero() {
 						resetScroll={false}
 						hashScrollIntoView={false}
 						onClick={() => trackEvent("click_hero_projects")}
-						className="group inline-flex items-center gap-2 rounded-full border border-[#253c59]/25 px-6 py-3 font-semibold transition-colors hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10"
+						className="group inline-flex w-full items-center justify-center gap-2 rounded-full sm:w-auto border border-[#253c59]/25 px-6 py-3 font-semibold transition-colors hover:bg-[#253c59]/5 dark:border-white/25 dark:hover:bg-white/10"
 					>
 						<span className="text-[#253c59] dark:text-white">
 							Voir mes réalisations
