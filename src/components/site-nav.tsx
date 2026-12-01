@@ -277,9 +277,17 @@ export function ServicesMenu({
  * Menu mobile : bouton burger dans la pilule de l'en-tête, panneau déroulé
  * en dessous, « Services » en accordéon.
  */
-export function MobileMenu({ className }: { className?: string }) {
+export function MobileMenu({
+	className,
+	placement = "below",
+}: {
+	className?: string;
+	/** `above` : panneau au-dessus du bouton (barre fixée en bas de l'accueil),
+	 *  Services déjà déplié */
+	placement?: "below" | "above";
+}) {
 	const [open, setOpen] = useState(false);
-	const [servicesOpen, setServicesOpen] = useState(false);
+	const [servicesOpen, setServicesOpen] = useState(placement === "above");
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const panelId = useId();
 	const servicesId = useId();
@@ -335,7 +343,8 @@ export function MobileMenu({ className }: { className?: string }) {
 				aria-label="Menu"
 				hidden={!open}
 				className={cn(
-					"absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain p-2",
+					"absolute inset-x-0 z-50 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain p-2",
+					placement === "above" ? "bottom-full mb-2" : "top-full mt-2",
 					PANEL,
 				)}
 			>

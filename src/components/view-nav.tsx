@@ -11,7 +11,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { trackEvent } from "#/lib/analytics";
 import { cn } from "#/lib/utils";
 import { VIEWS, type ViewId, viewHash } from "#/lib/views";
-import { ServicesMenu } from "./site-nav";
+import { MobileMenu, ServicesMenu } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 const VIEW_ICONS: Record<ViewId, LucideIcon> = {
@@ -134,8 +134,9 @@ export function ViewNav({
 						);
 					})}
 				</ul>
-				{/* Pages métier et de zone (desktop ; en mobile, liens dans le
-				    chapitre Offres et le pied de page) */}
+				{/* Pages métier et de zone : sous-menu en desktop, burger en
+				    mobile (panneau ouvert au-dessus de la barre) */}
+				<MobileMenu placement="above" className="ml-1 shrink-0 sm:hidden" />
 				<ServicesMenu
 					className="hidden shrink-0 sm:block"
 					buttonClassName="px-4 py-1.5 hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15"
