@@ -29,7 +29,6 @@ const CORAL: Rgb = [242, 83, 83];
 const AMBER: Rgb = [228, 185, 98];
 const NAVY: Rgb = [37, 60, 89];
 const SKY: Rgb = [80, 150, 230];
-const STEEL: Rgb = [74, 106, 138];
 /** Tons crème du mode clair (sable, biscuit) */
 const SAND: Rgb = [232, 204, 158];
 const BISCUIT: Rgb = [214, 182, 138];
