@@ -95,7 +95,7 @@ const PASSIONS: Item[] = [
 	{
 		icon: Code2,
 		title: "Le code et l'IA",
-		text: "Une passion avant d'être un métier. Je développe aussi mes propres projets, comme l'application Rangeo, et j'explore l'IA au quotidien pour coder mieux et plus vite.",
+		text: "Une passion avant d'être un métier. Je développe aussi mes propres projets, comme Mon VDI Assistant, un SaaS pour les vendeurs à domicile, et j'explore l'IA au quotidien pour coder mieux et plus vite.",
 	},
 	{
 		icon: ChefHat,
