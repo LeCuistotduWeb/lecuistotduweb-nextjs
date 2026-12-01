@@ -375,7 +375,7 @@ export function ProfilePage() {
 								Ce qui m'anime,
 							</span>
 							<span className="text-[#a86d1a] dark:text-[#f2b45a]">
-								en cuisine comme ailleurs.
+								loin de l'écran.
 							</span>
 						</h2>
 					</div>
