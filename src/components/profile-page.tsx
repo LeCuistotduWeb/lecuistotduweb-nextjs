@@ -30,10 +30,16 @@ import { LocalFooter, SiteHeader } from "./site-chrome";
 const WIDTH = "max-w-7xl";
 const { local } = siteConfig;
 
+// Repères du haut de page : en pastilles à partir de la tablette, en petite
+// grille de chiffres clés sur mobile (les pastilles y passaient à la ligne)
 const FACTS = [
-	"Développeur depuis 2017",
-	"8 ans d'expérience",
-	`${local.city} (27), ${local.region}`,
+	{ pill: "Développeur depuis 2017", value: "2017", label: "mes débuts" },
+	{ pill: "8 ans d'expérience", value: "8 ans", label: "d'expérience" },
+	{
+		pill: `${local.city} (27), ${local.region}`,
+		value: local.city,
+		label: `${local.department} (27)`,
+	},
 ];
 
 /** Planche de skate (absente de lucide), au trait comme les autres pictos */
@@ -267,18 +273,26 @@ export function ProfilePage() {
 							variant="fade"
 							instant
 							delay={700}
-							className="flex flex-wrap gap-2"
+							className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap"
 						>
-							{FACTS.map((fact) => (
+							{FACTS.map(({ pill, value, label }) => (
 								<li
-									key={fact}
-									className="flex items-center gap-2 rounded-full bg-[#253c59] px-3.5 py-1.5 text-sm font-semibold text-[#f7ebd3]"
+									key={pill}
+									className="flex flex-col items-center justify-center gap-0.5 rounded-2xl border-t-4 border-[#f2b45a] bg-white px-2 py-3 text-center shadow-[0_8px_20px_-14px_rgba(37,60,89,0.4)] sm:flex-row sm:gap-2 sm:rounded-full sm:border-t-0 sm:bg-[#253c59] sm:px-3.5 sm:py-1.5 sm:shadow-none dark:bg-[#253c59]"
 								>
+									<span className="display-title text-xl font-bold text-[#253c59] sm:hidden dark:text-[#f2b45a]">
+										{value}
+									</span>
+									<span className="text-xs font-semibold text-[#253c59]/75 sm:hidden dark:text-[#f7ebd3]/80">
+										{label}
+									</span>
 									<span
 										aria-hidden="true"
-										className="size-1.5 rounded-full bg-[#f2b45a]"
+										className="hidden size-1.5 rounded-full bg-[#f2b45a] sm:block"
 									/>
-									{fact}
+									<span className="hidden text-sm font-semibold text-[#f7ebd3] sm:inline">
+										{pill}
+									</span>
 								</li>
 							))}
 						</Reveal>
