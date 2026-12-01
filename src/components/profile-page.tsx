@@ -1,16 +1,17 @@
 import {
 	ChefHat,
 	Code2,
-	Handshake,
+	Gamepad2,
+	Gem,
+	GraduationCap,
+	Guitar,
+	Hammer,
 	type LucideIcon,
 	MapPin,
-	MessagesSquare,
-	Rocket,
-	Sparkles,
-	UserRound,
+	ShieldCheck,
+	Telescope,
 } from "lucide-react";
 import { siteConfig } from "#/config";
-import { SKILL_GROUPS } from "#/data/skills";
 import {
 	Reveal,
 	RevealWords,
@@ -22,65 +23,104 @@ import { ContactButtons } from "./contact-actions";
 import { FreelanceStatusBadge } from "./freelance-status-badge";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
-// Page Profil : la vraie photo de Gaëtan, son parcours, sa façon de
-// travailler, sa stack et l'IA, dans le style du flyer (bandeau bleu nuit,
-// titres empilés crème / jaune, cartes numérotées à liseré jaune).
+// Page Profil : la vraie photo de Gaëtan, ses valeurs et ses passions (pas un
+// CV : ni clients ni stack détaillée), dans le style du flyer (bandeau bleu
+// nuit, titres empilés crème / jaune, cartes numérotées à liseré jaune).
 
 const WIDTH = "max-w-7xl";
 const { local } = siteConfig;
 
 const FACTS = [
-	"8 ans d'expérience",
+	"Ancien cuisinier",
 	"Développeur depuis 2017",
 	`${local.city} (27), ${local.region}`,
 ];
 
-const PARCOURS: {
-	icon: LucideIcon;
-	period: string;
+/** Planche de skate (absente de lucide), au trait comme les autres pictos */
+function SkateIcon({ className }: { className?: string }) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			className={className}
+		>
+			<path d="M3 11h18a0 0 0 0 1 0 0 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 0 0 0 0 1 0 0Z" />
+			<path d="M3 11 2 9M21 11l1-2" />
+			<circle cx="7" cy="17" r="2" />
+			<circle cx="17" cy="17" r="2" />
+		</svg>
+	);
+}
+
+type Item = {
+	icon: LucideIcon | typeof SkateIcon;
 	title: string;
 	text: string;
-}[] = [
-	{
-		icon: ChefHat,
-		period: "Avant 2017",
-		title: "La cuisine",
-		text: "J'ai d'abord travaillé en cuisine professionnelle. J'en ai gardé le goût du travail bien fait, le sens du timing et l'envie de voir le client repartir content. C'est de là que vient Le Cuistot du Web.",
-	},
-	{
-		icon: Code2,
-		period: "Depuis 2017",
-		title: "Le code",
-		text: "Reconversion, puis 8 ans en agence, en ESN et au sein d'équipes produit : sites, boutiques en ligne, applications à fort trafic et design systems, avec des équipes Produit, UX et Backend.",
-	},
-	{
-		icon: Rocket,
-		period: "Aujourd'hui",
-		title: "Indépendant",
-		text: `Je mets cette expérience au service des commerces, artisans, TPE et PME, depuis ${local.city}, dans l'Eure, et des équipes qui ont besoin d'un renfort React / Node.js.`,
-	},
-];
+};
 
-const APPROCHE: { icon: LucideIcon; title: string; text: string }[] = [
+const VALEURS: Item[] = [
 	{
-		icon: UserRound,
-		title: "Un seul interlocuteur",
-		text: "Du premier échange à la mise en ligne, vous parlez à la personne qui conçoit et développe votre projet.",
+		icon: Gem,
+		title: "Le travail soigné",
+		text: "La cuisine m'a appris qu'un plat se juge aux détails. Je soigne de la même façon chaque page, chaque ligne de code, jusqu'à la dernière finition.",
 	},
 	{
 		icon: MapPin,
 		title: "La proximité",
-		text: `Rendez-vous à ${local.city}, à Évreux et dans l'Eure, ou en visio si vous préférez.`,
+		text: `Un seul interlocuteur, joignable et disponible. On se voit à ${local.city}, à Évreux ou ailleurs dans l'Eure, ou en visio si vous préférez.`,
 	},
 	{
-		icon: MessagesSquare,
-		title: "Clair, sans jargon",
-		text: "Je vous explique les choix techniques simplement, avec un devis détaillé sous 48 h, sans engagement.",
+		icon: ShieldCheck,
+		title: "L'honnêteté",
+		text: "Un devis clair, sans jargon ni surprise. Je vous dis ce dont vous avez besoin, et aussi ce dont vous n'avez pas besoin. Votre site reste à vous.",
 	},
 	{
-		icon: Handshake,
-		title: "Un suivi dans la durée",
-		text: "Prise en main à la livraison, puis mises à jour et évolutions quand votre activité grandit.",
+		icon: Telescope,
+		title: "La curiosité",
+		text: "Touche-à-tout dans l'âme, j'aime découvrir, tester et repousser mes limites. C'est ce qui me garde à jour, pour vous proposer les bonnes solutions.",
+	},
+	{
+		icon: GraduationCap,
+		title: "La transmission",
+		text: "Expliquer simplement, vous rendre autonome sur votre site, partager ce que je sais : un projet réussi, c'est aussi un client qui comprend ce qu'il a.",
+	},
+];
+
+const PASSIONS: Item[] = [
+	{
+		icon: ChefHat,
+		title: "La cuisine",
+		text: "Mon premier métier, et l'origine du Cuistot du Web. J'y ai gagné la rigueur, la précision et le goût de faire plaisir.",
+	},
+	{
+		icon: Code2,
+		title: "Le code",
+		text: "Ma deuxième cuisine depuis 2017 : imaginer, assembler, goûter, ajuster, jusqu'à ce que tout tombe juste.",
+	},
+	{
+		icon: Guitar,
+		title: "La musique",
+		text: "Guitariste depuis l'adolescence, un peu pianiste aussi. Plutôt rock, métal et électro, mais ouvert à tous les styles.",
+	},
+	{
+		icon: SkateIcon,
+		title: "Le skate",
+		text: "Sur une planche depuis mes 14 ans. La culture skate fait partie de qui je suis : on tombe, on se relève, on recommence.",
+	},
+	{
+		icon: Hammer,
+		title: "Le bricolage",
+		text: "J'aime concrétiser les idées qui me passent par la tête. Ma plus belle réussite : ma propre borne d'arcade.",
+	},
+	{
+		icon: Gamepad2,
+		title: "Les jeux vidéo",
+		text: "Joueur occasionnel et nostalgique : la saga Zelda, GoldenEye sur Nintendo 64 et Counter-Strike sur PC.",
 	},
 ];
 
@@ -130,10 +170,10 @@ function Portrait() {
 		<div className="relative flex justify-center py-6">
 			<div
 				aria-hidden="true"
-				className="absolute top-1/2 left-1/2 size-[min(115%,34rem)] -translate-1/2 rounded-full bg-[#1b314a] max-md:size-[21rem]"
+				className="absolute top-1/2 left-1/2 size-[min(115%,34rem)] -translate-1/2 rounded-full bg-[#253c59]/6 max-md:size-[21rem] dark:bg-[#253c59]"
 			/>
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0">
-				<span className="absolute top-[6%] left-[8%] size-5 rounded-full border-2 border-[#f7ebd3]" />
+				<span className="absolute top-[6%] left-[8%] size-5 rounded-full border-2 border-[#253c59]/40 dark:border-[#f7ebd3]" />
 				<span className="absolute top-[4%] right-[16%] size-3 rounded-full bg-[#f2b45a]" />
 				<span className="absolute right-[4%] bottom-[22%] size-9 rounded-full border-[3px] border-[#f2b45a]" />
 				<span className="absolute bottom-[6%] left-[10%] size-2.5 rounded-full bg-[#f2b45a]" />
@@ -159,7 +199,7 @@ function Portrait() {
 					alt=""
 					width={96}
 					height={96}
-					className="absolute -right-2 bottom-2 size-20 rounded-full bg-[#253c59] p-1 ring-4 ring-[#253c59] md:right-0 md:bottom-4 md:size-24"
+					className="absolute -right-2 bottom-2 size-20 rounded-full bg-[#253c59] p-1 ring-4 ring-[#f7ebd3] dark:ring-[#1b314a] md:right-0 md:bottom-4 md:size-24"
 				/>
 			</div>
 		</div>
@@ -178,17 +218,9 @@ export function ProfilePage() {
 					aria-labelledby="profil-title"
 					className="relative grid items-center gap-6 pt-8 pb-20 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:pt-12 md:pb-24"
 				>
-					{/* Bandeau bleu nuit pleine largeur (recto du flyer), qui remonte
-					    sous l'en-tête */}
-					<div
-						aria-hidden="true"
-						className="absolute -top-40 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#253c59]"
-					>
-						<div className="absolute -bottom-[45%] -left-[10%] h-[70%] w-[120%] rounded-[50%] bg-[#1b314a]/70" />
-					</div>
 					<div className="flex flex-col gap-6 md:gap-7">
 						<Reveal variant="fade" instant>
-							<FreelanceStatusBadge onDark />
+							<FreelanceStatusBadge />
 						</Reveal>
 						<h1 id="profil-title" className="flex flex-col gap-4">
 							<Reveal
@@ -196,7 +228,7 @@ export function ProfilePage() {
 								variant="fade"
 								instant
 								delay={100}
-								className="text-sm font-bold uppercase tracking-widest text-[#f2b45a] md:text-base"
+								className="text-sm font-bold uppercase tracking-widest text-[#8c5a12] md:text-base dark:text-[#f2b45a]"
 							>
 								Profil · {local.businessName}
 							</Reveal>
@@ -206,14 +238,14 @@ export function ProfilePage() {
 									instant
 									text={`${siteConfig.name},`}
 									delay={200}
-									className="text-5xl text-[#f7ebd3] md:text-6xl lg:text-7xl"
+									className="text-5xl text-[#253c59] md:text-6xl lg:text-7xl dark:text-[#f7ebd3]"
 								/>
 								<RevealWords
 									as="span"
 									instant
 									text={`développeur web freelance à ${local.city}.`}
 									delay={400}
-									className="mt-2 text-3xl text-[#f2b45a] md:text-4xl lg:text-5xl"
+									className="mt-2 text-3xl text-[#a86d1a] md:text-4xl lg:text-5xl dark:text-[#f2b45a]"
 								/>
 							</span>
 						</h1>
@@ -222,12 +254,12 @@ export function ProfilePage() {
 							variant="rise"
 							instant
 							delay={550}
-							className="max-w-2xl text-lg font-medium leading-relaxed text-[#f7ebd3]/85 md:text-xl"
+							className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 md:text-xl dark:text-[#f7ebd3]/85"
 						>
-							Je crée et je fais évoluer des sites et des applications web, pour
-							tout type de projet, de l'artisan à l'entreprise. Un seul
-							interlocuteur, du premier échange à la mise en ligne, installé à{" "}
-							{local.city}, en {local.region}.
+							Derrière Le Cuistot du Web, il y a un ancien cuisinier devenu
+							développeur. Voici ce qui me guide dans mon travail, et ce qui
+							m'anime en dehors. Pour le reste, on en parle autour d'un café, à{" "}
+							{local.city} ou ailleurs dans l'Eure.
 						</Reveal>
 						<Reveal
 							as="ul"
@@ -239,7 +271,7 @@ export function ProfilePage() {
 							{FACTS.map((fact) => (
 								<li
 									key={fact}
-									className="flex items-center gap-2 rounded-full bg-[#1b314a] px-3.5 py-1.5 text-sm font-semibold text-[#f7ebd3]"
+									className="flex items-center gap-2 rounded-full bg-[#253c59] px-3.5 py-1.5 text-sm font-semibold text-[#f7ebd3]"
 								>
 									<span
 										aria-hidden="true"
@@ -256,23 +288,28 @@ export function ProfilePage() {
 				</section>
 
 				<section
-					aria-labelledby="parcours-title"
+					aria-labelledby="valeurs-title"
 					className="flex flex-col gap-10 pt-20 md:pt-28"
 				>
 					<SectionTitle
 						number="01"
-						kicker="Mon parcours"
-						id="parcours-title"
-						title="De la cuisine au code."
+						kicker="Mes valeurs"
+						id="valeurs-title"
+						title="Ce qui me guide, à chaque projet."
 					/>
-					<ol className="grid gap-4 md:grid-cols-3">
-						{PARCOURS.map(({ icon: Icon, period, title, text }, index) => (
+					<ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+						{VALEURS.map(({ icon: Icon, title, text }, index) => (
 							<Reveal
 								as="li"
 								key={title}
 								variant="rise"
-								delay={index * 140}
-								className="*:h-full"
+								delay={(index % 3) * 140}
+								className={cn(
+									"*:h-full lg:col-span-2",
+									index === 3 && "lg:col-start-2",
+									index === 4 &&
+										"sm:col-span-2 sm:mx-auto sm:w-1/2 lg:mx-0 lg:w-auto",
+								)}
 							>
 								<BentoCard
 									as="div"
@@ -290,14 +327,9 @@ export function ProfilePage() {
 											/>
 										</span>
 									</div>
-									<div className="flex flex-col gap-1">
-										<p className="text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
-											{period}
-										</p>
-										<h3 className="display-title text-2xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
-											{title}
-										</h3>
-									</div>
+									<h3 className="display-title text-2xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
+										{title}
+									</h3>
 									<p className="font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/75">
 										{text}
 									</p>
@@ -308,121 +340,83 @@ export function ProfilePage() {
 				</section>
 
 				<section
-					aria-labelledby="approche-title"
-					className="flex flex-col gap-10 pt-20 md:pt-28"
+					aria-labelledby="passions-title"
+					className="relative isolate flex flex-col gap-10 pt-20 md:pt-28"
 				>
-					<SectionTitle
-						number="02"
-						kicker="Ma façon de travailler"
-						id="approche-title"
-						title="Proche de vous, du début à la fin."
-					/>
-					<ul className="grid gap-4 sm:grid-cols-2">
-						{APPROCHE.map(({ icon: Icon, title, text }, index) => (
+					{/* Anneaux décoratifs discrets, sans fond de section */}
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0 -z-10"
+					>
+						<span className="absolute top-14 right-[6%] size-10 rounded-full border-[3px] border-[#f2b45a]/70" />
+						<span className="absolute top-28 right-[14%] size-3 rounded-full bg-[#f2b45a]/80" />
+						<span className="absolute bottom-6 left-[2%] size-6 rounded-full border-2 border-[#253c59]/25 dark:border-[#f7ebd3]/30" />
+					</div>
+					<div className="flex flex-col gap-3">
+						<Reveal
+							as="p"
+							variant="fade"
+							className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]"
+						>
+							<span className="tabular-nums text-[#c98a2e] dark:text-[#f2b45a]">
+								02
+							</span>
+							<span
+								aria-hidden="true"
+								className="h-px w-6 bg-current opacity-50"
+							/>
+							Mes passions
+						</Reveal>
+						<h2
+							id="passions-title"
+							className="display-title flex max-w-3xl flex-col text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl"
+						>
+							<span className="text-[#253c59] dark:text-[#f7ebd3]">
+								Ce qui m'anime,
+							</span>
+							<span className="text-[#a86d1a] dark:text-[#f2b45a]">
+								en cuisine comme ailleurs.
+							</span>
+						</h2>
+					</div>
+					<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{PASSIONS.map(({ icon: Icon, title, text }, index) => (
 							<Reveal
 								as="li"
 								key={title}
 								variant="rise"
-								delay={(index % 2) * 140}
+								delay={(index % 3) * 140}
 								className="*:h-full"
 							>
-								<BentoCard as="div" accent className="flex gap-4 p-6 md:p-7">
-									<span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#253c59] dark:bg-[#f2b45a]">
-										<Icon
-											aria-hidden="true"
-											className="size-5 text-[#f2b45a] dark:text-[#1b314a]"
-										/>
-									</span>
-									<div className="flex flex-col gap-1.5">
-										<h3 className="text-lg font-bold text-[#253c59] dark:text-[#f7ebd3]">
+								<div className="flex flex-col gap-3 rounded-2xl bg-white p-6 shadow-[6px_8px_0_#253c59] md:p-7 dark:bg-[#253c59] dark:shadow-[6px_8px_0_#132438]">
+									<div className="flex items-center gap-3">
+										<span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#253c59] dark:bg-[#f2b45a]">
+											<Icon
+												aria-hidden="true"
+												className="size-5 text-[#f2b45a] dark:text-[#1b314a]"
+											/>
+										</span>
+										<h3 className="display-title text-xl font-bold text-[#253c59] md:text-2xl dark:text-[#f7ebd3]">
 											{title}
 										</h3>
-										<p className="font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/75">
-											{text}
-										</p>
 									</div>
-								</BentoCard>
+									<p className="font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/75">
+										{text}
+									</p>
+								</div>
 							</Reveal>
 						))}
 					</ul>
 				</section>
 
-				<section
-					aria-labelledby="stack-profil-title"
-					className="flex flex-col gap-10 pt-20 md:pt-28"
-				>
-					<SectionTitle
-						number="03"
-						kicker="Ma stack et l'IA"
-						id="stack-profil-title"
-						title="Des outils solides, et l'IA en renfort."
-					/>
-					<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-						<Reveal variant="rise" className="*:h-full">
-							<div className="relative isolate flex flex-col gap-4 overflow-hidden rounded-2xl bg-[#253c59] p-7 shadow-[8px_10px_0_#1b314a] md:p-9 dark:bg-[#1b314a] dark:shadow-none dark:ring-1 dark:ring-[#f2b45a]/30">
-								<span
-									aria-hidden="true"
-									className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-[#1b314a] dark:bg-[#253c59]"
-								/>
-								<span className="flex size-11 items-center justify-center rounded-full bg-[#f2b45a]">
-									<Sparkles
-										aria-hidden="true"
-										className="size-5 text-[#1b314a]"
-									/>
-								</span>
-								<h3 className="display-title text-2xl font-bold text-[#f7ebd3] md:text-3xl">
-									L'IA au quotidien
-								</h3>
-								<p className="font-medium leading-relaxed text-[#f7ebd3]/80">
-									J'utilise l'IA chaque jour, avec Claude Code notamment, pour
-									aller plus vite sur ce qui est répétitif. Chaque ligne est
-									relue et testée : l'IA m'assiste, elle ne décide pas à ma
-									place.
-								</p>
-								<p className="font-medium leading-relaxed text-[#f7ebd3]/80">
-									Je peux aussi intégrer un assistant IA à votre site, comme
-									celui qui répond à vos questions ici.
-								</p>
-							</div>
-						</Reveal>
-						<Reveal variant="rise" delay={140} className="*:h-full">
-							<BentoCard as="div" className="flex flex-col gap-6 p-7 md:p-9">
-								{SKILL_GROUPS.filter((group) => group.id !== "ai").map(
-									(group) => (
-										<div key={group.id} className="flex flex-col gap-3">
-											<h3 className="text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
-												{group.label}
-											</h3>
-											<ul className="flex flex-wrap gap-2">
-												{group.items.map((item) => (
-													<li
-														key={item}
-														className="flex items-center gap-2 rounded-full bg-[#253c59] px-3.5 py-1.5 text-sm font-semibold text-[#f7ebd3] dark:bg-[#1b314a]"
-													>
-														<span
-															aria-hidden="true"
-															className="size-1.5 rounded-full bg-[#f2b45a]"
-														/>
-														{item}
-													</li>
-												))}
-											</ul>
-										</div>
-									),
-								)}
-							</BentoCard>
-						</Reveal>
-					</div>
-				</section>
-
 				<Reveal variant="scale" className="mt-20 md:mt-28">
 					<section
 						aria-labelledby="profil-cta-title"
-						className="relative isolate overflow-hidden rounded-3xl bg-[#253c59] p-8 md:p-14 dark:bg-[#1b314a]"
+						className="relative isolate overflow-hidden rounded-3xl border-l-[6px] border-[#f2b45a] bg-white p-8 shadow-[0_10px_30px_-18px_rgba(37,60,89,0.35)] md:p-14 dark:bg-[#253c59]"
 					>
 						<span
 							aria-hidden="true"
-							className="absolute -right-24 -bottom-32 -z-10 size-96 rounded-full bg-[#1b314a] dark:bg-[#253c59]"
+							className="absolute -right-24 -bottom-32 -z-10 size-96 rounded-full bg-[#f7ebd3] dark:bg-[#1b314a]"
 						/>
 						<span
 							aria-hidden="true"
@@ -437,14 +431,18 @@ export function ProfilePage() {
 								id="profil-cta-title"
 								className="display-title flex flex-col text-4xl font-bold leading-[1.05] md:text-6xl"
 							>
-								<span className="text-[#f7ebd3]">Vous avez un projet ?</span>
-								<span className="text-[#f2b45a]">Parlons-en ensemble.</span>
+								<span className="text-[#253c59] dark:text-[#f7ebd3]">
+									Vous avez un projet ?
+								</span>
+								<span className="text-[#a86d1a] dark:text-[#f2b45a]">
+									Parlons-en ensemble.
+								</span>
 							</h2>
-							<p className="max-w-2xl text-lg font-medium leading-relaxed text-[#f7ebd3]/85">
+							<p className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/85">
 								Un premier échange gratuit et sans engagement, pour définir
 								ensemble comment mener à bien votre projet.
 							</p>
-							<ContactButtons source="/profil" onDark />
+							<ContactButtons source="/profil" />
 						</div>
 					</section>
 				</Reveal>

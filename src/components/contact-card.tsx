@@ -43,7 +43,7 @@ export function ContactCard({ className }: { className?: string }) {
 					<span className="text-[#253c59] dark:text-[#f7ebd3]">
 						Un projet ou une mission&nbsp;?
 					</span>
-					<span className="text-[#c98a2e] dark:text-[#f2b45a]">
+					<span className="text-[#a86d1a] dark:text-[#f2b45a]">
 						Parlons-en ensemble.
 					</span>
 				</p>

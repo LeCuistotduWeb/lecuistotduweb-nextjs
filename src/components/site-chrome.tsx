@@ -19,7 +19,7 @@ const NAV = [
 
 const STRONG = "text-[#253c59] dark:text-white";
 const FOOTER_LINK_DARK =
-	"text-[#f7ebd3]/80 underline-offset-4 group-hover:text-[#f7ebd3] group-hover:underline";
+	"text-[#253c59]/80 underline-offset-4 group-hover:text-[#253c59] group-hover:underline dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f7ebd3]";
 
 /**
  * En-tête des pages autonomes (pages locales, réalisations) : barre en pilule
@@ -123,19 +123,16 @@ export function LocalFooter({
 	return (
 		<footer
 			className={cn(
-				"relative isolate mx-auto mt-16 flex w-full flex-col gap-10 px-4 pt-14 pb-24 text-sm text-[#f7ebd3]/75 sm:pb-8",
+				"mx-auto mt-16 flex w-full flex-col gap-10 border-t-2 border-[#253c59]/12 px-4 pt-12 pb-24 text-sm text-[#253c59]/75 sm:pb-8 dark:border-[#f7ebd3]/12 dark:text-[#f7ebd3]/75",
 				wide ? "max-w-[110rem] md:px-8 lg:px-12" : "max-w-5xl",
 				className,
 			)}
 		>
-			{/* Bandeau bleu nuit pleine largeur, comme le bas du verso du flyer */}
-			<div
-				aria-hidden="true"
-				className="absolute top-0 bottom-[calc(-1*var(--footer-bleed,0px))] left-1/2 -z-10 w-screen -translate-x-1/2 bg-[#1b314a] dark:bg-[#132438]"
-			/>
 			<div className="grid gap-10 sm:grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.6fr)] md:gap-16">
 				<div className="flex flex-col gap-3">
-					<p className={`display-title text-2xl font-bold text-[#f7ebd3]`}>
+					<p
+						className={`display-title text-2xl font-bold text-[#253c59] dark:text-[#f7ebd3]`}
+					>
 						{local.businessName}
 					</p>
 					<p className="max-w-xs leading-relaxed">
@@ -146,7 +143,7 @@ export function LocalFooter({
 						href={`mailto:${siteConfig.email}`}
 						className="group w-fit font-semibold"
 					>
-						<span className="text-[#f2b45a] underline-offset-4 group-hover:underline">
+						<span className="text-[#8c5a12] underline-offset-4 group-hover:underline dark:text-[#f2b45a]">
 							{siteConfig.email}
 						</span>
 					</a>
@@ -158,8 +155,11 @@ export function LocalFooter({
 							onClick={() => trackEvent("click_google_business")}
 							className="group inline-flex w-fit items-center gap-1.5 font-semibold"
 						>
-							<MapPin aria-hidden="true" className="size-4 text-[#f2b45a]" />
-							<span className="text-[#f2b45a] underline-offset-4 group-hover:underline">
+							<MapPin
+								aria-hidden="true"
+								className="size-4 text-[#c98a2e] dark:text-[#f2b45a]"
+							/>
+							<span className="text-[#8c5a12] underline-offset-4 group-hover:underline dark:text-[#f2b45a]">
 								Ma fiche et mes avis Google
 							</span>
 						</a>
@@ -168,7 +168,7 @@ export function LocalFooter({
 				<nav aria-labelledby="footer-site-title">
 					<h2
 						id="footer-site-title"
-						className="text-xs font-semibold uppercase tracking-widest text-[#f2b45a]"
+						className="text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]"
 					>
 						Le site
 					</h2>
@@ -188,14 +188,18 @@ export function LocalFooter({
 				>
 					<h2
 						id="footer-local-title"
-						className="text-xs font-semibold uppercase tracking-widest text-[#f2b45a]"
+						className="text-xs font-semibold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]"
 					>
 						Près de chez vous : Vernon, Évreux et l'Eure
 					</h2>
 					<div className="mt-4 grid gap-6 sm:grid-cols-2">
 						{groups.map(({ label, items }) => (
 							<div key={label}>
-								<p className={`font-semibold text-[#f7ebd3]`}>{label}</p>
+								<p
+									className={`font-semibold text-[#253c59] dark:text-[#f7ebd3]`}
+								>
+									{label}
+								</p>
 								<ul className="mt-2 flex flex-col gap-1.5">
 									{items.map((p) => (
 										<li key={p.path}>
