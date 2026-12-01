@@ -475,6 +475,128 @@ html.intro-playing [data-avatar-target] {
   }
 }
 
+/* Fond « flyer » (voir animated-background.tsx) : disques, points, vague.
+   Couleurs à plat comme sur le recto imprimé. */
+:root {
+  --flyer-disc: #f1dfbd;
+  --flyer-wave: #eed8b0;
+  --flyer-dot: #e3a13f;
+}
+.dark {
+  --flyer-disc: #162a40;
+  --flyer-wave: #13253a;
+  --flyer-dot: #e3a13f;
+}
+.flyer-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-base);
+}
+.flyer-bg-disc {
+  position: absolute;
+  left: calc(var(--cx) - var(--s) / 2);
+  top: calc(var(--cy) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--flyer-disc);
+}
+/* Grand disque à droite, derrière l'avatar de l'accueil (comme sur le flyer),
+   hors de la colonne de texte */
+.flyer-bg-disc[data-disc="main"] {
+  --s: clamp(440px, 46vmax, 780px);
+  --cx: 86%;
+  --cy: 28%;
+  /* Angle du point sur le bord (0 = droite, sens horaire) */
+  --a: 70deg;
+}
+/* Contrepoids en bas à gauche, à moitié hors de l'écran */
+.flyer-bg-disc[data-disc="counter"] {
+  --s: clamp(220px, 30vmax, 480px);
+  --cx: 3%;
+  --cy: 97%;
+  --a: -35deg;
+}
+/* Mobile : l'avatar est centré en haut, le disque le suit */
+@media (max-width: 639px) {
+  .flyer-bg-disc[data-disc="main"] {
+    --s: 420px;
+    --cx: 85%;
+    --cy: 110px;
+    --a: 95deg;
+  }
+  .flyer-bg-disc[data-disc="counter"] {
+    --s: 240px;
+    --cx: 0%;
+    --cy: 94%;
+  }
+}
+/* Point plein posé sur le bord de son disque. Le support (.flyer-bg-orbit)
+   tourne autour du centre du disque en aller-retour lent, indépendamment
+   du scroll. */
+.flyer-bg-orbit {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--a));
+  animation: flyer-orbit 26s ease-in-out infinite alternate;
+}
+.flyer-bg-disc[data-disc="counter"] .flyer-bg-orbit {
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+.flyer-bg-dot {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--flyer-dot);
+}
+@keyframes flyer-orbit {
+  from {
+    rotate: -10deg;
+  }
+  to {
+    rotate: 10deg;
+  }
+}
+.flyer-bg-wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: -10;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.flyer-bg-wave[hidden] {
+  display: none;
+}
+.flyer-bg-wave svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+  flex: none;
+  fill: var(--flyer-wave);
+}
+.flyer-bg-wave::after {
+  content: "";
+  flex: 1;
+  /* recouvre la jonction avec la courbe (arrondis sub-pixel) */
+  margin-top: -1px;
+  background: var(--flyer-wave);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flyer-bg-orbit {
+    animation: none;
+  }
+}
+
 /* Grain papier : bruit SVG fixe par-dessus les fonds (sous le contenu) */
 html::after {
   content: "";
@@ -704,7 +826,9 @@ html::after {
 }
 
 @media print {
-  canvas {
+  canvas,
+  .flyer-bg,
+  .flyer-bg-wave {
     display: none !important;
   }
   html,

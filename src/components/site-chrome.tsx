@@ -149,7 +149,7 @@ export function LocalFooter({
 	return (
 		<footer
 			className={cn(
-				"mx-auto mt-16 flex w-full flex-col gap-10 border-t-2 border-[#253c59]/12 px-4 pt-12 pb-24 text-sm text-[#253c59]/75 sm:pb-8 dark:border-[#f7ebd3]/12 dark:text-[#f7ebd3]/75",
+				"mx-auto mt-28 flex w-full flex-col gap-10 border-t-2 border-[#253c59]/12 px-4 pt-12 pb-24 text-sm text-[#253c59]/75 sm:pb-8 dark:border-[#f7ebd3]/12 dark:text-[#f7ebd3]/75",
 				wide ? "max-w-[110rem] md:px-8 lg:px-12" : "max-w-5xl",
 				className,
 			)}
