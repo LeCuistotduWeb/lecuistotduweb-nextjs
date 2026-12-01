@@ -511,7 +511,7 @@ html::after {
 .chapter-ambient[data-active] {
   opacity: 1;
 }
-.chapter-ambient[data-chapter="experience"] {
+.chapter-ambient[data-chapter="profil"] {
   background:
     radial-gradient(
       900px 560px at 88% -8%,
@@ -563,7 +563,7 @@ html::after {
       transparent 70%
     );
 }
-.dark .chapter-ambient[data-chapter="experience"] {
+.dark .chapter-ambient[data-chapter="profil"] {
   background:
     radial-gradient(
       900px 560px at 88% -8%,

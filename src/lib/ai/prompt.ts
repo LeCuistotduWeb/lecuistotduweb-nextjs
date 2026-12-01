@@ -14,9 +14,12 @@ export function buildSystemPrompt(): string {
 		return `- ${xp.title} chez ${xp.company} (${xp.period})${missions}`;
 	}).join("\n");
 
-	const formations = FORMATIONS.map(
-		(f) => `- ${f.title} à ${f.school} (${f.period})`,
-	).join("\n");
+	const formations = FORMATIONS.map((f) => {
+		const content = f.description
+			? `\n${f.description.map((d) => `    • ${d}`).join("\n")}`
+			: "";
+		return `- ${f.title} à ${f.school} (${f.period})${content}`;
+	}).join("\n");
 
 	const skills = SKILLS.join(", ");
 	const qualities = QUALITIES.join(", ");

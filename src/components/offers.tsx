@@ -104,12 +104,33 @@ export function FeaturedOffer({ className }: { className?: string }) {
 			</ul>
 
 			<div className="mt-auto flex flex-col gap-5 border-t border-[#f7ebd3]/15 pt-6">
-				<p className="text-sm text-[#f7ebd3]/70">
-					Références :{" "}
-					<span className="font-semibold text-[#f2b45a]">
-						{FEATURED_OFFER.references}
-					</span>
-				</p>
+				<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+					{FEATURED_OFFER.references && (
+						<p className="text-sm text-[#f7ebd3]/70">
+							Références :{" "}
+							<span className="font-semibold text-[#f2b45a]">
+								{FEATURED_OFFER.references}
+							</span>
+						</p>
+					)}
+					{FEATURED_OFFER.pricingHash && (
+						<Link
+							to="/tarifs"
+							hash={FEATURED_OFFER.pricingHash}
+							onClick={() =>
+								trackEvent("click_pricing", {
+									from: "offer",
+									offer: FEATURED_OFFER.title,
+								})
+							}
+							className="group/link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold"
+						>
+							<span className="text-[#f7ebd3]/80 underline-offset-4 group-hover/link:text-[#f7ebd3] group-hover/link:underline">
+								Voir les tarifs
+							</span>
+						</Link>
+					)}
+				</div>
 				<div className="flex flex-wrap gap-3">
 					{bookingUrl && (
 						<a
@@ -154,7 +175,8 @@ export function SecondaryOffer({
 	index: number;
 	className?: string;
 }) {
-	const { title, text, benefits } = SECONDARY_OFFERS[index];
+	const { title, text, benefits, references, pricingHash } =
+		SECONDARY_OFFERS[index];
 	const Icon = SECONDARY_ICONS[index];
 	return (
 		<BentoCard
@@ -200,20 +222,30 @@ export function SecondaryOffer({
 					</Reveal>
 				))}
 			</ul>
+			{references && (
+				<p className="text-sm text-[#253c59]/70 dark:text-[#f7ebd3]/65">
+					Références :{" "}
+					<span className="font-semibold text-[#8c5a12] dark:text-[#f2b45a]">
+						{references}
+					</span>
+				</p>
+			)}
 			<div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
 				<ContactLink offer={title} />
-				<Link
-					to="/tarifs"
-					hash={index === 0 ? "creation" : "maintenance"}
-					onClick={() =>
-						trackEvent("click_pricing", { from: "offer", offer: title })
-					}
-					className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
-				>
-					<span className="text-[#4a6a8a] underline-offset-4 group-hover/link:text-[#253c59] group-hover/link:underline dark:text-[#a1adbc] dark:group-hover/link:text-white">
-						Voir les tarifs
-					</span>
-				</Link>
+				{pricingHash && (
+					<Link
+						to="/tarifs"
+						hash={pricingHash}
+						onClick={() =>
+							trackEvent("click_pricing", { from: "offer", offer: title })
+						}
+						className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
+					>
+						<span className="text-[#4a6a8a] underline-offset-4 group-hover/link:text-[#253c59] group-hover/link:underline dark:text-[#a1adbc] dark:group-hover/link:text-white">
+							Voir les tarifs
+						</span>
+					</Link>
+				)}
 			</div>
 		</BentoCard>
 	);

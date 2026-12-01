@@ -2,13 +2,13 @@ import { siteConfig } from "#/config";
 import { structuredData } from "#/lib/structured-data";
 
 // Chapitres de la page d'accueil, dans l'ordre du scroll. Chaque chapitre a
-// son ancre (/#experience, /#projets…) ; les anciennes routes (/experience…)
+// son ancre (/#projets, /#offre…) ; les anciennes routes (/projets…)
 // redirigent vers elle.
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
-	{ id: "experience", label: "Expérience" },
 	{ id: "projets", label: "Réalisations" },
 	{ id: "offre", label: "Offres" },
+	{ id: "profil", label: "À propos" },
 	{ id: "contact", label: "Contact" },
 ] as const;
 
@@ -19,7 +19,7 @@ export function getView(id: ViewId): View {
 	return VIEWS.find((v) => v.id === id) ?? VIEWS[0];
 }
 
-/** Chapitre d'une ancre d'URL (« experience », « #experience ») ; accueil sinon. */
+/** Chapitre d'une ancre d'URL (« projets », « #projets ») ; accueil sinon. */
 export function getViewByHash(hash: string): View {
 	const id = hash.replace(/^#/, "");
 	return VIEWS.find((v) => v.id === id) ?? VIEWS[0];
@@ -29,18 +29,13 @@ export function getViewByHash(hash: string): View {
 export const viewHash = (id: ViewId) => (id === "accueil" ? undefined : id);
 
 // Parcours : les chapitres numérotés (après l'accueil) et leur accroche.
-export const PARCOURS = ["experience", "projets", "offre", "contact"] as const;
+export const PARCOURS = ["projets", "offre", "profil", "contact"] as const;
 export type ParcoursId = (typeof PARCOURS)[number];
 
 export const PARCOURS_CONTENT: Record<
 	ParcoursId,
 	{ headline: string; text: () => string }
 > = {
-	experience: {
-		headline: "8 ans d'expérience au service de vos produits.",
-		text: () =>
-			"De la startup au grand groupe, chaque expérience m'a appris à comprendre le besoin pour livrer un produit performant et fidèle à vos attentes.",
-	},
 	projets: {
 		headline: "Des projets réalisés avec soin.",
 		text: () =>
@@ -50,6 +45,11 @@ export const PARCOURS_CONTENT: Record<
 		headline: "Ce que je peux faire pour vous.",
 		text: () =>
 			"Renfort de votre équipe, projet clé en main ou évolution de votre site existant : une offre claire, sur devis.",
+	},
+	profil: {
+		headline: "Un développeur près de chez vous.",
+		text: () =>
+			`Basé à ${siteConfig.local.city}, je travaille avec les entreprises de Normandie, de Paris et de toute la France. Un seul interlocuteur, du premier café à la mise en ligne.`,
 	},
 	contact: {
 		headline: "Parlons de votre besoin.",

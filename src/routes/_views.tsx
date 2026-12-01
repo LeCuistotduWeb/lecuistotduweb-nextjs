@@ -20,8 +20,8 @@ import {
 	viewHash,
 } from "#/lib/views";
 
-// Page d'accueil en chapitres, adressés par ancre (/#experience, /#projets…) ;
-// les anciennes routes (/experience…) redirigent vers l'ancre :
+// Page d'accueil en chapitres, adressés par ancre (/#projets, /#offre…) ;
+// les anciennes routes (/projets…) redirigent vers l'ancre :
 // - arriver sur une ancre (ou cliquer dans le menu) fait défiler au chapitre ;
 // - défiler met à jour le chapitre actif, puis l'ancre de l'URL (replace).
 export const Route = createFileRoute("/_views")({

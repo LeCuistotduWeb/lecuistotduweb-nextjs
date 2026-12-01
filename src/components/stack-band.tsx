@@ -13,7 +13,7 @@ import { trackEvent } from "#/lib/analytics";
 import { Reveal, RevealWords } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 
-// Fin du chapitre Expérience : l'IA puis la stack, en deux bandes de chips pleine
+// Fin du chapitre À propos : l'IA puis la stack, en deux bandes de chips pleine
 // largeur qui défilent lentement en boucle, en sens inverse (tout finit par
 // passer à l'écran ; pause au survol). Chaque domaine est annoncé par une
 // étiquette. Animations réduites : chips simplement disposées en lignes.
@@ -124,7 +124,7 @@ export function StackBand() {
 	return (
 		<section
 			aria-labelledby="stack-title"
-			className="col-span-full mt-16 md:mt-0"
+			className="col-span-full mt-16 md:mt-28"
 		>
 			<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-1 text-center">
 				<div className="flex flex-col items-center gap-3">
