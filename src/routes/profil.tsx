@@ -46,7 +46,7 @@ const pageGraph = {
 				name: `${local.city} (${local.department}, ${local.region})`,
 			},
 			description:
-				"Développeur web freelance depuis 2017 : sites et applications web rapides, accessibles et faciles à faire évoluer. Passionné de code, d'IA, de musique, de skate, de bricolage et de jeux vidéo.",
+				"Développeur web freelance depuis 2017 : sites et applications web rapides, accessibles et faciles à faire évoluer. Passionné de code, d'IA, de cuisine, de musique, de skate, de bricolage et de jeux vidéo.",
 		},
 	],
 };

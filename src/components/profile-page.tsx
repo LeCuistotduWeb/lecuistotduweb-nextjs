@@ -1,6 +1,6 @@
 import {
+	ChefHat,
 	Code2,
-	Cpu,
 	Gamepad2,
 	Gem,
 	GraduationCap,
@@ -94,13 +94,13 @@ const VALEURS: Item[] = [
 const PASSIONS: Item[] = [
 	{
 		icon: Code2,
-		title: "Le code",
-		text: "Une passion avant d'être un métier : comprendre comment ça marche, construire, optimiser. Je développe aussi mes propres projets, comme l'application Rangeo.",
+		title: "Le code et l'IA",
+		text: "Une passion avant d'être un métier. Je développe aussi mes propres projets, comme l'application Rangeo, et j'explore l'IA au quotidien pour coder mieux et plus vite.",
 	},
 	{
-		icon: Cpu,
-		title: "L'IA",
-		text: "Claude Code, MCP, assistants sur mesure : j'explore l'IA au quotidien pour coder mieux et plus vite, et pour l'intégrer à vos projets quand elle est utile.",
+		icon: ChefHat,
+		title: "La cuisine",
+		text: "J'aime cuisiner et partager de bons repas avec mes proches. C'est d'ailleurs de là que vient le nom Le Cuistot du Web.",
 	},
 	{
 		icon: Guitar,
