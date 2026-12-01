@@ -260,7 +260,8 @@ export function ServicesMenu({
 					<ServiceGroups onNavigate={close} />
 					<div className="mt-3 flex items-center justify-between gap-4 border-t border-[#253c59]/12 px-2.5 pt-3 dark:border-[#f7ebd3]/12">
 						<p className="text-xs font-medium text-[#253c59]/75 dark:text-[#f7ebd3]/75">
-							Vernon, Évreux et toute l'Eure, en visio ou sur place.
+							Rencontrons-nous à Vernon ou à Paris, ou échangeons en
+							visioconférence.
 						</p>
 						<Link
 							to={OFFERS_LINK.to}

@@ -338,7 +338,7 @@ export function LocalEditorialPage({ path }: { path: string }) {
 				<Section
 					number="01"
 					eyebrow="Méthode"
-					title="Comment ça se passe"
+					title="Votre projet, étape par étape"
 					stacked
 					aside={
 						<Link

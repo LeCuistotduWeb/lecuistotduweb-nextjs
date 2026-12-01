@@ -88,6 +88,7 @@ export function structuredData() {
 			areaServed: [
 				...areaServedNodes(),
 				{ "@type": "AdministrativeArea", name: "Eure (27)" },
+				{ "@type": "City", name: "Paris" },
 				{ "@type": "Country", name: "France" },
 			],
 			knowsLanguage: "fr",

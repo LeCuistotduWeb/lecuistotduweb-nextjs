@@ -81,8 +81,8 @@ export function HomeHero() {
 					Je conçois et fais évoluer vos applications web, du front-end React /
 					Next.js au back-end Node.js, jusqu'à la mise en production. Plus de 8
 					ans d'expérience sur des produits à fort trafic : en renfort de votre
-					équipe, en projet clé en main, ou pour le site de votre commerce dans
-					l'Eure.
+					équipe, sur site à Paris ou à distance, en projet clé en main, ou pour
+					le site de votre commerce à Vernon et dans l'Eure.
 				</Reveal>
 				<Reveal
 					variant="rise"
