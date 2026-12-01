@@ -129,7 +129,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body>
-				<AnimatedBackground />
 				{children}
 				<AiAgentNote />
 				<CookieBanner />
@@ -144,6 +143,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 						},
 					]}
 				/>
+				{/* Fond décoratif en fin de document : hors du flux de lecture,
+				    affiché derrière le contenu par position fixed et z-index */}
+				<AnimatedBackground />
 				<Scripts />
 			</body>
 		</html>
