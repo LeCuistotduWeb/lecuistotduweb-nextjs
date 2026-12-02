@@ -192,7 +192,7 @@ function CvPage() {
 
 	return (
 		<main className="min-h-screen px-4 py-8 md:py-12 print:min-h-0 print:p-0">
-			<div className="mx-auto w-full max-w-3xl print:max-w-none">
+			<div className="mx-auto w-full max-w-5xl print:max-w-none">
 				{/* Barre d'actions : absente de l'impression / du PDF */}
 				<div className="mb-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
 					<Link
@@ -222,7 +222,7 @@ function CvPage() {
 					</button>
 				</div>
 
-				<article className="overflow-hidden rounded-3xl bg-white shadow-[6px_8px_0_#253c59] dark:bg-[#1f3550] dark:shadow-[6px_8px_0_#0d1a29] print:overflow-visible print:rounded-none print:bg-white print:shadow-none">
+				<article className="overflow-hidden rounded-3xl bg-white shadow-[6px_8px_0_#253c59] dark:bg-[#253c59] dark:shadow-[6px_8px_0_#0d1a29] print:overflow-visible print:rounded-none print:bg-white print:shadow-none">
 					{/* En-tête : bandeau bleu nuit à l'écran, simple en-tête à l'impression */}
 					<header className="relative isolate overflow-hidden bg-[#1b314a] print:static print:isolation-auto print:overflow-visible px-7 py-9 md:px-12 md:py-11 dark:bg-[#132438] print:bg-white print:p-0 print:pb-3">
 						<div
