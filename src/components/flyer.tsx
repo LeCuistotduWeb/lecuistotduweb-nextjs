@@ -186,7 +186,7 @@ export function FlyerCta({
 		<Reveal variant="scale" className={cn("mt-20 md:mt-28", className)}>
 			<section
 				aria-labelledby={id}
-				className="relative isolate overflow-hidden rounded-3xl border-l-[6px] border-[#f2b45a] bg-white p-8 shadow-[0_10px_30px_-18px_rgba(37,60,89,0.35)] md:p-14 dark:bg-[#253c59]"
+				className="relative isolate overflow-hidden rounded-3xl border-[#f2b45a] bg-white max-md:border-t-[6px] md:border-l-[6px] p-8 shadow-[0_10px_30px_-18px_rgba(37,60,89,0.35)] md:p-14 dark:bg-[#253c59]"
 			>
 				<span
 					aria-hidden="true"

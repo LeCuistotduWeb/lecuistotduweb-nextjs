@@ -1,7 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
 	Dialog,
+	DialogClose,
 	DialogContent,
 	DialogDescription,
 	DialogTitle,
@@ -20,8 +21,6 @@ const RISE =
 	"animate-[dialog-rise_0.7s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:var(--d)] motion-reduce:animate-none";
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-const CLOSE = "[&>[data-slot=dialog-close]]";
-
 export function ProjectDetailsDialog({
 	work,
 	open,
@@ -36,8 +35,14 @@ export function ProjectDetailsDialog({
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
-				className={`grid max-h-[92svh] gap-0 overflow-y-auto rounded-2xl border-[#d2c4a4] bg-[#faf5ec] p-0 sm:max-w-5xl md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:overflow-hidden dark:border-[#1c2a3a] dark:bg-[#121e2a] ${CLOSE}:top-4 ${CLOSE}:right-4 ${CLOSE}:z-10 ${CLOSE}:rounded-full ${CLOSE}:bg-white/90 ${CLOSE}:p-2 ${CLOSE}:text-[#253c59] ${CLOSE}:opacity-100 ${CLOSE}:shadow-md ${CLOSE}:backdrop-blur ${CLOSE}:transition-transform ${CLOSE}:hover:rotate-90 ${CLOSE}:focus:ring-0 ${CLOSE}:focus:ring-offset-0 ${CLOSE}:focus-visible:ring-2 ${CLOSE}:focus-visible:ring-[#e3a13f]`}
+				showCloseButton={false}
+				className="grid max-h-[92svh] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-2xl border-[#d2c4a4] bg-[#faf5ec] p-0 sm:max-w-5xl md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:grid-rows-1 dark:border-[#1c2a3a] dark:bg-[#121e2a]"
 			>
+				{/* Croix bien visible, posée sur l'image (seul le texte défile) */}
+				<DialogClose className="absolute top-3 right-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded bg-white text-[#253c59] shadow-lg shadow-black/25 ring-1 ring-black/5 transition-transform duration-300 hover:rotate-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3a13f] md:top-4 md:right-4 md:size-10 dark:bg-[#f7ebd3]">
+					<X aria-hidden="true" className="size-5" />
+					<span className="sr-only">Fermer</span>
+				</DialogClose>
 				<div className="relative flex items-center justify-center overflow-hidden bg-[#253c59] p-5 md:p-8">
 					{/* Fond : la même capture, floutée et agrandie */}
 					<img
@@ -68,7 +73,8 @@ export function ProjectDetailsDialog({
 					)}
 				</div>
 
-				<div className="flex min-h-0 flex-col gap-6 p-6 md:max-h-[88svh] md:overflow-y-auto md:p-10">
+				{/* Seul le texte défile : la croix, posée sur l'image, reste visible */}
+				<div className="flex min-h-0 flex-col gap-6 overflow-y-auto overscroll-contain p-6 md:max-h-[88svh] md:p-10">
 					<div className="flex flex-col gap-3 pr-10">
 						<p
 							style={delay(80)}

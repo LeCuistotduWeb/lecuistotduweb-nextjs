@@ -13,19 +13,42 @@ import { ProjectDetailsDialog } from "./project-details-dialog";
 
 // Chapitre Projets en récit au scroll : un écran d'ordinateur reste épinglé à
 // droite et affiche le projet lu à gauche. Tout le texte est dans le HTML
-// serveur ; en mobile, chaque projet a son image, sans épinglage.
+// serveur. En mobile, chaque projet a son image et les projets s'empilent au
+// scroll : chacun vient glisser par-dessus le précédent.
 // Seuls les projets mis en avant y figurent ; la liste complète est sur
 // /realisations.
 
 const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const STRONG = "text-[#253c59] dark:text-white";
 const pad = (n: number) => String(n).padStart(2, "0");
+// Mobile : hauteur où les projets empilés collent (sous la barre de navigation)
+const STACK_TOP = 80;
+// Mobile : décalage entre projets empilés, pour voir dépasser le haut des
+// précédents (effet de pile)
+const STACK_PEEK = 14;
 
-function Laptop({ active, mounted }: { active: number; mounted: Set<number> }) {
+function Laptop({
+	active,
+	mounted,
+	onOpen,
+}: {
+	active: number;
+	mounted: Set<number>;
+	onOpen: () => void;
+}) {
 	return (
-		<div aria-hidden="true" className="relative w-full select-none">
-			<div className="absolute -inset-10 -z-10 rounded-[4rem] bg-[#e3a13f]/15 blur-3xl" />
-			<div className="relative aspect-video overflow-hidden rounded-t-2xl border-[10px] border-b-[14px] border-[#253c59] bg-[#1c2a3a] shadow-2xl shadow-[#253c59]/30 dark:border-[#0d1520]">
+		<div className="relative w-full select-none">
+			<div
+				aria-hidden="true"
+				className="absolute -inset-10 -z-10 rounded-[4rem] bg-[#e3a13f]/15 blur-3xl"
+			/>
+			{/* L'écran ouvre la popup du projet affiché */}
+			<button
+				type="button"
+				onClick={onOpen}
+				aria-label={`Voir le projet ${WORKS[active].label}`}
+				className="group/screen relative block aspect-video w-full cursor-pointer overflow-hidden rounded-t-2xl border-[10px] border-b-[14px] border-[#253c59] bg-[#1c2a3a] shadow-2xl shadow-[#253c59]/30 outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#e3a13f] dark:border-[#0d1520]"
+			>
 				{WORKS.map((work, i) =>
 					mounted.has(i) ? (
 						<img
@@ -38,14 +61,26 @@ function Laptop({ active, mounted }: { active: number; mounted: Set<number> }) {
 							className={cn(
 								"absolute inset-0 h-full w-full object-cover transition-[opacity,scale] duration-700 ease-out",
 								i === active
-									? "scale-100 opacity-100"
+									? "scale-100 opacity-100 group-hover/screen:scale-[1.02]"
 									: "scale-[1.04] opacity-0",
 							)}
 						/>
 					) : null,
 				)}
-			</div>
-			<div className="relative -mx-[6%] h-4 rounded-b-2xl bg-[linear-gradient(#c9d3de,#93a3b5)] shadow-xl dark:bg-[linear-gradient(#3a4c60,#1c2a3a)]">
+				<span
+					aria-hidden="true"
+					className="absolute inset-0 flex items-center justify-center bg-[#253c59]/0 transition-colors duration-500 group-hover/screen:bg-[#253c59]/35 group-focus-visible/screen:bg-[#253c59]/35"
+				>
+					<span className="inline-flex translate-y-2 items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-[#253c59] opacity-0 shadow-lg transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/screen:translate-y-0 group-hover/screen:opacity-100 group-focus-visible/screen:translate-y-0 group-focus-visible/screen:opacity-100">
+						<Maximize2 className="size-4" />
+						Voir le projet
+					</span>
+				</span>
+			</button>
+			<div
+				aria-hidden="true"
+				className="relative -mx-[6%] h-4 rounded-b-2xl bg-[linear-gradient(#c9d3de,#93a3b5)] shadow-xl dark:bg-[linear-gradient(#3a4c60,#1c2a3a)]"
+			>
 				<div className="absolute top-0 left-1/2 h-1.5 w-1/6 -translate-x-1/2 rounded-b-lg bg-[#253c59]/25" />
 			</div>
 		</div>
@@ -86,7 +121,9 @@ function ProjectButtons({
 	onDetails: () => void;
 }) {
 	return (
-		<div className="flex flex-wrap gap-3">
+		// Mobile : masqués, « Voir le projet » est sur l'image et le lien du
+		// site est dans la popup
+		<div className="flex flex-wrap gap-3 max-md:hidden">
 			<button
 				type="button"
 				onClick={onDetails}
@@ -125,6 +162,32 @@ export function ProjectsStory() {
 	// téléchargement de toutes les captures au chargement de l'accueil.
 	const [mounted, setMounted] = useState(() => new Set([0, 1]));
 
+	// Mobile : chaque projet colle en haut de l'écran pendant que le suivant
+	// glisse par-dessus. Un projet plus haut que l'écran colle seulement une
+	// fois son bas visible (top négatif), pour qu'aucun bouton ne reste caché.
+	useEffect(() => {
+		const mobile = window.matchMedia("(max-width: 767px)");
+		const place = () => {
+			items.current.forEach((el, index) => {
+				if (!el) return;
+				const top = STACK_TOP + index * STACK_PEEK;
+				el.style.top = mobile.matches
+					? `${Math.min(top, window.innerHeight - el.offsetHeight - 16)}px`
+					: "";
+			});
+		};
+		place();
+		const observer = new ResizeObserver(place);
+		for (const el of items.current) if (el) observer.observe(el);
+		window.addEventListener("resize", place);
+		mobile.addEventListener("change", place);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener("resize", place);
+			mobile.removeEventListener("change", place);
+		};
+	}, []);
+
 	useEffect(() => {
 		setMounted((prev) => {
 			const next = Math.min(current + 1, WORKS.length - 1);
@@ -157,6 +220,8 @@ export function ProjectsStory() {
 							}}
 							className={cn(
 								"flex flex-col justify-center gap-4 py-10 transition-opacity duration-500 md:min-h-[85svh] md:py-0",
+								// Mobile : feuillets empilés (top calculé, voir l'effet plus haut)
+								"max-md:sticky max-md:-mx-4 max-md:rounded-3xl max-md:bg-[var(--bg-base)] max-md:px-4 max-md:py-8 max-md:not-first:shadow-[0_-18px_36px_-22px_rgba(37,60,89,0.55)] max-md:dark:not-first:shadow-[0_-18px_36px_-18px_rgba(0,0,0,0.6)]",
 								current === index ? "md:opacity-100" : "md:opacity-30",
 							)}
 						>
@@ -179,7 +244,7 @@ export function ProjectsStory() {
 								{work.description}
 							</p>
 							{work.details.stack && (
-								<ul className="flex flex-wrap gap-2">
+								<ul className="hidden flex-wrap gap-2 md:flex">
 									{work.details.stack.map((tech) => (
 										<li
 											key={tech}
@@ -190,18 +255,30 @@ export function ProjectsStory() {
 									))}
 								</ul>
 							)}
-							{/* Mobile : pas d'épinglage, une image par projet */}
-							<img
-								src={work.src}
-								srcSet={work.srcSet}
-								sizes="100vw"
-								alt={`Aperçu du projet ${work.label}`}
-								loading="lazy"
-								decoding="async"
-								width={640}
-								height={360}
-								className="aspect-video w-full rounded-xl border border-[#d2c4a4] object-cover md:hidden dark:border-[#253c59]"
-							/>
+							{/* Mobile : image par projet, qui ouvre la popup ; le bouton
+							    « Voir le projet » est posé dessus */}
+							<button
+								type="button"
+								onClick={() => openDetails(work)}
+								className="relative block cursor-pointer overflow-hidden rounded-xl border border-[#d2c4a4] md:hidden dark:border-[#253c59]"
+							>
+								<img
+									src={work.src}
+									srcSet={work.srcSet}
+									sizes="100vw"
+									alt=""
+									loading="lazy"
+									decoding="async"
+									width={640}
+									height={360}
+									className="aspect-video w-full object-cover"
+								/>
+								<span className="absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-[#253c59] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#253c59]/30 dark:bg-white dark:text-[#253c59]">
+									<Maximize2 aria-hidden="true" className="size-4" />
+									Voir le projet
+									<span className="sr-only"> {work.label}</span>
+								</span>
+							</button>
 							<ProjectButtons work={work} onDetails={() => openDetails(work)} />
 						</li>
 					))}
@@ -211,7 +288,11 @@ export function ProjectsStory() {
 			<div className="hidden md:block">
 				<div className="sticky top-0 flex h-svh flex-col items-center justify-center gap-8">
 					<div ref={parallax} className="w-full">
-						<Laptop active={current} mounted={mounted} />
+						<Laptop
+							active={current}
+							mounted={mounted}
+							onOpen={() => openDetails(WORKS[current])}
+						/>
 					</div>
 					{/* Barre du carrousel, alignée sur l'écran : points et compteur à
 					    gauche, lien vers toutes les réalisations à droite */}

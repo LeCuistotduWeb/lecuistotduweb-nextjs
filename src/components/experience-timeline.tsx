@@ -175,15 +175,15 @@ function StepCard({
 			as="article"
 			variant="rise"
 			className={cn(
-				"flex flex-col rounded-2xl border border-l-[6px] border-[#253c59]/8 p-5 transition-shadow duration-500 md:p-6 dark:border-[#f7ebd3]/8",
+				"flex flex-col rounded-2xl border border-[#253c59]/8 max-md:border-t-[6px] md:border-l-[6px] p-5 transition-shadow duration-500 md:p-6 dark:border-[#f7ebd3]/8",
 				open && lines.length > 0
 					? "shadow-[0_18px_40px_-18px_rgba(37,60,89,0.5)]"
 					: "shadow-[0_10px_30px_-18px_rgba(37,60,89,0.35)]",
 				"ring-[#f2b45a]/70",
 				current && "ring-2",
 				formation
-					? "border-l-[#e4b962] bg-[#fffaf0] dark:border-l-[#e4b962] dark:bg-[#21395a]"
-					: "border-l-[#f2b45a] bg-white dark:border-l-[#f2b45a] dark:bg-[#253c59]",
+					? "bg-[#fffaf0] max-md:border-t-[#e4b962] md:border-l-[#e4b962] dark:bg-[#21395a] dark:max-md:border-t-[#e4b962] dark:md:border-l-[#e4b962]"
+					: "bg-white max-md:border-t-[#f2b45a] md:border-l-[#f2b45a] dark:bg-[#253c59] dark:max-md:border-t-[#f2b45a] dark:md:border-l-[#f2b45a]",
 			)}
 		>
 			<CardHeader
