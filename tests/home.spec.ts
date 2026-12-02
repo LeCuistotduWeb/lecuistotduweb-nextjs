@@ -141,7 +141,7 @@ test("projects story follows the scroll and opens details", async ({
 		.evaluate((el) => el.scrollIntoView({ block: "center" }));
 	await expect(counter).toHaveText("02 / 03 · Infogreffe");
 
-	await story.getByRole("button", { name: "Voir le projet Infogreffe" }).click();
+	await story.getByLabel("Voir le projet Infogreffe").click();
 	const dialog = page.getByRole("dialog");
 	await expect(dialog.getByRole("heading", { name: "Infogreffe" })).toBeVisible();
 	await page.keyboard.press("Escape");

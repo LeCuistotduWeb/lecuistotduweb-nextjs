@@ -11,6 +11,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { AiAgentNote } from "#/components/ai-agent-note";
 import { AnimatedBackground } from "#/components/animated-background";
 import { CookieBanner } from "#/components/cookie-banner";
+import { CursorFollower } from "#/components/cursor-follower";
 import { Button } from "#/components/ui/button";
 import { consentScript } from "#/lib/consent";
 import appCss from "../styles.css?url";
@@ -132,6 +133,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				{children}
 				<AiAgentNote />
 				<CookieBanner />
+				<CursorFollower />
 				<TanStackDevtools
 					config={{
 						position: "bottom-left",

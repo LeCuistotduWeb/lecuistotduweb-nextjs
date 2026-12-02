@@ -378,10 +378,15 @@ a {
   opacity: 0;
 }
 .reveal-ready [data-reveal="rise"]:not([data-revealed]) {
-  transform: translateY(56px) scale(0.98);
+  transform: translateY(40px) scale(0.98);
 }
 .reveal-ready [data-reveal="scale"]:not([data-revealed]) {
   transform: scale(0.9);
+}
+/* Imbriqué dans un bloc qui monte déjà (puces d'une carte) : mouvement
+   léger, pour ne pas cumuler deux grandes montées. */
+.reveal-ready [data-reveal] [data-reveal="rise"]:not([data-revealed]) {
+  transform: translateY(16px);
 }
 .reveal-word {
   display: inline-block;
@@ -417,7 +422,7 @@ a {
 @keyframes reveal-instant-rise {
   from {
     opacity: 0;
-    transform: translateY(56px) scale(0.98);
+    transform: translateY(40px) scale(0.98);
   }
 }
 @keyframes reveal-instant-word {
@@ -861,5 +866,72 @@ html::after {
   from {
     opacity: 0;
     translate: 0 12px;
+  }
+}
+
+/* Disque qui suit la souris (CursorFollower) : le conteneur est déplacé en JS
+   via `translate`, le disque gère taille, survol et clic */
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cursor-follower[data-visible] {
+  opacity: 1;
+}
+.cursor-follower__disc,
+.cursor-follower__ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border-radius: 9999px;
+}
+.cursor-follower__disc {
+  border: 1.5px solid var(--brand);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+  transition:
+    scale 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.cursor-follower[data-hover] .cursor-follower__disc {
+  scale: 1.6;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+}
+.cursor-follower[data-pressed] .cursor-follower__disc {
+  scale: 0.7;
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
+  transition-duration: 0.12s;
+}
+.cursor-follower[data-hover][data-pressed] .cursor-follower__disc {
+  scale: 1.25;
+}
+.cursor-follower__ripple {
+  border: 1.5px solid var(--brand);
+  opacity: 0;
+}
+.cursor-follower[data-ripple] .cursor-follower__ripple {
+  animation: cursor-ripple 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cursor-ripple {
+  from {
+    opacity: 0.7;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+@media print {
+  .cursor-follower {
+    display: none;
   }
 }

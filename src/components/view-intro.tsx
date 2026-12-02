@@ -1,8 +1,4 @@
-import {
-	Reveal,
-	RevealWords,
-	useParallax,
-} from "#/lib/scroll-animations/react";
+import { Reveal, RevealWords } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 import {
 	getView,
@@ -12,7 +8,7 @@ import {
 } from "#/lib/views";
 
 // En-tête de chapitre : libellé, accroche (mots révélés un à un) et contexte,
-// qui flotte légèrement au scroll.
+// révélés ensemble en cascade dès que l'en-tête entre à l'écran.
 export function ViewIntro({
 	view,
 	className,
@@ -21,10 +17,12 @@ export function ViewIntro({
 	className?: string;
 }) {
 	const { headline, text } = PARCOURS_CONTENT[view];
-	const parallax = useParallax<HTMLDivElement>(0.08);
 
 	return (
-		<div ref={parallax} className={cn("flex flex-col gap-3 px-1", className)}>
+		<div
+			data-reveal-group=""
+			className={cn("flex flex-col gap-3 px-1", className)}
+		>
 			<Reveal
 				as="p"
 				variant="fade"

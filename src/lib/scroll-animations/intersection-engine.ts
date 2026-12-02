@@ -13,41 +13,127 @@ function prefersReducedMotion() {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+// Règles de déclenchement :
+// - un élément révélé part quand il entre à l'écran ;
+// - imbriqué dans un autre élément révélé (puces d'une carte), il attend en
+//   plus que son parent soit parti ;
+// - dans un groupe (`data-reveal-group`, en-tête court : sur-titre, titre,
+//   trait, chapô), tous partent ensemble, en cascade, dès que le groupe entre.
+// Les délais sont relatifs au lot qui part ensemble : seul, un élément part
+// tout de suite (carte empilée en mobile) ; à plusieurs (cartes côte à côte,
+// puces visibles d'un coup), ils gardent leur cascade.
+const PARENT = "[data-reveal], [data-reveal-group]";
+
+type Item = { delay: number; parent: HTMLElement | null };
+
 export function createIntersectionEngine(): ScrollAnimationEngine {
 	let started = false;
 	let observer: IntersectionObserver | null = null;
-	// Éléments déjà dans le viewport avant start() : révélés au démarrage
-	const waiting = new Set<HTMLElement>();
+	const items = new Map<HTMLElement, Item>();
+	// Parent (élément révélé ou groupe) → éléments qui en dépendent
+	const children = new Map<HTMLElement, Set<HTMLElement>>();
+	const visible = new Set<HTMLElement>();
+	// Éléments et groupes déjà partis → délai effectif appliqué
+	const fired = new Map<HTMLElement, number>();
 
-	const parallaxItems = new Map<HTMLElement, ParallaxOptions>();
-	const progressItems = new Map<HTMLElement, ProgressOptions["mode"]>();
-	let frame = 0;
+	const isGroup = (element: HTMLElement) => !items.has(element);
+	const delayOf = (element: HTMLElement) => items.get(element)?.delay ?? 0;
 
-	function show(element: HTMLElement) {
-		element.dataset.revealed = "";
+	function ready(element: HTMLElement) {
+		if (fired.has(element) || !visible.has(element)) return false;
+		const parent = items.get(element)?.parent;
+		return !parent || fired.has(parent);
+	}
+
+	function fireOne(element: HTMLElement, delay: number) {
+		if (fired.has(element)) return;
+		const offset = Math.max(0, delay);
+		fired.set(element, offset);
 		observer?.unobserve(element);
-		waiting.delete(element);
+		if (!isGroup(element)) {
+			element.style.setProperty("--reveal-delay", `${offset}ms`);
+			element.dataset.revealed = "";
+		}
+		const group = isGroup(element);
+		for (const child of children.get(element) ?? []) {
+			// Groupe : tout part. Parent révélé : seulement ce qui est à l'écran,
+			// le reste partira en entrant.
+			if (group || visible.has(child)) {
+				fireOne(child, offset + delayOf(child) - delayOf(element));
+			}
+		}
+	}
+
+	function fireBatch(candidates: Iterable<HTMLElement>) {
+		const batch = [...candidates].filter(ready);
+		if (!batch.length) return;
+		const base = Math.min(...batch.map(delayOf));
+		for (const element of batch) fireOne(element, delayOf(element) - base);
 	}
 
 	function getObserver() {
 		observer ??= new IntersectionObserver(
 			(entries) => {
+				const entered: HTMLElement[] = [];
 				for (const entry of entries) {
 					const element = entry.target as HTMLElement;
-					if (!entry.isIntersecting) {
-						waiting.delete(element);
-					} else if (started) {
-						show(element);
-					} else {
-						waiting.add(element);
-					}
+					if (entry.isIntersecting) {
+						visible.add(element);
+						entered.push(element);
+					} else visible.delete(element);
 				}
+				if (started) fireBatch(entered);
 			},
 			// Déclenche un peu avant que l'élément soit vraiment visible
-			{ rootMargin: "0px 0px -12% 0px", threshold: 0.01 },
+			{ rootMargin: "0px 0px -8% 0px", threshold: 0 },
 		);
 		return observer;
 	}
+
+	function attach(element: HTMLElement) {
+		const item = items.get(element);
+		if (!item || !element.isConnected) return;
+		const parent = element.parentElement?.closest<HTMLElement>(PARENT) ?? null;
+		item.parent = parent;
+		if (parent) {
+			let set = children.get(parent);
+			if (!set) {
+				set = new Set();
+				children.set(parent, set);
+				// Un groupe n'est pas un élément révélé : on l'observe ici
+				if (!items.has(parent)) getObserver().observe(parent);
+			}
+			set.add(element);
+			if (fired.has(parent) && isGroup(parent)) {
+				fireOne(element, delayOf(element));
+				return;
+			}
+		}
+		getObserver().observe(element);
+	}
+
+	function detach(element: HTMLElement) {
+		const item = items.get(element);
+		items.delete(element);
+		visible.delete(element);
+		fired.delete(element);
+		observer?.unobserve(element);
+		const parent = item?.parent;
+		const set = parent ? children.get(parent) : undefined;
+		set?.delete(element);
+		if (parent && set?.size === 0) {
+			children.delete(parent);
+			if (!items.has(parent)) {
+				observer?.unobserve(parent);
+				visible.delete(parent);
+				fired.delete(parent);
+			}
+		}
+	}
+
+	const parallaxItems = new Map<HTMLElement, ParallaxOptions>();
+	const progressItems = new Map<HTMLElement, ProgressOptions["mode"]>();
+	let frame = 0;
 
 	function listen() {
 		if (parallaxItems.size + progressItems.size > 0) return;
@@ -99,11 +185,11 @@ export function createIntersectionEngine(): ScrollAnimationEngine {
 				element.dataset.revealed = "";
 				return () => {};
 			}
-			getObserver().observe(element);
-			return () => {
-				observer?.unobserve(element);
-				waiting.delete(element);
-			};
+			items.set(element, { delay, parent: null });
+			// Les refs React s'attachent des enfants vers les parents : on attend
+			// la fin du commit pour que le parent porte déjà data-reveal.
+			queueMicrotask(() => attach(element));
+			return () => detach(element);
 		},
 
 		parallax(element, options) {
@@ -141,7 +227,7 @@ export function createIntersectionEngine(): ScrollAnimationEngine {
 		start() {
 			if (started) return;
 			started = true;
-			for (const element of waiting) show(element);
+			fireBatch(visible);
 		},
 	};
 }
