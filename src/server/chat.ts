@@ -2,7 +2,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { createAIProvider } from "#/lib/ai";
 import { buildSystemPrompt } from "#/lib/ai/prompt";
-import type { AIMessage } from "#/lib/ai/types";
+import {
+	type AIErrorReason,
+	type AIMessage,
+	AIProviderError,
+} from "#/lib/ai/types";
 
 const chatInputSchema = z.object({
 	messages: z
@@ -27,11 +31,28 @@ function trimHistory(messages: AIMessage[]): AIMessage[] {
 	return firstUserIndex > 0 ? recent.slice(firstUserIndex) : recent;
 }
 
+export type ChatResult =
+	| { ok: true; reply: string }
+	| { ok: false; reason: AIErrorReason };
+
+// Les erreurs ne sont pas levées vers le client : le détail (statut, corps de
+// la réponse) reste dans les logs serveur, le visiteur ne reçoit qu'un motif.
 export const chatFn = createServerFn({ method: "POST" })
 	.validator((data: unknown) => chatInputSchema.parse(data))
-	.handler(async ({ data }) => {
-		const provider = createAIProvider();
-		const systemPrompt = buildSystemPrompt();
-		const reply = await provider.chat(trimHistory(data.messages), systemPrompt);
-		return { reply };
+	.handler(async ({ data }): Promise<ChatResult> => {
+		try {
+			const provider = createAIProvider();
+			const systemPrompt = buildSystemPrompt();
+			const reply = await provider.chat(
+				trimHistory(data.messages),
+				systemPrompt,
+			);
+			return { ok: true, reply };
+		} catch (error) {
+			console.error("[chat]", error);
+			return {
+				ok: false,
+				reason: error instanceof AIProviderError ? error.reason : "unavailable",
+			};
+		}
 	});

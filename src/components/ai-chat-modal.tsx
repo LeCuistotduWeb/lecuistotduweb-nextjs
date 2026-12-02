@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, Trash2, X } from "lucide-react";
+import { ArrowUp, RotateCcw, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -10,7 +10,8 @@ import {
 	DialogDescription,
 	DialogTitle,
 } from "#/components/ui/dialog";
-import type { AIMessage } from "#/lib/ai/types";
+import { siteConfig } from "#/config";
+import type { AIErrorReason, AIMessage } from "#/lib/ai/types";
 import { trackEvent } from "#/lib/analytics";
 import { cn } from "#/lib/utils";
 import { chatFn } from "#/server/chat";
@@ -34,7 +35,10 @@ function loadHistory(): AIMessage[] {
 	if (typeof window === "undefined") return [];
 	try {
 		const stored = localStorage.getItem(STORAGE_KEY);
-		return stored ? (JSON.parse(stored) as AIMessage[]) : [];
+		const history = stored ? (JSON.parse(stored) as AIMessage[]) : [];
+		// Une question restée sans réponse (échec de l'appel) n'est pas reprise
+		while (history.at(-1)?.role === "user") history.pop();
+		return history;
 	} catch {
 		return [];
 	}
@@ -54,6 +58,57 @@ function TypingDots() {
 					style={{ animationDelay: `${delay}ms` }}
 				/>
 			))}
+		</div>
+	);
+}
+
+const ERROR_MESSAGES: Record<AIErrorReason, string> = {
+	quota:
+		"Coup de feu en cuisine : trop de demandes en ce moment. Réessayez dans une minute.",
+	unavailable:
+		"Je ne peux pas répondre pour le moment, le service est momentanément indisponible.",
+};
+
+// Affichée à la place d'une réponse, sans être enregistrée dans l'historique
+// ni renvoyée au modèle
+function ErrorBubble({
+	reason,
+	onRetry,
+}: {
+	reason: AIErrorReason;
+	onRetry: () => void;
+}) {
+	const linkClass =
+		"font-semibold text-[#8c5a12] underline underline-offset-2 hover:no-underline dark:text-[#f2b45a]";
+	return (
+		<div className="flex justify-start" role="alert">
+			<div className="flex max-w-[85%] flex-col gap-2 rounded-2xl rounded-bl-md border border-dashed border-[#e3a13f]/70 bg-[#fdf8ee] px-4 py-2.5 text-sm leading-relaxed text-[#253c59] dark:border-[#f2b45a]/50 dark:bg-[#1c2a3a] dark:text-white">
+				<p>{ERROR_MESSAGES[reason]}</p>
+				<p className="text-[#4a6a8a] dark:text-[#a1adbc]">
+					Vous pouvez aussi m'écrire directement par{" "}
+					<a href={`mailto:${siteConfig.email}`} className={linkClass}>
+						email
+					</a>{" "}
+					ou sur{" "}
+					<a
+						href={siteConfig.social.linkedin}
+						target="_blank"
+						rel="noopener noreferrer"
+						className={linkClass}
+					>
+						LinkedIn
+					</a>
+					.
+				</p>
+				<button
+					type="button"
+					onClick={onRetry}
+					className="flex w-fit cursor-pointer items-center gap-1.5 rounded-full border border-[#d2c4a4] px-3 py-1 text-xs font-semibold transition-colors hover:border-[#e3a13f]/60 hover:text-[#8c5a12] dark:border-[#253c59] dark:hover:border-[#f2b45a]/60 dark:hover:text-[#f2b45a]"
+				>
+					<RotateCcw className="size-3.5" />
+					Réessayer
+				</button>
+			</div>
 		</div>
 	);
 }
@@ -108,6 +163,7 @@ export function AiChatModal({
 	const [messages, setMessages] = useState<AIMessage[]>(() => loadHistory());
 	const [input, setInput] = useState("");
 	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<AIErrorReason | null>(null);
 	const bottomRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLTextAreaElement>(null);
 	const sentInitialRef = useRef(false);
@@ -123,7 +179,7 @@ export function AiChatModal({
 	// biome-ignore lint/correctness/useExhaustiveDependencies: scroll on messages/loading change is intentional
 	useEffect(() => {
 		bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-	}, [messages, loading]);
+	}, [messages, loading, error]);
 
 	// Focus input when modal opens
 	useEffect(() => {
@@ -132,35 +188,41 @@ export function AiChatModal({
 		}
 	}, [open]);
 
+	// Demande une réponse pour un historique qui se termine par une question
+	const requestReply = useCallback(async (history: AIMessage[]) => {
+		setError(null);
+		setLoading(true);
+		try {
+			const result = await chatFn({ data: { messages: history } });
+			if (result.ok) {
+				setMessages([...history, { role: "assistant", content: result.reply }]);
+				trackEvent("ai_chat_message_sent", {
+					message: history.at(-1)?.content ?? "",
+				});
+			} else {
+				setError(result.reason);
+				trackEvent("ai_chat_error", { reason: result.reason });
+			}
+		} catch {
+			// Le serveur lui-même est injoignable (réseau du visiteur, déploiement…)
+			setError("unavailable");
+			trackEvent("ai_chat_error", { reason: "network" });
+		} finally {
+			setLoading(false);
+		}
+	}, []);
+
 	const sendMessage = useCallback(
-		async (text: string, currentMessages: AIMessage[]) => {
-			const userMsg: AIMessage = { role: "user", content: text.trim() };
-			const next = [...currentMessages, userMsg];
+		(text: string, currentMessages: AIMessage[]) => {
+			const next: AIMessage[] = [
+				...currentMessages,
+				{ role: "user", content: text.trim() },
+			];
 			setMessages(next);
 			setInput("");
-			setLoading(true);
-			try {
-				const { reply } = await chatFn({ data: { messages: next } });
-				setMessages([...next, { role: "assistant", content: reply }]);
-				trackEvent("ai_chat_message_sent", {
-					message: text.trim(),
-				});
-			} catch (_error) {
-				// const errMsg = error instanceof Error ? error.message : "Unknown error";
-				// console.error("Error sending message:", errMsg);
-				setMessages([
-					...next,
-					{
-						role: "assistant",
-						// intemporement indisponible, mais on peut
-						content: `Snif snif... Je ne suis pas disponible pour le moment. Réessayez plus tard !`,
-					},
-				]);
-			} finally {
-				setLoading(false);
-			}
+			requestReply(next);
 		},
-		[],
+		[requestReply],
 	);
 
 	// Auto-send initial message (from chip click)
@@ -188,6 +250,7 @@ export function AiChatModal({
 
 	function handleClear() {
 		setMessages([]);
+		setError(null);
 		localStorage.removeItem(STORAGE_KEY);
 		trackEvent("ai_chat_history_cleared");
 	}
@@ -269,6 +332,12 @@ export function AiChatModal({
 						// biome-ignore lint/suspicious/noArrayIndexKey: messages have no stable id
 						<MessageBubble key={`${msg.role}-${i}`} message={msg} />
 					))}
+					{error && !loading && (
+						<ErrorBubble
+							reason={error}
+							onRetry={() => requestReply(messages)}
+						/>
+					)}
 					{loading && (
 						<div className="flex justify-start">
 							<div className="rounded-2xl rounded-bl-md border border-[#d2c4a4] bg-[#fdf8ee] dark:border-[#253c59] dark:bg-[#1c2a3a]">
