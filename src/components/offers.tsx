@@ -316,18 +316,18 @@ export function ProcessCard({ className }: { className?: string }) {
 						target="_blank"
 						rel="noopener noreferrer"
 						onClick={(event) => openBooking(event, "process")}
-						className="group/link inline-flex items-center gap-2 rounded-full bg-[#253c59] px-5 py-2.5 font-semibold transition-colors hover:bg-[#1c2d44] dark:bg-white dark:hover:bg-[#e8eef5]"
+						className="group/link inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#253c59] px-3 py-2.5 text-sm font-semibold transition-colors min-[360px]:gap-2 min-[360px]:px-4 min-[360px]:text-base sm:px-5 hover:bg-[#1c2d44] dark:bg-white dark:hover:bg-[#e8eef5]"
 					>
 						<CalendarDays
 							aria-hidden="true"
-							className="size-4 text-white dark:text-[#253c59]"
+							className="size-4 shrink-0 text-white dark:text-[#253c59]"
 						/>
 						<span className="text-white dark:text-[#253c59]">
-							Réserver l'appel découverte
+							Réserver un rendez-vous
 						</span>
 						<ArrowRight
 							aria-hidden="true"
-							className="size-4 text-white transition-transform group-hover/link:translate-x-0.5 dark:text-[#253c59]"
+							className="size-4 shrink-0 text-white transition-transform group-hover/link:translate-x-0.5 dark:text-[#253c59]"
 						/>
 					</a>
 				)}
