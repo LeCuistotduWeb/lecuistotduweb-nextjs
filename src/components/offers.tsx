@@ -351,23 +351,48 @@ function ZoneLink({ link, text }: { link: ServiceLink; text?: string }) {
 }
 
 /**
- * Sites par métier (cartes cliquables vers les pages métier) et zones
- * d'intervention (liens vers les pages locales).
+ * Sites par métier (liste de liens vers les pages métier) et zones
+ * d'intervention (liens vers les pages locales). Volontairement sans carte :
+ * un bandeau ouvert sur le fond crème casse la suite de cartes de l'offre.
  */
 export function ServicesCard({ className }: { className?: string }) {
 	const [vernon, evreux, eure] = ZONE_LINKS;
 	return (
-		<BentoCard className={cn("flex flex-col gap-8 p-6 md:p-10", className)}>
-			<div className="flex flex-col gap-2">
-				<h3 className="display-title text-2xl md:text-3xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
-					Un site pensé pour votre métier
-				</h3>
-				<span
-					aria-hidden="true"
-					className="h-1 w-12 rounded-full bg-[#f2b45a]"
-				/>
+		<section
+			aria-labelledby="offer-metiers"
+			className={cn(
+				"grid grid-cols-1 gap-8 py-12 md:grid-cols-12 md:gap-10 md:py-20",
+				className,
+			)}
+		>
+			<div className="flex flex-col gap-6 md:col-span-5 md:pr-6">
+				<div className="flex flex-col gap-3">
+					<h3
+						id="offer-metiers"
+						className="display-title max-w-sm text-3xl md:text-[2.75rem] font-bold leading-[1.05] text-[#253c59] dark:text-[#f7ebd3]"
+					>
+						Un site pensé pour votre métier
+					</h3>
+					<span
+						aria-hidden="true"
+						className="h-1 w-12 rounded-full bg-[#f2b45a]"
+					/>
+				</div>
+				<p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-[#253c59]/80 md:text-base dark:text-[#f7ebd3]/80">
+					<MapPin
+						aria-hidden="true"
+						className="mt-0.5 size-4 shrink-0 text-[#c98a2e] md:mt-1 dark:text-[#f2b45a]"
+					/>
+					<span>
+						Rencontrons-nous à <ZoneLink link={vernon} /> ou à Paris, ou
+						échangeons en visioconférence, que vous soyez à{" "}
+						<ZoneLink link={evreux} />, dans{" "}
+						<ZoneLink link={eure} text="le reste de l'Eure" /> ou ailleurs en
+						France.
+					</span>
+				</p>
 			</div>
-			<ul className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-5">
+			<ul className="flex flex-col border-b border-[#253c59]/15 md:col-span-7 dark:border-[#f7ebd3]/15">
 				{METIER_LINKS.map((link, index) => {
 					const Icon = link.icon;
 					return (
@@ -377,46 +402,30 @@ export function ServicesCard({ className }: { className?: string }) {
 								onClick={() =>
 									trackEvent("click_home_service", { to: link.to })
 								}
-								className="group/tile flex h-full flex-col gap-4 rounded-2xl border border-[#253c59]/12 p-5 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[#f2b45a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:border-[#f7ebd3]/12 dark:hover:border-[#f2b45a] dark:focus-visible:outline-[#f7ebd3]"
+								className="group/row grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t border-[#253c59]/15 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#253c59] sm:gap-6 md:py-7 dark:border-[#f7ebd3]/15 dark:focus-visible:outline-[#f7ebd3]"
 							>
-								<IconDot className="transition-transform duration-300 group-hover/tile:-rotate-6 group-hover/tile:scale-110">
+								<IconDot className="transition-transform duration-300 group-hover/row:-rotate-6 group-hover/row:scale-110 sm:size-12 sm:[&_svg]:size-6">
 									<Icon />
 								</IconDot>
-								<span className="flex flex-col gap-1.5">
-									<span className="display-title text-lg md:text-xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
+								<span className="flex flex-col gap-1 transition-transform duration-300 group-hover/row:translate-x-1">
+									<span className="display-title text-xl md:text-2xl font-bold text-[#253c59] transition-colors group-hover/row:text-[#8c5a12] dark:text-[#f7ebd3] dark:group-hover/row:text-[#f2b45a]">
 										{link.label}
 									</span>
-									<span className="text-sm font-medium leading-relaxed text-[#253c59]/75 dark:text-[#f7ebd3]/75">
+									<span className="text-sm font-medium leading-relaxed text-[#253c59]/75 md:text-base dark:text-[#f7ebd3]/75">
 										{link.text}
 									</span>
 								</span>
-								<span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold">
-									<span className="text-[#8c5a12] dark:text-[#f2b45a]">
-										En savoir plus
-									</span>
-									<ArrowRight
-										aria-hidden="true"
-										className="size-4 text-[#8c5a12] transition-transform group-hover/tile:translate-x-0.5 dark:text-[#f2b45a]"
-									/>
+								<span
+									aria-hidden="true"
+									className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#253c59]/20 transition-colors duration-300 group-hover/row:border-[#253c59] group-hover/row:bg-[#253c59] md:size-11 dark:border-[#f7ebd3]/25 dark:group-hover/row:border-[#f2b45a] dark:group-hover/row:bg-[#f2b45a]"
+								>
+									<ArrowRight className="size-4 -rotate-45 text-[#253c59] transition-[rotate,color] duration-300 group-hover/row:rotate-0 group-hover/row:text-[#f2b45a] dark:text-[#f7ebd3] dark:group-hover/row:text-[#1b314a]" />
 								</span>
 							</Link>
 						</Reveal>
 					);
 				})}
 			</ul>
-			<p className="flex items-start gap-2 border-t border-[#d2c4a4] pt-6 text-sm font-medium leading-relaxed text-[#253c59]/80 md:text-base dark:border-[#f7ebd3]/12 dark:text-[#f7ebd3]/80">
-				<MapPin
-					aria-hidden="true"
-					className="mt-0.5 size-4 shrink-0 text-[#c98a2e] md:mt-1 dark:text-[#f2b45a]"
-				/>
-				<span>
-					Rencontrons-nous à <ZoneLink link={vernon} /> ou à Paris, ou
-					échangeons en visioconférence, que vous soyez à{" "}
-					<ZoneLink link={evreux} />, dans{" "}
-					<ZoneLink link={eure} text="le reste de l'Eure" /> ou ailleurs en
-					France.
-				</span>
-			</p>
-		</BentoCard>
+		</section>
 	);
 }
