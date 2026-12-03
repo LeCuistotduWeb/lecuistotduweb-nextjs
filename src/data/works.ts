@@ -74,7 +74,7 @@ export const WORKS: Work[] = [
 		kind: "entreprise",
 		featured: 2,
 		description:
-			"Refonte complète du site Infogreffe, optimisation des performances et du référencement, et création d'editeur de pages personnalisées pour les équipes éditoriales.",
+			"Refonte complète du site Infogreffe, optimisation des performances et du référencement, et création d'un éditeur de pages personnalisées pour les équipes éditoriales.",
 		src: "/works/miniature-site-web-portfolio-infogreffe-1280.webp",
 		srcSet:
 			"/works/miniature-site-web-portfolio-infogreffe-640.webp 640w, /works/miniature-site-web-portfolio-infogreffe-1280.webp 1280w",
@@ -147,7 +147,7 @@ export const WORKS: Work[] = [
 			"/works/miniature-site-web-640.webp 640w, /works/miniature-site-web-1280.webp 1280w",
 		details: {
 			context:
-				"Développeur web pendant trois ans chez Blissim (ex Birchbox France), leader français de la box beauté par abonnement : évolution du site e-commerce et des outils internes.",
+				"Développeur web pendant trois ans chez Blissim (ex-Birchbox France), leader français de la box beauté par abonnement : évolution du site e-commerce et des outils internes.",
 			period: "2019 — 2022",
 			contributions: [
 				"Migration du site e-commerce vers une Progressive Web App en React / Next.js",
@@ -193,7 +193,7 @@ export const WORKS: Work[] = [
 			context:
 				"Projet personnel devenu produit : un SaaS par abonnement qui réunit en un seul outil toute l'activité des vendeurs à domicile indépendants (VDI).",
 			contributions: [
-				"Conception, développement et mise en production de A à Z, conçus avec une vendeuse en activité",
+				"Conception, développement et mise en production de A à Z, avec une vendeuse en activité",
 				"Tableau de bord de l'activité : chiffre d'affaires, panier moyen, commandes à encaisser ou à livrer, clients à relancer",
 				"Gestion des clients, des produits (import CSV), du stock et des commandes",
 				"Mode réunion : chaque invitée commande depuis son téléphone et la vendeuse voit les commandes arriver en direct",

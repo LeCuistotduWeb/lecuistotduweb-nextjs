@@ -10,7 +10,7 @@ export const PROJECTS: Project[] = [
 			"Outil SaaS simple et intuitif pour centraliser la gestion des clients, des commandes, des produits et des réunions.",
 	},
 	{
-		name: "La classe de Fleur",
+		name: "La Classe de Fleur",
 		description:
 			"Projet pédagogique (site web + chaîne YouTube laclassedefleur) réalisé avec sa conjointe, professeure de français : vidéos courtes pour apprendre le français, méthodologie, et vente d'e-books.",
 	},

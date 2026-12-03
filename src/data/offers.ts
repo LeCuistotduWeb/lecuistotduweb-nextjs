@@ -18,7 +18,7 @@ export const FEATURED_OFFER: Offer = {
 		"Mise en ligne et prise en main incluses",
 		"Un devis clair et détaillé, sans surprise",
 	],
-	references: "Le Poudrier de Fleur · La classe de Fleur · Mon VDI Assistant",
+	references: "Le Poudrier de Fleur · La Classe de Fleur · Mon VDI Assistant",
 	pricingHash: "creation",
 };
 

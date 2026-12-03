@@ -26,7 +26,7 @@ export const EXPERIENCES: Experience[] = [
 		period: "2024 — 2025",
 		description: [
 			"Conception et mise en place de l'architecture frontend modulaire et scalable",
-			"Développement d'interfaces utilisateurs modernes et responsives (React/Next.js/TypeScript)",
+			"Développement d'interfaces utilisateur modernes et responsives (React/Next.js/TypeScript)",
 			"Développement de pages CRUD complètes avec formulaires complexes et gestion avancée de la validation (React Hook Form, Zod)",
 			"Optimisation des performances et de l'expérience utilisateur (Core Web Vitals, lazy loading, sémantique HTML, accessibilité)",
 			"Développement et intégration du design system (Storybook)",
@@ -53,7 +53,7 @@ export const EXPERIENCES: Experience[] = [
 	},
 	{
 		title: "Développeur web",
-		company: "Blissim (ex Birchbox France)",
+		company: "Blissim (ex-Birchbox France)",
 		period: "2019 — 2022",
 		description: [
 			"Migration du site e-commerce vers une Progressive Web App en React / Next.js",
@@ -64,7 +64,7 @@ export const EXPERIENCES: Experience[] = [
 		],
 	},
 	{
-		title: "Développeur front-end (Stage)",
+		title: "Développeur front-end (stage)",
 		company: "Nomad Education",
 		period: "2018 — 2019",
 		description: [
