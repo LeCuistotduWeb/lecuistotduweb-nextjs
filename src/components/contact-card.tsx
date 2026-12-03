@@ -32,7 +32,7 @@ export function ContactCard({ className }: { className?: string }) {
 		<BentoCard
 			accent
 			className={cn(
-				"flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between",
+				"flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between p-4 md:*:p-6",
 				className,
 			)}
 		>
