@@ -132,7 +132,7 @@ export const LOCAL_PAGES: LocalPage[] = [
 		heading: "Création de site internet à Vernon",
 		hook: "Votre développeur web, à deux pas.",
 		intro: [
-			"Je m'appelle Gaëtan, je vis et je travaille à Vernon. Je crée des sites internet sur mesure pour les commerçants, restaurateurs, salons et petites entreprises d'ici : Vernon, Saint-Marcel, Saint-Just, Giverny et alentour.",
+			"Je m'appelle Gaëtan, je vis et je travaille à Vernon. Je crée des sites internet sur mesure pour les commerçants, restaurateurs, salons et petites entreprises d'ici : Vernon, Saint-Marcel, Saint-Just, Giverny et alentours.",
 			"Pendant 8 ans, j'ai codé des sites à fort trafic pour Fnac Darty, Infogreffe ou Blissim. Aujourd'hui, je mets cette exigence au service des entreprises de mon territoire : déplacement possible autour de Vernon, ou échange en visio si vous préférez, et toujours le même interlocuteur au bout du fil.",
 		],
 		showcase: "map",
@@ -355,7 +355,7 @@ export const LOCAL_PAGES: LocalPage[] = [
 			{
 				question: "Travaillez-vous aussi pour des entreprises hors de l'Eure ?",
 				answer:
-					"Oui. J'interviens à distance partout en France, et sur site à Paris et Rouen, en ligne directe depuis Vernon, pour des missions de renfort fullstack React / Node.js.",
+					"Oui. J'interviens à distance partout en France, et sur site à Paris et à Rouen, en ligne directe depuis Vernon, pour des missions de renfort fullstack React / Node.js.",
 			},
 			COMMON_FAQ.maintenance,
 		],

@@ -27,7 +27,7 @@ const TEXT = "text-[#4a6a8a] dark:text-[#a1adbc]";
 const LINE = "bg-[#253c59]/10 dark:bg-white/10";
 
 const HEADINGS: Record<ZonePanelId, { eyebrow: string; title: string }> = {
-	map: { eyebrow: "Zone d'intervention", title: "Vernon et alentour" },
+	map: { eyebrow: "Zone d'intervention", title: "Vernon et alentours" },
 	design: { eyebrow: "Sur mesure", title: "Votre site, à votre image" },
 	google: { eyebrow: "Référencement local", title: "Trouvé sur Google" },
 	references: { eyebrow: "Références", title: "Des produits à fort trafic" },

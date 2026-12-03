@@ -41,7 +41,7 @@ const SERVICE_META: Record<
 	},
 	"/creation-site-internet-vernon": {
 		label: "Vernon",
-		text: "Saint-Marcel, Saint-Just, Giverny et alentour.",
+		text: "Saint-Marcel, Saint-Just, Giverny et alentours.",
 		icon: MapPin,
 	},
 	"/creation-site-internet-evreux": {
