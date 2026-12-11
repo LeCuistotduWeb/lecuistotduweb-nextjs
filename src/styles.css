@@ -935,3 +935,15 @@ html::after {
     display: none;
   }
 }
+
+/* Démo Excel → application : barres du graphique qui poussent */
+@keyframes bar-grow {
+  from {
+    scale: 0 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[bar-grow"] {
+    animation: none;
+  }
+}

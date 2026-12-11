@@ -1,4 +1,5 @@
 import { siteConfig } from "#/config";
+import { EXCEL_APP_PATH } from "./excel-app";
 
 export type WorkKind = "entreprise" | "freelance" | "perso";
 
@@ -33,6 +34,8 @@ export type Work = {
 		/** Site en ligne ; le lien n'apparaît que s'il est renseigné. */
 		url?: string;
 	};
+	/** Page service liée au projet (maillage interne), sous la carte et dans la popup. */
+	service?: { to: string; label: string };
 };
 
 /** Réalisations, par ordre d'importance. */
@@ -209,6 +212,10 @@ export const WORKS: Work[] = [
 				"Better Auth",
 			],
 			url: "https://mon-vdi-assistant.fr",
+		},
+		service: {
+			to: EXCEL_APP_PATH,
+			label: "Import CSV : voir le service Excel en application",
 		},
 	},
 	{

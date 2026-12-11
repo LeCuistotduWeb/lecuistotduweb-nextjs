@@ -1,5 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { Briefcase, MapPin, Scissors, UtensilsCrossed } from "lucide-react";
+import {
+	Briefcase,
+	FileSpreadsheet,
+	MapPin,
+	Scissors,
+	UtensilsCrossed,
+} from "lucide-react";
+import { EXCEL_APP } from "#/data/excel-app";
 import { LOCAL_PAGES, type LocalPage } from "#/data/local-pages";
 
 // Liens de navigation du site, en un seul endroit : menu de l'en-tête (et son
@@ -17,7 +24,7 @@ export type ServiceLink = NavLink & {
 	/** Phrase courte sous le libellé (sous-menu, cartes de l'accueil) */
 	text: string;
 	icon: LucideIcon;
-	kind: LocalPage["kind"];
+	kind: LocalPage["kind"] | "app";
 };
 
 const SERVICE_META: Record<
@@ -75,10 +82,20 @@ export const ZONE_LINKS: ServiceLink[] = LOCAL_PAGES.filter(
 	(p) => p.kind === "zone",
 ).map(toServiceLink);
 
-/** Sous-menu « Services » de l'en-tête, en deux groupes */
+/** Page « Transformer un fichier Excel ou CSV en application » */
+export const EXCEL_APP_LINK: ServiceLink = {
+	to: EXCEL_APP.path,
+	label: EXCEL_APP.label,
+	text: EXCEL_APP.navText,
+	icon: FileSpreadsheet,
+	kind: "app",
+};
+
+/** Sous-menu « Services » de l'en-tête : métiers, zones et sur mesure */
 export const SERVICE_GROUPS = [
 	{ id: "metier", label: "Par métier", items: METIER_LINKS },
 	{ id: "zone", label: "Par zone", items: ZONE_LINKS },
+	{ id: "app", label: "Sur mesure", items: [EXCEL_APP_LINK] },
 ] as const;
 
 /** Entrées de premier niveau de l'en-tête, après « Services » */
@@ -101,6 +118,7 @@ export const FOOTER_SITE_LINKS: NavLink[] = [
 	{ to: "/realisations", label: "Réalisations" },
 	OFFERS_LINK,
 	{ to: "/tarifs", label: "Tarifs" },
+	{ to: EXCEL_APP.path, label: EXCEL_APP.label },
 	{ to: "/cv", label: "CV" },
 	CONTACT_LINK,
 ];

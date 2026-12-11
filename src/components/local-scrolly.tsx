@@ -1,4 +1,7 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import type { LocalPage, PhoneScreen, ZonePanelId } from "#/data/local-pages";
+import { trackEvent } from "#/lib/analytics";
 import {
 	RevealWords,
 	useActiveStep,
@@ -82,6 +85,27 @@ export function ScrollyStory({
 							>
 								{step.text}
 							</p>
+							{step.link && (
+								<Link
+									to={step.link.to}
+									onClick={() =>
+										trackEvent("click_related_service", {
+											to: step.link?.to ?? "",
+										})
+									}
+									className="group/link inline-flex w-fit items-center gap-2 text-lg font-semibold"
+								>
+									<span
+										className={`underline decoration-[#f2b45a] decoration-2 underline-offset-4 ${STRONG}`}
+									>
+										{step.link.label}
+									</span>
+									<ArrowRight
+										aria-hidden="true"
+										className="size-4 text-[#c98a2e] transition-transform group-hover/link:translate-x-0.5 dark:text-[#f2b45a]"
+									/>
+								</Link>
+							)}
 							{/* Mobile : pas d'épinglage, le panneau de l'étape (la carte est
 							    déjà affichée dans l'en-tête) */}
 							{mapArea && step.panel && step.panel !== "map" && (

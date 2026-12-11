@@ -18,6 +18,7 @@ import {
 	UtensilsCrossed,
 	Wrench,
 } from "lucide-react";
+import { EXCEL_APP_PATH } from "./excel-app";
 
 // Pages d'atterrissage du référencement local : une page par zone
 // (Vernon, Évreux, Eure) et une page par cible (restaurants, salons, TPE/PME).
@@ -89,6 +90,8 @@ export type LocalPage = {
 		panel?: ZonePanelId;
 		title: string;
 		text: string;
+		/** Lien interne sous le texte (maillage vers une page service) */
+		link?: { to: string; label: string };
 	}[];
 	sections: LocalPageSection[];
 	faq: { question: string; answer: string }[];
@@ -96,6 +99,12 @@ export type LocalPage = {
 	serviceName: string;
 	/** Communes ou territoires mis en avant (JSON-LD areaServed) */
 	area: string[];
+};
+
+/** Lien vers la page « Excel en application » depuis les pages locales */
+const EXCEL_LINK = {
+	to: EXCEL_APP_PATH,
+	label: "Transformer un fichier Excel en application",
 };
 
 const COMMON_FAQ = {
@@ -306,6 +315,7 @@ export const LOCAL_PAGES: LocalPage[] = [
 				panel: "app",
 				title: "Applications web",
 				text: "Prise de commande, suivi des clients, tableaux de bord, ou vos fichiers Excel transformés en application : des outils sur mesure en React et Node.js, pour gagner du temps au quotidien.",
+				link: EXCEL_LINK,
 			},
 			{
 				panel: "references",
@@ -578,6 +588,7 @@ export const LOCAL_PAGES: LocalPage[] = [
 				screen: "dashboard",
 				title: "Outils sur mesure",
 				text: "Prise de commande, gestion de clients, tableaux de bord, ou vos fichiers Excel transformés en application : je développe les outils dont votre métier a besoin, comme Mon VDI Assistant pour les vendeurs à domicile.",
+				link: EXCEL_LINK,
 			},
 		],
 		works: ["Mon VDI Assistant", "Le Poudrier de Fleur", "Blissim"],

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { siteConfig } from "#/config";
+import { EXCEL_APP } from "#/data/excel-app";
 import { LOCAL_PAGES } from "#/data/local-pages";
 
 // Plan du site pour les moteurs de recherche, déclaré dans robots.txt.
@@ -8,6 +9,7 @@ import { LOCAL_PAGES } from "#/data/local-pages";
 const PAGES: { path: string; priority: string }[] = [
 	{ path: "/", priority: "1.0" },
 	...LOCAL_PAGES.map((page) => ({ path: page.path, priority: "0.9" })),
+	{ path: EXCEL_APP.path, priority: "0.9" },
 	{ path: "/a-propos", priority: "0.8" },
 	{ path: "/realisations", priority: "0.8" },
 	{ path: "/tarifs", priority: "0.8" },

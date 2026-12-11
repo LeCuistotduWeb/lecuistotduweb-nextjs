@@ -29,6 +29,7 @@ import { Route as SiteInternetSalonCoiffureEsthetiqueRouteImport } from './route
 import { Route as SiteInternetTpePmeRouteImport } from './routes/site-internet-tpe-pme'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as TransformerExcelEnApplicationRouteImport } from './routes/transformer-excel-en-application'
 import { Route as ViewsIndexRouteImport } from './routes/_views/index'
 import { Route as ViewsContactRouteImport } from './routes/_views/contact'
 import { Route as ViewsExperienceRouteImport } from './routes/_views/experience'
@@ -139,6 +140,12 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TransformerExcelEnApplicationRoute =
+  TransformerExcelEnApplicationRouteImport.update({
+    id: '/transformer-excel-en-application',
+    path: '/transformer-excel-en-application',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ViewsIndexRoute = ViewsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -196,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/site-internet-tpe-pme': typeof SiteInternetTpePmeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tarifs': typeof TarifsRoute
+  '/transformer-excel-en-application': typeof TransformerExcelEnApplicationRoute
   '/contact': typeof ViewsContactRoute
   '/experience': typeof ViewsExperienceRoute
   '/offre': typeof ViewsOffreRoute
@@ -223,6 +231,7 @@ export interface FileRoutesByTo {
   '/site-internet-tpe-pme': typeof SiteInternetTpePmeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tarifs': typeof TarifsRoute
+  '/transformer-excel-en-application': typeof TransformerExcelEnApplicationRoute
   '/contact': typeof ViewsContactRoute
   '/experience': typeof ViewsExperienceRoute
   '/offre': typeof ViewsOffreRoute
@@ -253,6 +262,7 @@ export interface FileRoutesById {
   '/site-internet-tpe-pme': typeof SiteInternetTpePmeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tarifs': typeof TarifsRoute
+  '/transformer-excel-en-application': typeof TransformerExcelEnApplicationRoute
   '/_views/contact': typeof ViewsContactRoute
   '/_views/experience': typeof ViewsExperienceRoute
   '/_views/offre': typeof ViewsOffreRoute
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/site-internet-tpe-pme'
     | '/sitemap.xml'
     | '/tarifs'
+    | '/transformer-excel-en-application'
     | '/contact'
     | '/experience'
     | '/offre'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/site-internet-tpe-pme'
     | '/sitemap.xml'
     | '/tarifs'
+    | '/transformer-excel-en-application'
     | '/contact'
     | '/experience'
     | '/offre'
@@ -340,6 +352,7 @@ export interface FileRouteTypes {
     | '/site-internet-tpe-pme'
     | '/sitemap.xml'
     | '/tarifs'
+    | '/transformer-excel-en-application'
     | '/_views/contact'
     | '/_views/experience'
     | '/_views/offre'
@@ -370,6 +383,7 @@ export interface RootRouteChildren {
   SiteInternetTpePmeRoute: typeof SiteInternetTpePmeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TarifsRoute: typeof TarifsRoute
+  TransformerExcelEnApplicationRoute: typeof TransformerExcelEnApplicationRoute
   RangeoConfidentialiteRoute: typeof RangeoConfidentialiteRoute
   RangeoIndexRoute: typeof RangeoIndexRoute
 }
@@ -516,6 +530,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/transformer-excel-en-application': {
+      id: '/transformer-excel-en-application'
+      path: '/transformer-excel-en-application'
+      fullPath: '/transformer-excel-en-application'
+      preLoaderRoute: typeof TransformerExcelEnApplicationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_views/': {
       id: '/_views/'
       path: '/'
@@ -608,6 +629,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteInternetTpePmeRoute: SiteInternetTpePmeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TarifsRoute: TarifsRoute,
+  TransformerExcelEnApplicationRoute: TransformerExcelEnApplicationRoute,
   RangeoConfidentialiteRoute: RangeoConfidentialiteRoute,
   RangeoIndexRoute: RangeoIndexRoute,
 }

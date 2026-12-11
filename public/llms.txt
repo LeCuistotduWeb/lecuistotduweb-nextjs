@@ -15,6 +15,7 @@
 - [Site internet pour restaurant](https://lecuistotduweb.fr/site-internet-restaurant): Menu en ligne, réservation, lien avec Google
 - [Site internet pour salon de coiffure et d'esthétique](https://lecuistotduweb.fr/site-internet-salon-coiffure-esthetique): Prestations, galerie, prise de rendez-vous en ligne
 - [Site internet pour TPE et PME](https://lecuistotduweb.fr/site-internet-tpe-pme): Site vitrine, e-commerce et outils métier
+- [Transformer un fichier Excel ou CSV en application](https://lecuistotduweb.fr/transformer-excel-en-application): Application web sur mesure à partir d'un tableur, avec démo interactive
 - [À propos](https://lecuistotduweb.fr/a-propos): Qui je suis, mes valeurs et mes passions
 - [CV (PDF)](https://lecuistotduweb.fr/pdf/cv-gaetan-boyron-developpeur.pdf): Curriculum vitae complet à télécharger
 
