@@ -247,53 +247,72 @@ function CvPage() {
 							<span className="absolute top-10 right-24 size-3 rounded-full bg-[#f2b45a] max-md:hidden" />
 							<span className="absolute right-10 bottom-8 size-6 rounded-full border-2 border-[#f7ebd3]/30 max-md:hidden" />
 						</div>
-						<h1 className="display-title text-4xl font-bold text-[#f7ebd3] md:text-5xl print:text-[24pt] print:text-[#111]">
-							{siteConfig.name}
-						</h1>
-						<p className="display-title mt-1 text-xl font-bold text-[#f2b45a] md:text-2xl print:mt-0 print:text-[14pt] print:text-[#8c5a12]">
-							{CV_TITLE}
-						</p>
-						<span
-							aria-hidden="true"
-							className="mt-4 block h-1.5 w-16 rounded-full bg-[#f2b45a] print:hidden"
-						/>
-						<ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#f7ebd3]/85 print:mt-2 print:gap-x-4 print:gap-y-0.5 print:text-[9.5pt] print:text-[#222]">
-							{CONTACTS.map(({ icon: Icon, label, href }) => {
-								const content = (
-									<>
-										<Icon
-											aria-hidden="true"
-											className="size-4 shrink-0 text-[#f2b45a] print:size-3 print:text-[#8c5a12]"
-										/>
-										{/* Couleur sur un span : le style global des liens l'emporterait */}
-										<span className="text-[#f7ebd3]/85 underline-offset-4 group-hover:text-[#f7ebd3] group-hover:underline print:text-[#222]">
-											{label}
-										</span>
-									</>
-								);
-								const external = href?.startsWith("http");
-								return (
-									<li key={label}>
-										{href ? (
-											<a
-												href={href}
-												{...(external && {
-													target: "_blank",
-													rel: "noopener noreferrer",
-												})}
-												className="group inline-flex items-center gap-1.5"
-											>
-												{content}
-											</a>
-										) : (
-											<span className="inline-flex items-center gap-1.5">
-												{content}
-											</span>
-										)}
-									</li>
-								);
-							})}
-						</ul>
+						<div className="flex flex-col gap-7 sm:flex-row sm:items-center md:gap-10 print:flex-row print:items-center print:gap-5">
+							<div className="relative shrink-0 self-start sm:self-center print:self-center">
+								<span
+									aria-hidden="true"
+									className="absolute -inset-2 rounded-full border-[3px] border-[#f2b45a] md:-inset-2.5 print:hidden"
+								/>
+								<img
+									src="/portrait-gaetan-boyron-400.webp"
+									srcSet="/portrait-gaetan-boyron-400.webp 400w, /portrait-gaetan-boyron-800.webp 800w"
+									sizes="(min-width: 768px) 176px, 128px"
+									alt={`Portrait de ${siteConfig.name}`}
+									width={176}
+									height={176}
+									className="size-32 rounded-full object-cover md:size-44 print:size-[28mm]"
+								/>
+							</div>
+							<div className="min-w-0">
+								<h1 className="display-title text-4xl font-bold text-[#f7ebd3] md:text-5xl print:text-[24pt] print:text-[#111]">
+									{siteConfig.name}
+								</h1>
+								<p className="display-title mt-1 text-xl font-bold text-[#f2b45a] md:text-2xl print:mt-0 print:text-[14pt] print:text-[#8c5a12]">
+									{CV_TITLE}
+								</p>
+								<span
+									aria-hidden="true"
+									className="mt-4 block h-1.5 w-16 rounded-full bg-[#f2b45a] print:hidden"
+								/>
+								<ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#f7ebd3]/85 print:mt-2 print:gap-x-4 print:gap-y-0.5 print:text-[9.5pt] print:text-[#222]">
+									{CONTACTS.map(({ icon: Icon, label, href }) => {
+										const content = (
+											<>
+												<Icon
+													aria-hidden="true"
+													className="size-4 shrink-0 text-[#f2b45a] print:size-3 print:text-[#8c5a12]"
+												/>
+												{/* Couleur sur un span : le style global des liens l'emporterait */}
+												<span className="text-[#f7ebd3]/85 underline-offset-4 group-hover:text-[#f7ebd3] group-hover:underline print:text-[#222]">
+													{label}
+												</span>
+											</>
+										);
+										const external = href?.startsWith("http");
+										return (
+											<li key={label}>
+												{href ? (
+													<a
+														href={href}
+														{...(external && {
+															target: "_blank",
+															rel: "noopener noreferrer",
+														})}
+														className="group inline-flex items-center gap-1.5"
+													>
+														{content}
+													</a>
+												) : (
+													<span className="inline-flex items-center gap-1.5">
+														{content}
+													</span>
+												)}
+											</li>
+										);
+									})}
+								</ul>
+							</div>
+						</div>
 					</header>
 
 					<div className="px-7 py-9 md:px-12 md:py-11 print:p-0 print:pt-1 print:text-[10pt] print:leading-snug">
