@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import {
 	ArrowRight,
+	CalendarDays,
 	Check,
 	FileText,
 	KeyRound,
@@ -20,6 +22,7 @@ import {
 	type PriceLine,
 } from "#/data/pricing";
 import { trackEvent } from "#/lib/analytics";
+import { bookingUrl, openBooking } from "#/lib/booking";
 import {
 	Reveal,
 	useStartScrollAnimations,
@@ -120,7 +123,7 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 			className={cn(
 				"relative isolate flex flex-col gap-6 overflow-hidden p-7 md:p-8",
 				dark
-					? "rounded-3xl bg-[#1b314a] shadow-[6px_8px_0_#f2b45a] xl:-my-6 xl:py-12 dark:bg-[#132438]"
+					? "rounded-3xl bg-[#1b314a] shadow-[6px_8px_0_#f2b45a] lg:-my-6 lg:py-12 dark:bg-[#132438]"
 					: SHADOW_CARD,
 			)}
 		>
@@ -162,7 +165,7 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 							dès
 						</span>
 					)}
-					<span className="display-title text-5xl font-bold tracking-tight whitespace-nowrap md:text-6xl xl:text-5xl">
+					<span className="display-title text-5xl font-bold tracking-tight whitespace-nowrap md:text-6xl">
 						{formatEuros(formula.launchPrice ?? formula.from)}
 					</span>
 					{formula.launchPrice && (
@@ -219,6 +222,74 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 				</p>
 			)}
 			<QuoteButton topic={formula.title} onDark={dark} />
+		</Reveal>
+	);
+}
+
+/** Formules en cartes ; le projet sur mesure a son encart à part. */
+const CARD_FORMULAS = FORMULAS.filter((formula) => !formula.custom);
+const CUSTOM_FORMULA = FORMULAS.find((formula) => formula.custom);
+
+/** Encart horizontal du projet sur mesure (Site sur mesure), sous les cartes. */
+function CustomFormula({ formula }: { formula: Formula }) {
+	return (
+		<Reveal
+			variant="fade"
+			className={cn(
+				"flex flex-col gap-6 p-6 md:p-8 lg:flex-row lg:items-center lg:gap-10",
+				SHADOW_CARD,
+			)}
+		>
+			<div className="flex flex-col gap-1 lg:w-64 lg:shrink-0">
+				<h3 className={EYEBROW}>{formula.title}</h3>
+				<p className={`flex items-baseline gap-2 ${STRONG}`}>
+					<span className={`text-base font-medium ${TEXT}`}>dès</span>
+					<span className="display-title text-4xl font-bold tracking-tight whitespace-nowrap">
+						{formatEuros(formula.from)}
+					</span>
+				</p>
+				<p className={`text-sm font-medium ${TEXT}`}>{formula.tagline}</p>
+			</div>
+			{formula.highlights && (
+				<ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2 text-[15px] leading-snug lg:border-l lg:border-[#253c59]/12 lg:pl-10 dark:lg:border-[#f7ebd3]/15">
+					{formula.highlights.map((item) => (
+						<li key={item} className="flex items-center gap-2">
+							<Check
+								aria-hidden="true"
+								className="size-4 shrink-0 text-[#c98a2e] dark:text-[#f2b45a]"
+							/>
+							<span className={STRONG}>{item}</span>
+						</li>
+					))}
+				</ul>
+			)}
+			<div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:shrink-0 lg:flex-col lg:items-start">
+				{bookingUrl && (
+					<a
+						href={bookingUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						onClick={(event) => openBooking(event, "/tarifs-pme")}
+						className="inline-flex items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 text-sm font-semibold whitespace-nowrap shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440]"
+					>
+						<CalendarDays
+							aria-hidden="true"
+							className="size-4 text-[#1b314a]"
+						/>
+						<span className="text-[#1b314a]">Discutons de votre projet</span>
+					</a>
+				)}
+				<Link
+					to="/site-internet-tpe-pme"
+					className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#8c5a12] underline underline-offset-4 hover:no-underline dark:text-[#f2b45a]"
+				>
+					Le site pour les TPE et PME
+					<ArrowRight
+						aria-hidden="true"
+						className="size-4 transition-transform group-hover:translate-x-0.5"
+					/>
+				</Link>
+			</div>
 		</Reveal>
 	);
 }
@@ -637,12 +708,12 @@ export function PricingPage() {
 						<SectionHeading
 							number="01"
 							kicker="Création de site"
-							title={["Quatre formules,", "un site à votre image."]}
+							title={["Trois formules,", "un site à votre image."]}
 							intro="Une formule pour démarrer, ou un projet sur mesure si votre besoin sort du cadre : on en parle, et je vous propose un devis adapté."
 						/>
 					</div>
-					<div className="grid gap-6 md:grid-cols-2 md:items-stretch xl:grid-cols-4">
-						{FORMULAS.map((formula, index) => (
+					<div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
+						{CARD_FORMULAS.map((formula, index) => (
 							<FormulaCard
 								key={formula.title}
 								formula={formula}
@@ -650,6 +721,7 @@ export function PricingPage() {
 							/>
 						))}
 					</div>
+					{CUSTOM_FORMULA && <CustomFormula formula={CUSTOM_FORMULA} />}
 					<Reveal
 						as="p"
 						variant="fade"
