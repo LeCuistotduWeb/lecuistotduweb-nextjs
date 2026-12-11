@@ -62,13 +62,27 @@ const SKILL_GROUPS: { label: string; items: string[] }[] = [
 	},
 	{ label: "Bases de données", items: ["PostgreSQL", "MySQL"] },
 	{
+		label: "Hébergement & mise en production",
+		items: [
+			"Déploiement",
+			"Nom de domaine & DNS",
+			"SSL / HTTPS",
+			"Git",
+			"CI/CD (GitHub Actions)",
+			"Sauvegardes",
+			"Cron",
+			"Linux",
+			"SSH",
+			"Docker",
+		],
+	},
+	{
 		label: "Tests",
 		items: ["Jest", "React Testing Library", "Cypress", "Playwright"],
 	},
 	{
 		label: "Outils & méthodes",
 		items: [
-			"Git",
 			"Vercel",
 			"Storybook",
 			"Figma",
