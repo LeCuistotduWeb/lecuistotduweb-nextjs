@@ -1,22 +1,20 @@
 import {
 	Camera,
-	Check,
 	Clock,
 	Globe,
 	ListChecks,
 	MapPin,
 	MessageSquareText,
-	Minus,
-	Plus,
 	Star,
 	Tag,
 } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import type { PhoneScreen } from "#/data/local-pages";
-import { FORMULAS, OPTIONS, PLANS } from "#/data/pricing";
+import { EXPRESS_FORMULA, FORMULAS, PLANS } from "#/data/pricing";
 import type { VisualName } from "#/lib/blog";
 import { cn } from "#/lib/utils";
-import { INK, INK_SOFT, KICKER } from "./flyer";
+import { CheckRow, VisualFrame } from "./demo-kit";
+import { INK, INK_SOFT } from "./flyer";
 import { PhoneMockup } from "./local-showcase";
 
 // Visuels et mini-démos insérés dans les articles du blog pour casser le
@@ -24,320 +22,8 @@ import { PhoneMockup } from "./local-showcase";
 // le nom du visuel, par exemple
 //
 // ```visual
-// price-simulator
+// quote-checker
 // ```
-//
-// Les montants viennent de src/data/pricing.ts : aucun chiffre inventé.
-
-const euros = (n: number) =>
-	`${new Intl.NumberFormat("fr-FR").format(n).replace(/ /g, " ")} €`;
-
-/** Cadre commun : sur-titre « Démo » ou « Exemple », titre, contenu, légende */
-function VisualFrame({
-	kicker,
-	title,
-	caption,
-	children,
-}: {
-	kicker: string;
-	title: string;
-	caption?: ReactNode;
-	children: ReactNode;
-}) {
-	return (
-		<figure className="not-prose my-12 flex flex-col gap-6 rounded-3xl bg-white p-5 shadow-[6px_8px_0_#253c59] sm:p-8 dark:bg-[#1b314a] dark:shadow-[6px_8px_0_#0d1a29]">
-			<div className="flex flex-col gap-1.5">
-				<p className={cn("flex items-center gap-2", KICKER)}>
-					<span className="size-2 rounded-full bg-[#f2b45a]" />
-					{kicker}
-				</p>
-				<p
-					className={`display-title text-2xl leading-snug font-bold text-balance ${INK}`}
-				>
-					{title}
-				</p>
-			</div>
-			{children}
-			{caption && (
-				<figcaption
-					className={`border-t border-[#253c59]/10 pt-4 text-sm leading-relaxed font-medium dark:border-[#f7ebd3]/10 ${INK_SOFT}`}
-				>
-					{caption}
-				</figcaption>
-			)}
-		</figure>
-	);
-}
-
-/** Bouton à bascule en pilule (choix d'une formule, d'une étape…) */
-function Choice({
-	active,
-	onClick,
-	children,
-	className,
-}: {
-	active: boolean;
-	onClick: () => void;
-	children: ReactNode;
-	className?: string;
-}) {
-	return (
-		<button
-			type="button"
-			aria-pressed={active}
-			onClick={onClick}
-			className={cn(
-				"cursor-pointer rounded-2xl border-2 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3a13f]",
-				active
-					? "border-[#253c59] bg-[#253c59] text-[#f7ebd3] dark:border-[#f2b45a] dark:bg-[#f2b45a] dark:text-[#1b314a]"
-					: "border-[#253c59]/15 text-[#253c59] hover:border-[#253c59]/40 dark:border-[#f7ebd3]/20 dark:text-[#f7ebd3] dark:hover:border-[#f7ebd3]/50",
-				className,
-			)}
-		>
-			{children}
-		</button>
-	);
-}
-
-/** Case à cocher stylée */
-function CheckRow({
-	checked,
-	onChange,
-	children,
-	aside,
-	disabled,
-}: {
-	checked: boolean;
-	onChange: (checked: boolean) => void;
-	children: ReactNode;
-	aside?: ReactNode;
-	disabled?: boolean;
-}) {
-	return (
-		<label
-			className={cn(
-				"flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors",
-				disabled
-					? "cursor-default"
-					: "cursor-pointer hover:bg-[#f7ebd3]/60 dark:hover:bg-[#253c59]",
-			)}
-		>
-			<input
-				type="checkbox"
-				checked={checked}
-				disabled={disabled}
-				onChange={(event) => onChange(event.target.checked)}
-				className="peer sr-only"
-			/>
-			<span
-				aria-hidden="true"
-				className={cn(
-					"flex size-6 shrink-0 items-center justify-center rounded-md border-2 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#e3a13f]",
-					checked
-						? "border-[#253c59] bg-[#253c59] text-[#f2b45a] dark:border-[#f2b45a] dark:bg-[#f2b45a] dark:text-[#1b314a]"
-						: "border-[#253c59]/30 dark:border-[#f7ebd3]/40",
-				)}
-			>
-				{checked && <Check className="size-4" />}
-			</span>
-			<span className={`flex-1 font-semibold ${INK}`}>{children}</span>
-			{aside}
-		</label>
-	);
-}
-
-/* ------------------------------------------------------------------ */
-/* Simulateur de budget (article « Combien coûte un site… »)          */
-/* ------------------------------------------------------------------ */
-
-const price = (label: string) => {
-	const line = OPTIONS.find((option) => option.label === label);
-	const value = line?.price.match(/^(\d[\d\s]*) €$/)?.[1];
-	return value ? Number(value.replace(/\s/g, "")) : 0;
-};
-
-const EXTRA_PAGE = price("Page supplémentaire");
-const PAID_OPTIONS = [
-	{
-		id: "booking",
-		label: "Réservation ou prise de rendez-vous en ligne",
-		price: price("Module de réservation / prise de rendez-vous en ligne"),
-	},
-	{
-		id: "menu",
-		label: "Carte, menu ou tarifs modifiables par vous",
-		price: price("Carte, menu ou tarifs modifiables par vos soins"),
-	},
-	{
-		id: "google",
-		label: "Fiche Google Business Profile optimisée",
-		price: price(
-			"Création et optimisation de la fiche Google Business Profile",
-		),
-	},
-];
-
-function PriceSimulator() {
-	const [formulaIndex, setFormulaIndex] = useState(0);
-	const [options, setOptions] = useState<string[]>([]);
-	const [pages, setPages] = useState(0);
-	const [planIndex, setPlanIndex] = useState(
-		Math.max(
-			0,
-			PLANS.findIndex((plan) => plan.highlighted),
-		),
-	);
-	const formula = FORMULAS[formulaIndex];
-	const plan = PLANS[planIndex];
-	// L'Essentiel n'inclut pas ces options ; les autres formules les comprennent
-	const included = formulaIndex > 0;
-	const optionsTotal = included
-		? 0
-		: PAID_OPTIONS.filter((option) => options.includes(option.id)).reduce(
-				(sum, option) => sum + option.price,
-				0,
-			);
-	const creation = formula.from + optionsTotal + pages * EXTRA_PAGE;
-	const firstYear = creation + plan.monthly * 12;
-
-	return (
-		<VisualFrame
-			kicker="Simulateur"
-			title="Estimez le budget de votre site"
-			caption="Tarifs indicatifs « à partir de », TVA non applicable, hors nom de domaine. Le prix final est fixé sur devis, après un premier échange gratuit."
-		>
-			<div className="grid gap-3 sm:grid-cols-3">
-				{FORMULAS.map((item, index) => (
-					<Choice
-						key={item.title}
-						active={index === formulaIndex}
-						onClick={() => setFormulaIndex(index)}
-					>
-						<span className="block text-sm font-bold">{item.title}</span>
-						<span className="display-title block text-xl font-bold">
-							dès {euros(item.from)}
-						</span>
-					</Choice>
-				))}
-			</div>
-
-			<div className="flex flex-col gap-1">
-				<p className={cn("px-3", KICKER)}>Options</p>
-				{PAID_OPTIONS.map((option) => (
-					<CheckRow
-						key={option.id}
-						disabled={included}
-						checked={included || options.includes(option.id)}
-						onChange={(checked) =>
-							setOptions((current) =>
-								checked
-									? [...current, option.id]
-									: current.filter((id) => id !== option.id),
-							)
-						}
-						aside={
-							<span
-								className={cn(
-									"shrink-0 text-sm font-bold tabular-nums",
-									included ? "text-[#2f7a4a] dark:text-[#8fd4a8]" : INK_SOFT,
-								)}
-							>
-								{included ? "inclus" : `+ ${euros(option.price)}`}
-							</span>
-						}
-					>
-						{option.label}
-					</CheckRow>
-				))}
-				<div className="flex items-center gap-3 px-3 py-2.5">
-					<span className={`flex-1 font-semibold ${INK}`}>
-						Pages supplémentaires{" "}
-						<span className={`text-sm font-medium ${INK_SOFT}`}>
-							({euros(EXTRA_PAGE)} l'une)
-						</span>
-					</span>
-					<span className="flex items-center gap-2">
-						<button
-							type="button"
-							aria-label="Retirer une page"
-							disabled={pages === 0}
-							onClick={() => setPages((n) => Math.max(0, n - 1))}
-							className="flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-[#253c59]/20 text-[#253c59] disabled:cursor-default disabled:opacity-40 dark:border-[#f7ebd3]/30 dark:text-[#f7ebd3]"
-						>
-							<Minus className="size-4" />
-						</button>
-						<output
-							aria-live="polite"
-							className={`w-6 text-center font-bold tabular-nums ${INK}`}
-						>
-							{pages}
-						</output>
-						<button
-							type="button"
-							aria-label="Ajouter une page"
-							disabled={pages === 10}
-							onClick={() => setPages((n) => Math.min(10, n + 1))}
-							className="flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-[#253c59]/20 text-[#253c59] disabled:cursor-default disabled:opacity-40 dark:border-[#f7ebd3]/30 dark:text-[#f7ebd3]"
-						>
-							<Plus className="size-4" />
-						</button>
-					</span>
-				</div>
-			</div>
-
-			<div className="flex flex-col gap-3">
-				<p className={cn("px-3", KICKER)}>Après la mise en ligne</p>
-				<div className="grid gap-3 sm:grid-cols-2">
-					{PLANS.map((item, index) => (
-						<Choice
-							key={item.title}
-							active={index === planIndex}
-							onClick={() => setPlanIndex(index)}
-						>
-							<span className="block text-sm font-bold">{item.title}</span>
-							<span className="display-title block text-xl font-bold">
-								{euros(item.monthly)} / mois
-							</span>
-						</Choice>
-					))}
-				</div>
-			</div>
-
-			<dl
-				aria-live="polite"
-				className="grid gap-px overflow-hidden rounded-2xl bg-[#f2b45a] sm:grid-cols-3"
-			>
-				{[
-					["Création", `dès ${euros(creation)}`],
-					["Chaque mois", euros(plan.monthly)],
-					["Première année", `dès ${euros(firstYear)}`],
-				].map(([label, value], index) => (
-					<div
-						key={label}
-						className={cn(
-							"flex flex-col gap-1 px-5 py-4",
-							index === 2
-								? "bg-[#1b314a] text-[#f7ebd3] dark:bg-[#132438]"
-								: "bg-[#faf5ec] text-[#253c59] dark:bg-[#253c59] dark:text-[#f7ebd3]",
-						)}
-					>
-						<dt
-							className={cn(
-								"text-xs font-bold tracking-widest uppercase",
-								index === 2 ? "text-[#f2b45a]" : "opacity-70",
-							)}
-						>
-							{label}
-						</dt>
-						<dd className="display-title text-2xl font-bold tabular-nums">
-							{value}
-						</dd>
-					</div>
-				))}
-			</dl>
-		</VisualFrame>
-	);
-}
 
 /* ------------------------------------------------------------------ */
 /* Parcours client (article « Planity ou site internet »)             */
@@ -690,8 +376,209 @@ function ExcelSelfCheck() {
 	);
 }
 
+/* ------------------------------------------------------------------ */
+/* Vérificateur de devis (article « Combien coûte un site… »)         */
+/* ------------------------------------------------------------------ */
+
+const QUOTE_POINTS = [
+	{
+		label: "Le nombre de pages et les fonctionnalités incluses",
+		ask: "Quelles pages et quelles fonctionnalités sont comprises ?",
+	},
+	{
+		label: "Qui rédige les textes et fournit les photos",
+		ask: "Les textes et les photos sont-ils à ma charge ?",
+	},
+	{
+		label: "Le référencement et la fiche Google",
+		ask: "Le référencement local et la fiche Google sont-ils compris ?",
+	},
+	{
+		label: "Le coût de l'hébergement et de la maintenance",
+		ask: "Combien coûtent l'hébergement et la maintenance chaque mois ?",
+	},
+	{
+		label: "Le site et le nom de domaine sont à votre nom",
+		ask: "À qui appartiendront le site et le nom de domaine ?",
+	},
+	{
+		label: "Les délais et les étapes du projet",
+		ask: "Quand le site sera-t-il en ligne, et quelles sont les étapes ?",
+	},
+];
+
+function QuoteChecker() {
+	const [checked, setChecked] = useState<number[]>([]);
+	const missing = QUOTE_POINTS.filter((_, index) => !checked.includes(index));
+	const complete = missing.length === 0;
+	return (
+		<VisualFrame
+			kicker="Vérificateur"
+			title="Votre devis précise-t-il tout cela ?"
+			caption="Cochez ce que votre devis précise : les points manquants deviennent les questions à poser avant de signer."
+		>
+			<div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+				<div className="flex flex-col gap-1">
+					{QUOTE_POINTS.map((point, index) => (
+						<CheckRow
+							key={point.label}
+							checked={checked.includes(index)}
+							onChange={(value) =>
+								setChecked((current) =>
+									value
+										? [...current, index]
+										: current.filter((item) => item !== index),
+								)
+							}
+						>
+							{point.label}
+						</CheckRow>
+					))}
+				</div>
+				<div
+					aria-live="polite"
+					className="flex flex-col gap-4 rounded-2xl bg-[#1b314a] p-6 text-[#f7ebd3] dark:bg-[#132438]"
+				>
+					<p className="flex items-baseline gap-2">
+						<span className="display-title text-5xl font-bold text-[#f2b45a] tabular-nums">
+							{checked.length}
+						</span>
+						<span className="font-semibold text-[#f7ebd3]/70">
+							/ {QUOTE_POINTS.length} points précisés
+						</span>
+					</p>
+					<p className="display-title text-xl leading-snug font-bold">
+						{complete
+							? "Un devis clair : vous pouvez comparer."
+							: checked.length >= 3
+								? "Il manque quelques précisions."
+								: "Ce devis reste trop flou."}
+					</p>
+					{complete ? (
+						<p className="text-sm leading-relaxed font-medium text-[#f7ebd3]/80">
+							Vous savez ce que vous payez, et ce qui se passera après la mise
+							en ligne.
+						</p>
+					) : (
+						<div className="flex flex-col gap-2">
+							<p className="text-xs font-bold tracking-widest text-[#f2b45a] uppercase">
+								À demander
+							</p>
+							<ul className="flex flex-col gap-2 text-sm leading-relaxed font-medium text-[#f7ebd3]/85">
+								{missing.map((point) => (
+									<li key={point.label} className="flex gap-2">
+										<span
+											aria-hidden="true"
+											className="mt-2 size-1.5 shrink-0 rounded-full bg-[#f2b45a]"
+										/>
+										{point.ask}
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+				</div>
+			</div>
+		</VisualFrame>
+	);
+}
+
+/* ------------------------------------------------------------------ */
+/* Échelle de prix (article « Combien coûte un site… »)               */
+/* ------------------------------------------------------------------ */
+
+const euros = (n: number) =>
+	`${new Intl.NumberFormat("fr-FR").format(n).replace(/\u202f/g, " ")} €`;
+
+/**
+ * Du plus simple au plus complet : la Vitrine Express puis les formules de
+ * /tarifs, prix tirés de src/data/pricing.ts.
+ */
+const LADDER = [EXPRESS_FORMULA, ...FORMULAS].map((formula, index) => ({
+	title: formula.title,
+	text: formula.tagline,
+	price: `dès ${euros(formula.from)}`,
+	note: index === 0 ? "la plus abordable" : formula.note,
+}));
+
+/** Marches de hauteur croissante, alignées en bas (bureau) */
+const STEP_HEIGHTS = [
+	"sm:min-h-[17rem]",
+	"sm:min-h-[19.5rem]",
+	"sm:min-h-[22rem]",
+	"sm:min-h-[24.5rem]",
+];
+
+function PriceLadder() {
+	const maintenance = PLANS.find((plan) => plan.highlighted) ?? PLANS[0];
+	const hosting = PLANS.reduce((min, plan) =>
+		plan.monthly < min.monthly ? plan : min,
+	);
+	return (
+		<VisualFrame
+			kicker="Repères"
+			title="Du plus simple au plus complet"
+			caption={
+				<>
+					Prix de création indicatifs, TVA non applicable. Ensuite : hébergement
+					dès {euros(hosting.monthly)} par mois, ou maintenance complète à{" "}
+					{euros(maintenance.monthly)} par mois, sans engagement.
+				</>
+			}
+		>
+			<ol className="grid gap-3 sm:grid-cols-4 sm:items-end">
+				{LADDER.map((step, index) => {
+					const top = index === LADDER.length - 1;
+					return (
+						<li
+							key={step.title}
+							className={cn(
+								"flex flex-col gap-2 rounded-2xl p-4",
+								STEP_HEIGHTS[index],
+								index === 0
+									? "bg-[#f2b45a] text-[#1b314a]"
+									: top
+										? "bg-[#1b314a] text-[#f7ebd3] dark:bg-[#132438]"
+										: "bg-[#f7ebd3] text-[#253c59] dark:bg-[#253c59] dark:text-[#f7ebd3]",
+							)}
+						>
+							<span
+								className={cn(
+									"display-title text-sm font-bold tabular-nums",
+									index === 0
+										? "text-[#1b314a]/60"
+										: top
+											? "text-[#f2b45a]"
+											: "text-[#c98a2e] dark:text-[#f2b45a]",
+								)}
+							>
+								{String(index + 1).padStart(2, "0")}
+							</span>
+							<span className="display-title text-lg leading-tight font-bold">
+								{step.title}
+							</span>
+							<span className="display-title text-2xl font-bold whitespace-nowrap tabular-nums sm:text-xl lg:text-2xl">
+								{step.price}
+							</span>
+							<span className="text-sm leading-snug font-medium opacity-80">
+								{step.text}
+							</span>
+							{step.note && (
+								<span className="mt-auto pt-1 text-xs font-bold tracking-wide uppercase opacity-70">
+									{step.note}
+								</span>
+							)}
+						</li>
+					);
+				})}
+			</ol>
+		</VisualFrame>
+	);
+}
+
 const VISUALS: Record<VisualName, () => ReactNode> = {
-	"price-simulator": () => <PriceSimulator />,
+	"price-ladder": () => <PriceLadder />,
+	"quote-checker": () => <QuoteChecker />,
 	"booking-flow": () => <BookingFlow />,
 	"profile-completer": () => <ProfileCompleter />,
 	"excel-self-check": () => <ExcelSelfCheck />,

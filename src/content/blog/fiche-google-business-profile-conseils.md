@@ -22,11 +22,15 @@ C'est le réglage le plus important. La catégorie principale indique à Google 
 
 Google compare les informations de votre fiche avec celles de votre site, des annuaires et des réseaux sociaux. Si le nom, l'adresse ou le numéro diffèrent d'un endroit à l'autre, il fait moins confiance à votre fiche. Écrivez-les exactement de la même manière partout.
 
-N'ajoutez pas de mots-clés au nom de votre entreprise, comme « Coiffure Martin, coiffeur pas cher Vernon » : c'est contraire aux règles de Google, qui peut suspendre la fiche.
+> [!WARNING]
+> N'ajoutez pas de mots-clés au nom de votre entreprise, comme « Coiffure Martin, coiffeur pas cher Vernon » : c'est contraire aux règles de Google, qui peut suspendre la fiche.
 
 ## 3. Tenir les horaires à jour
 
-Rien n'agace plus un client que de trouver porte close alors que Google vous annonçait ouvert. Pensez aux horaires exceptionnels : jours fériés, congés ou fermeture pour travaux. La fiche permet de les renseigner à l'avance.
+Rien n'agace plus un client que de trouver porte close alors que Google vous annonçait ouvert.
+
+> [!TIP]
+> Pensez aux horaires exceptionnels : jours fériés, congés ou fermeture pour travaux. La fiche permet de les renseigner à l'avance.
 
 ## 4. Ajouter de vraies photos, régulièrement
 
@@ -36,7 +40,8 @@ Façade, intérieur, équipe, réalisations ou plats : les photos aident le clie
 
 Les avis comptent à la fois pour les clients et pour votre place dans les résultats. Demandez-les simplement à vos clients satisfaits, par exemple avec un lien direct ou un QR code au comptoir. Répondez à tous les avis, y compris aux négatifs : une réponse calme et professionnelle rassure bien plus qu'une note parfaite.
 
-N'achetez jamais de faux avis. C'est interdit, et Google peut les supprimer et sanctionner la fiche.
+> [!WARNING]
+> N'achetez jamais de faux avis. C'est interdit, et Google peut les supprimer et sanctionner la fiche.
 
 ## 6. Décrire vos services et votre zone
 

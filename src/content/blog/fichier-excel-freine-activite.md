@@ -14,7 +14,8 @@ Excel est un outil formidable pour démarrer. Un suivi de stock, un fichier clie
 
 « Stock_V3_final.xlsx », « Stock_V3_final_corrigé.xlsx »… Quand le fichier passe de boîte mail en boîte mail, personne ne sait plus laquelle est la bonne. Les informations saisies dans une copie disparaissent quand une autre l'écrase.
 
-Les tableurs partagés en ligne règlent une partie du problème, mais pas tout : deux personnes peuvent toujours modifier la même ligne, et rien n'empêche une fausse manipulation.
+> [!NOTE]
+> Les tableurs partagés en ligne règlent une partie du problème, mais pas tout : deux personnes peuvent toujours modifier la même ligne, et rien n'empêche une fausse manipulation.
 
 ## 2. Une formule effacée, et tout est faux
 
@@ -40,14 +41,17 @@ excel-self-check
 
 Si vous vous reconnaissez dans deux ou trois de ces signes, il est temps d'y réfléchir. Trois options existent :
 
-- **Garder le tableur** en le structurant mieux : c'est suffisant si vous êtes une ou deux personnes à vous en servir.
-- **Passer à un outil no-code** comme AppSheet, Airtable ou Glide : rapide à lancer, mais l'abonnement est facturé par utilisateur et l'outil montre vite ses limites dès que vos règles sortent du cadre prévu.
-- **Faire développer une application sur mesure** : elle reprend exactement votre façon de travailler, et elle vous appartient.
+```cards
+Garder le tableur | En le structurant mieux : c'est suffisant si vous êtes une ou deux personnes à vous en servir. | sheet
+Un outil no-code | AppSheet, Airtable ou Glide : rapide à lancer, mais facturé par utilisateur et vite limité dès que vos règles sortent du cadre prévu. | blocks
+Une application sur mesure | Elle reprend exactement votre façon de travailler, et elle vous appartient. | code
+```
 
 Dans tous les cas, la première étape est la même : définir vos besoins. Qui saisit les données, qui les consulte, et qu'est-ce qui vous fait perdre du temps aujourd'hui ? Votre fichier actuel est un excellent point de départ, car il contient déjà vos données et vos règles.
 
 ## Et vos données Excel ?
 
-Elles ne sont pas perdues. Une application sur mesure reprend le contenu de votre fichier au démarrage, et peut continuer à exporter vos données en .xlsx ou en .csv, par exemple pour votre comptable.
+> [!IMPORTANT]
+> Elles ne sont pas perdues. Une application sur mesure reprend le contenu de votre fichier au démarrage, et peut continuer à exporter vos données en .xlsx ou en .csv, par exemple pour votre comptable.
 
 > Vous voulez voir à quoi ressemblerait votre tableur en application ? Essayez la [démo interactive](/transformer-excel-en-application#demo), ou montrez-moi votre fichier lors d'un premier échange gratuit de 30 minutes.

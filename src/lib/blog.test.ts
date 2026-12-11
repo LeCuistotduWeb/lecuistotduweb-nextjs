@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
 	BLOG_POSTS,
+	parseCards,
+	parseCompare,
 	parseFrontmatter,
 	parsePost,
 	postOgImage,
@@ -27,6 +29,33 @@ describe("parseFrontmatter", () => {
 			date: "2026-12-11",
 		});
 		expect(body).toBe("Texte");
+	});
+});
+
+describe("blocs visuels", () => {
+	it("lit un bloc cards, picto facultatif", () => {
+		expect(
+			parseCards(
+				"Titre | Texte | wrench | petit budget\nSeul\nAutre | T | | verdict\n",
+			),
+		).toEqual([
+			{
+				title: "Titre",
+				text: "Texte",
+				icon: "wrench",
+				verdict: "petit budget",
+			},
+			{ title: "Seul", text: "", icon: undefined, verdict: undefined },
+			{ title: "Autre", text: "T", icon: undefined, verdict: "verdict" },
+		]);
+	});
+
+	it("lit un bloc compare, en-têtes en première ligne", () => {
+		expect(parseCompare("Avant | Après\nlent | rapide")).toEqual({
+			left: "Avant",
+			right: "Après",
+			rows: [{ left: "lent", right: "rapide" }],
+		});
 	});
 });
 

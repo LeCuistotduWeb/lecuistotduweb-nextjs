@@ -53,6 +53,18 @@ export const FORMULAS: Formula[] = [
 	},
 ];
 
+/**
+ * Vitrine Express (600 €, fixé par Gaëtan le 2026-12-11) : affichée pour
+ * l'instant dans le blog seulement. À déplacer en tête de FORMULAS (page
+ * /tarifs) une fois les CGV et la grille tarifaire mises à jour.
+ */
+export const EXPRESS_FORMULA: Formula = {
+	title: "Vitrine Express",
+	from: 600,
+	tagline: "Une page pour présenter votre activité et être contacté",
+	features: [],
+};
+
 export type PriceLine = { label: string; detail?: string; price: string };
 
 export const OPTIONS: PriceLine[] = [

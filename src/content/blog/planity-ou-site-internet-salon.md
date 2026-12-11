@@ -14,9 +14,11 @@ Beaucoup de salons de coiffure et d'instituts de beauté utilisent déjà Planit
 
 Les plateformes de réservation ont de vrais atouts :
 
-- **La réservation en ligne, à toute heure**, avec des rappels qui limitent les rendez-vous oubliés.
-- **La visibilité** : des clients y cherchent directement un salon près de chez eux.
-- **La gestion de l'agenda** : planning de l'équipe, prestations et durées.
+```cards
+La réservation à toute heure | Avec des rappels qui limitent les rendez-vous oubliés. | calendar
+La visibilité | Des clients y cherchent directement un salon près de chez eux. | search
+La gestion de l'agenda | Planning de l'équipe, prestations et durées. | store
+```
 
 Pour remplir un agenda, c'est un outil efficace. Il serait dommage de s'en priver.
 
@@ -29,12 +31,15 @@ Pour remplir un agenda, c'est un outil efficace. Il serait dommage de s'en prive
 
 ## Ce qu'apporte votre propre site
 
-Un site internet est le seul endroit en ligne qui vous appartient vraiment. Il vous permet de :
+Un site internet est le seul endroit en ligne qui vous appartient vraiment. La différence se voit tout de suite :
 
-- **raconter votre salon** : votre équipe, votre ambiance et vos spécialités ;
-- **montrer vos réalisations** dans une galerie soignée ;
-- **présenter vos prestations et vos tarifs** à votre façon ;
-- **être trouvé sur Google** avec votre nom et votre ville, en complément de votre fiche Google.
+```compare
+Sur une plateforme | Sur votre site
+Votre page côtoie celles des concurrents | Votre salon, et rien que lui
+La même mise en page pour tous | Votre équipe, votre ambiance, vos spécialités
+Quelques photos dans un cadre imposé | Une galerie soignée de vos réalisations
+La plateforme ressort sur Google | Votre nom et votre ville ressortent sur Google
+```
 
 ## La bonne combinaison : les deux
 
@@ -48,7 +53,10 @@ booking-flow
 
 ## Et si vous n'avez pas encore d'outil de réservation ?
 
-Votre site peut intégrer directement un module de prise de rendez-vous. Je l'installe et le configure pour 300 € ; l'abonnement à l'outil reste à votre charge et dépend de la solution choisie. C'est l'occasion de comparer les offres selon la taille de votre équipe.
+Votre site peut intégrer directement un module de prise de rendez-vous. Je l'installe et le configure pour 300 € ; l'abonnement à l'outil reste à votre charge et dépend de la solution choisie.
+
+> [!TIP]
+> C'est l'occasion de comparer les offres : selon la taille de votre équipe, un outil plus simple ou moins cher peut suffire.
 
 ## En résumé
 

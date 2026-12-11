@@ -106,11 +106,46 @@ export function getPost(slug: string) {
 	return BLOG_POSTS.find((post) => post.slug === slug);
 }
 
+/**
+ * Bloc ```cards : une carte par ligne, « Titre | Texte | picto | Le bon
+ * choix si… » (picto et verdict facultatifs, voir CARD_ICONS dans
+ * blog-markdown.tsx ; laisser la cellule du picto vide pour un verdict seul).
+ */
+export function parseCards(source: string) {
+	return source
+		.split("\n")
+		.map((line) => line.split("|").map((cell) => cell.trim()))
+		.filter(([title]) => title)
+		.map(([title, text = "", icon, verdict]) => ({
+			title,
+			text,
+			icon: icon || undefined,
+			verdict: verdict || undefined,
+		}));
+}
+
+/**
+ * Bloc ```compare : première ligne « Colonne gauche | Colonne droite », puis
+ * une ligne par point comparé, « avant | après ».
+ */
+export function parseCompare(source: string) {
+	const [head = [], ...rows] = source
+		.split("\n")
+		.map((line) => line.split("|").map((cell) => cell.trim()))
+		.filter(([first]) => first);
+	return {
+		left: head[0] ?? "",
+		right: head[1] ?? "",
+		rows: rows.map(([left = "", right = ""]) => ({ left, right })),
+	};
+}
+
 export const BLOG_PATH = "/blog";
 
 /** Visuels insérables dans un article (bloc ```visual, voir blog-visuals.tsx) */
 export const VISUAL_NAMES = [
-	"price-simulator",
+	"price-ladder",
+	"quote-checker",
 	"booking-flow",
 	"profile-completer",
 	"excel-self-check",
