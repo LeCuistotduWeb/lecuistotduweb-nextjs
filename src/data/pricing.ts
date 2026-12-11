@@ -20,6 +20,12 @@ export type Formula = {
 	/** Délai ou précision affiché sous la liste */
 	note?: string;
 	highlighted?: boolean;
+	/**
+	 * Projet sur mesure : sorti de la grille de cartes de /tarifs et présenté
+	 * dans un encart à part, avec `highlights` (points clés courts).
+	 */
+	custom?: boolean;
+	highlights?: string[];
 };
 
 export const FORMULAS: Formula[] = [
@@ -70,7 +76,14 @@ export const FORMULAS: Formula[] = [
 	{
 		title: "Site PME sur mesure",
 		from: 3500,
+		custom: true,
 		tagline: "Sur devis, selon vos besoins",
+		highlights: [
+			"Pages illimitées et blog",
+			"Espace d'administration",
+			"Fonctions sur mesure",
+			"Accompagnement SEO",
+		],
 		features: [
 			"Pages illimitées selon le projet, blog / actualités",
 			"Espace d'administration pour gérer vos contenus",
