@@ -35,6 +35,8 @@ import { Route as ViewsContactRouteImport } from './routes/_views/contact'
 import { Route as ViewsExperienceRouteImport } from './routes/_views/experience'
 import { Route as ViewsOffreRouteImport } from './routes/_views/offre'
 import { Route as ViewsProjetsRouteImport } from './routes/_views/projets'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as RangeoIndexRouteImport } from './routes/rangeo/index'
 import { Route as RangeoConfidentialiteRouteImport } from './routes/rangeo/confidentialite'
 
@@ -171,6 +173,16 @@ const ViewsProjetsRoute = ViewsProjetsRouteImport.update({
   path: '/projets',
   getParentRoute: () => ViewsRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RangeoIndexRoute = RangeoIndexRouteImport.update({
   id: '/rangeo/',
   path: '/rangeo/',
@@ -208,7 +220,9 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ViewsExperienceRoute
   '/offre': typeof ViewsOffreRoute
   '/projets': typeof ViewsProjetsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/rangeo/confidentialite': typeof RangeoConfidentialiteRoute
+  '/blog/': typeof BlogIndexRoute
   '/rangeo/': typeof RangeoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -236,8 +250,10 @@ export interface FileRoutesByTo {
   '/experience': typeof ViewsExperienceRoute
   '/offre': typeof ViewsOffreRoute
   '/projets': typeof ViewsProjetsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/rangeo/confidentialite': typeof RangeoConfidentialiteRoute
   '/': typeof ViewsIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/rangeo': typeof RangeoIndexRoute
 }
 export interface FileRoutesById {
@@ -267,8 +283,10 @@ export interface FileRoutesById {
   '/_views/experience': typeof ViewsExperienceRoute
   '/_views/offre': typeof ViewsOffreRoute
   '/_views/projets': typeof ViewsProjetsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/rangeo/confidentialite': typeof RangeoConfidentialiteRoute
   '/_views/': typeof ViewsIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/rangeo/': typeof RangeoIndexRoute
 }
 export interface FileRouteTypes {
@@ -299,7 +317,9 @@ export interface FileRouteTypes {
     | '/experience'
     | '/offre'
     | '/projets'
+    | '/blog/$slug'
     | '/rangeo/confidentialite'
+    | '/blog/'
     | '/rangeo/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -327,8 +347,10 @@ export interface FileRouteTypes {
     | '/experience'
     | '/offre'
     | '/projets'
+    | '/blog/$slug'
     | '/rangeo/confidentialite'
     | '/'
+    | '/blog'
     | '/rangeo'
   id:
     | '__root__'
@@ -357,8 +379,10 @@ export interface FileRouteTypes {
     | '/_views/experience'
     | '/_views/offre'
     | '/_views/projets'
+    | '/blog/$slug'
     | '/rangeo/confidentialite'
     | '/_views/'
+    | '/blog/'
     | '/rangeo/'
   fileRoutesById: FileRoutesById
 }
@@ -384,7 +408,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TarifsRoute: typeof TarifsRoute
   TransformerExcelEnApplicationRoute: typeof TransformerExcelEnApplicationRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   RangeoConfidentialiteRoute: typeof RangeoConfidentialiteRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   RangeoIndexRoute: typeof RangeoIndexRoute
 }
 
@@ -572,6 +598,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ViewsProjetsRouteImport
       parentRoute: typeof ViewsRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rangeo/': {
       id: '/rangeo/'
       path: '/rangeo'
@@ -630,7 +670,9 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TarifsRoute: TarifsRoute,
   TransformerExcelEnApplicationRoute: TransformerExcelEnApplicationRoute,
+  BlogSlugRoute: BlogSlugRoute,
   RangeoConfidentialiteRoute: RangeoConfidentialiteRoute,
+  BlogIndexRoute: BlogIndexRoute,
   RangeoIndexRoute: RangeoIndexRoute,
 }
 export const routeTree = rootRouteImport
