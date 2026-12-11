@@ -74,7 +74,7 @@ export const FORMULAS: Formula[] = [
 		note: "Délai indicatif : 3 à 5 semaines",
 	},
 	{
-		title: "Site PME sur mesure",
+		title: "Site sur mesure",
 		from: 3500,
 		custom: true,
 		tagline: "Sur devis, selon vos besoins",

@@ -230,7 +230,7 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 const CARD_FORMULAS = FORMULAS.filter((formula) => !formula.custom);
 const CUSTOM_FORMULA = FORMULAS.find((formula) => formula.custom);
 
-/** Encart horizontal du projet sur mesure (Site PME), sous les cartes. */
+/** Encart horizontal du projet sur mesure (Site sur mesure), sous les cartes. */
 function CustomFormula({ formula }: { formula: Formula }) {
 	return (
 		<Reveal
