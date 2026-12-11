@@ -85,7 +85,11 @@ function Chapter({
 
 function ScrollCue() {
 	return (
-		<Reveal variant="fade" delay={900} className="hidden md:flex justify-center">
+		<Reveal
+			variant="fade"
+			delay={900}
+			className="hidden md:flex justify-center"
+		>
 			<Link
 				to="/"
 				hash="projets"
