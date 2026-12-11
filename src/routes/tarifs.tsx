@@ -7,7 +7,7 @@ import { jsonLdScript, serviceId, structuredData } from "#/lib/structured-data";
 const PATH = "/tarifs";
 const PAGE_URL = `${siteConfig.url}${PATH}`;
 const TITLE = `Tarifs création de site internet à ${siteConfig.local.city} — ${siteConfig.local.businessName}`;
-const DESCRIPTION = `Site vitrine dès 1 200 €, maintenance dès 49 €/mois : les tarifs de ${siteConfig.name}, développeur web freelance à ${siteConfig.local.city} (${siteConfig.local.department}). Devis gratuit.`;
+const DESCRIPTION = `Site une page à 690 €, site vitrine dès 1 200 €, maintenance dès 49 €/mois : les tarifs de ${siteConfig.name}, développeur web freelance à ${siteConfig.local.city} (${siteConfig.local.department}). Devis gratuit.`;
 const OG_IMAGE = siteConfig.ogImage;
 
 // JSON-LD : catalogue des formules, rattaché au ProfessionalService du site
@@ -34,7 +34,9 @@ const pageGraph = {
 				seller: { "@id": serviceId },
 				priceSpecification: {
 					"@type": "PriceSpecification",
-					minPrice: formula.from,
+					...(formula.fixed
+						? { price: formula.from }
+						: { minPrice: formula.from }),
 					priceCurrency: "EUR",
 				},
 			})),

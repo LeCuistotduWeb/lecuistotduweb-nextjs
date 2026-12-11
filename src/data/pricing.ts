@@ -1,10 +1,20 @@
 // Tarifs indicatifs de la page /tarifs, fixés par Gaëtan (novembre 2026).
-// Ne pas modifier un montant sans son accord.
+// Vitrine Express ajoutée le 2026-12-11 : forfait de 690 €, prix de lancement
+// 590 € pour les 5 premiers clients. Ne pas modifier un montant sans son accord.
 
 export type Formula = {
 	title: string;
-	/** Prix « dès », en euros */
+	/** Prix « dès » en euros, ou prix du forfait si `fixed` */
 	from: number;
+	/** Forfait à prix fixe : pas de « dès » devant le prix */
+	fixed?: boolean;
+	/**
+	 * Prix de lancement, en euros (inférieur à `from`, affiché à la place avec
+	 * `from` barré). Supprimer le champ et `launchNote` à la fin de l'offre.
+	 */
+	launchPrice?: number;
+	/** Conditions de l'offre de lancement, affichées sous le prix */
+	launchNote?: string;
 	tagline: string;
 	features: string[];
 	/** Délai ou précision affiché sous la liste */
@@ -13,6 +23,23 @@ export type Formula = {
 };
 
 export const FORMULAS: Formula[] = [
+	{
+		title: "Vitrine Express",
+		from: 690,
+		fixed: true,
+		launchPrice: 590,
+		launchNote: "Prix de lancement : 590 € pour les 5 premiers clients",
+		tagline: "Une page pour être trouvé et contacté",
+		features: [
+			"Une page unique en 5 à 6 sections (accroche, prestations, à propos, avis, horaires et carte, contact)",
+			"Réalisée à partir d'un modèle, à vos couleurs, adaptée mobile",
+			"Formulaire de contact, bouton d'appel, plan Google Maps",
+			"Lien vers votre outil de réservation existant (Planity…)",
+			"Référencement local de base (Google)",
+			"Textes fournis par vous ou rédigés pour vous",
+		],
+		note: "Délai : 1 semaine après réception des contenus",
+	},
 	{
 		title: "Vitrine Essentiel",
 		from: 1200,

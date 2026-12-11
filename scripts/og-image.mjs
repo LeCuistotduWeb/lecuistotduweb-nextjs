@@ -1,9 +1,12 @@
 // Génère les images de partage (1200×630, LinkedIn, Slack…) :
-// public/og-image.png (tout le site) et public/og-excel-application.png
-// (page « Transformer un fichier Excel en application »).
+// public/og-image.png (tout le site), public/og-excel-application.png
+// (page « Transformer un fichier Excel en application »), public/og-blog.png
+// (accueil du blog) et public/og/blog/<slug>.png (un par article).
 // Usage : node scripts/og-image.mjs — puis incrémenter ?v= de l'image modifiée
-// (src/config.ts, src/data/excel-app.ts)
-import { readFileSync } from "node:fs";
+// (src/config.ts, src/data/excel-app.ts ; les images d'articles sont
+// versionnées par leur date). `node scripts/og-image.mjs blog` ne génère que
+// les images du blog, après l'ajout ou la retouche d'un article.
+import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
@@ -104,11 +107,84 @@ h1 span { display: block; color: #a86d1a; }
 </div>
 </body></html>`;
 
+// Blog : même style flyer, titre de l'article en grand
+const escapeHtml = (text) =>
+	text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const blogHtml = ({ kicker, title, accent }) => `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><style>
+@font-face { font-family: Fraunces; src: url(data:font/woff2;base64,${fraunces}) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Manrope; src: url(data:font/woff2;base64,${manrope}) format("woff2"); font-weight: 200 800; }
+* { margin: 0; box-sizing: border-box; }
+body {
+	width: 1200px; height: 630px; overflow: hidden; position: relative;
+	font-family: Manrope, sans-serif; background: #f7ebd3; color: #253c59;
+	display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 0 80px 40px;
+}
+.disc { position: absolute; right: -160px; top: -200px; width: 560px; height: 560px; border-radius: 50%; background: #ecdcb9; }
+.ring { position: absolute; right: 96px; top: 72px; width: 54px; height: 54px; border-radius: 50%; border: 5px solid #f2b45a; }
+.pill { position: relative; align-self: flex-start; padding: 10px 22px; border-radius: 999px; background: #1b314a; color: #f7ebd3; font-size: 24px; font-weight: 700; }
+h1 { position: relative; max-width: 980px; font-family: Fraunces, serif; font-size: ${accent ? 84 : 68}px; font-weight: 700; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+h1 span { display: block; color: #a86d1a; }
+.bar { width: 90px; height: 9px; border-radius: 9px; background: #f2b45a; }
+.who { position: absolute; left: 80px; bottom: 52px; display: flex; align-items: center; gap: 18px; font-size: 26px; font-weight: 700; color: #253c59cc; }
+.who img { width: 64px; height: 64px; border-radius: 50%; background: #e6d3ae; }
+</style></head><body>
+<div class="disc"></div><div class="ring"></div>
+<p class="pill">${escapeHtml(kicker)}</p>
+<h1>${escapeHtml(title)}${accent ? `<span>${escapeHtml(accent)}</span>` : ""}</h1>
+<div class="bar"></div>
+<p class="who"><img src="data:image/png;base64,${avatar}" alt="">Le Cuistot du Web · Blog</p>
+</body></html>`;
+
+/** Champs `clé: valeur` du frontmatter d'un article (voir src/lib/blog.ts) */
+function frontmatter(source) {
+	const block = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+	return Object.fromEntries(
+		block
+			.split(/\r?\n/)
+			.map((line) => line.match(/^([A-Za-z]+):\s*(.*)$/))
+			.filter(Boolean)
+			.map(([, key, value]) => [
+				key,
+				value.trim().replace(/^(["'])(.*)\1$/, "$2"),
+			]),
+	);
+}
+
+const blogDir = resolve(root, "src/content/blog");
+mkdirSync(resolve(root, "public/og/blog"), { recursive: true });
+const blogImages = [
+	[
+		blogHtml({
+			kicker: "Le blog",
+			title: "Des conseils concrets,",
+			accent: "sans jargon.",
+		}),
+		"public/og-blog.png",
+	],
+	...readdirSync(blogDir)
+		.filter((file) => file.endsWith(".md"))
+		.map((file) => {
+			const data = frontmatter(readFileSync(resolve(blogDir, file), "utf8"));
+			return [
+				blogHtml({ kicker: data.category, title: data.title }),
+				`public/og/blog/${file.replace(/\.md$/, ".png")}`,
+			];
+		}),
+];
+
+const onlyBlog = process.argv[2] === "blog";
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [html, file] of [
-	[siteHtml, "public/og-image.png"],
-	[excelHtml, "public/og-excel-application.png"],
+	...(onlyBlog
+		? []
+		: [
+				[siteHtml, "public/og-image.png"],
+				[excelHtml, "public/og-excel-application.png"],
+			]),
+	...blogImages,
 ]) {
 	await page.setContent(html);
 	await page.evaluate(() => document.fonts.ready);

@@ -103,6 +103,7 @@ export const MAIN_NAV: NavLink[] = [
 	{ to: "/a-propos", label: "À propos" },
 	{ to: "/realisations", label: "Réalisations" },
 	{ to: "/tarifs", label: "Tarifs" },
+	{ to: "/blog", label: "Blog" },
 ];
 
 export const CONTACT_LINK: NavLink = {
@@ -119,6 +120,7 @@ export const FOOTER_SITE_LINKS: NavLink[] = [
 	OFFERS_LINK,
 	{ to: "/tarifs", label: "Tarifs" },
 	{ to: EXCEL_APP.path, label: EXCEL_APP.label },
+	{ to: "/blog", label: "Blog" },
 	{ to: "/cv", label: "CV" },
 	CONTACT_LINK,
 ];
