@@ -120,7 +120,7 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 			className={cn(
 				"relative isolate flex flex-col gap-6 overflow-hidden p-7 md:p-8",
 				dark
-					? "rounded-3xl bg-[#1b314a] shadow-[6px_8px_0_#f2b45a] lg:-my-6 lg:py-12 dark:bg-[#132438]"
+					? "rounded-3xl bg-[#1b314a] shadow-[6px_8px_0_#f2b45a] xl:-my-6 xl:py-12 dark:bg-[#132438]"
 					: SHADOW_CARD,
 			)}
 		>
@@ -148,22 +148,39 @@ function FormulaCard({ formula, index }: { formula: Formula; index: number }) {
 				</div>
 				<p
 					className={cn(
-						"flex items-baseline gap-2",
+						"flex flex-wrap items-baseline gap-x-2",
 						dark ? "text-[#f7ebd3]" : STRONG,
 					)}
 				>
-					<span
-						className={cn(
-							"text-base font-medium",
-							dark ? "text-[#f7ebd3]/75" : TEXT,
-						)}
-					>
-						dès
+					{!formula.fixed && (
+						<span
+							className={cn(
+								"text-base font-medium",
+								dark ? "text-[#f7ebd3]/75" : TEXT,
+							)}
+						>
+							dès
+						</span>
+					)}
+					<span className="display-title text-5xl font-bold tracking-tight whitespace-nowrap md:text-6xl xl:text-5xl">
+						{formatEuros(formula.launchPrice ?? formula.from)}
 					</span>
-					<span className="display-title text-5xl font-bold tracking-tight md:text-6xl">
-						{formatEuros(formula.from)}
-					</span>
+					{formula.launchPrice && (
+						<span
+							className={cn(
+								"text-base font-semibold whitespace-nowrap",
+								dark ? "text-[#f7ebd3]/75" : TEXT,
+							)}
+						>
+							au lieu de <s>{formatEuros(formula.from)}</s>
+						</span>
+					)}
 				</p>
+				{formula.launchNote && (
+					<p className="w-fit rounded-lg bg-[#f2b45a]/25 px-2.5 py-1 leading-snug text-xs font-bold text-[#8c5a12] dark:bg-[#f2b45a]/15 dark:text-[#f2b45a]">
+						{formula.launchNote}
+					</p>
+				)}
 				<p
 					className={cn(
 						"font-medium leading-relaxed",
@@ -620,11 +637,11 @@ export function PricingPage() {
 						<SectionHeading
 							number="01"
 							kicker="Création de site"
-							title={["Trois formules,", "un site à votre image."]}
+							title={["Quatre formules,", "un site à votre image."]}
 							intro="Une formule pour démarrer, ou un projet sur mesure si votre besoin sort du cadre : on en parle, et je vous propose un devis adapté."
 						/>
 					</div>
-					<div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
+					<div className="grid gap-6 md:grid-cols-2 md:items-stretch xl:grid-cols-4">
 						{FORMULAS.map((formula, index) => (
 							<FormulaCard
 								key={formula.title}
@@ -638,7 +655,8 @@ export function PricingPage() {
 						variant="fade"
 						className={`text-sm font-medium lg:pt-2 ${TEXT}`}
 					>
-						Textes et photos fournis par vos soins, ou rédaction en option.
+						Textes et photos fournis par vos soins, ou rédaction en option
+						(incluse dans la Vitrine Express).
 					</Reveal>
 				</section>
 

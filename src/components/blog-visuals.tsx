@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import type { PhoneScreen } from "#/data/local-pages";
-import { EXPRESS_FORMULA, FORMULAS, PLANS } from "#/data/pricing";
+import { FORMULAS, PLANS } from "#/data/pricing";
 import type { VisualName } from "#/lib/blog";
 import { cn } from "#/lib/utils";
 import { CheckRow, VisualFrame } from "./demo-kit";
@@ -494,10 +494,10 @@ const euros = (n: number) =>
  * Du plus simple au plus complet : la Vitrine Express puis les formules de
  * /tarifs, prix tirés de src/data/pricing.ts.
  */
-const LADDER = [EXPRESS_FORMULA, ...FORMULAS].map((formula, index) => ({
+const LADDER = FORMULAS.map((formula, index) => ({
 	title: formula.title,
 	text: formula.tagline,
-	price: `dès ${euros(formula.launchPrice ?? formula.from)}`,
+	price: `${formula.fixed ? "" : "dès "}${euros(formula.launchPrice ?? formula.from)}`,
 	/** Prix habituel, barré pendant l'offre de lancement */
 	regular: formula.launchPrice ? euros(formula.from) : undefined,
 	note: formula.launchPrice
