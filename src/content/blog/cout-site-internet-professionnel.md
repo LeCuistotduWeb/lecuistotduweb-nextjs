@@ -18,7 +18,7 @@ Le premier critère, c'est l'ampleur du site. Une simple page de présentation n
 price-ladder
 ```
 
-Si vous avez seulement besoin d'être trouvé et contacté, une page unique bien conçue, comme la Vitrine Express à 600 €, suffit souvent pour démarrer. Le site pourra s'agrandir ensuite, au rythme de votre activité.
+Si vous avez seulement besoin d'être trouvé et contacté, une page unique bien conçue, comme la Vitrine Express à 690 €, suffit souvent pour démarrer. Le site pourra s'agrandir ensuite, au rythme de votre activité.
 
 ## Trois façons de faire, trois budgets
 
@@ -77,6 +77,6 @@ quote-checker
 
 ## En résumé
 
-Le prix d'un site internet professionnel va de quelques euros par mois, si vous le faites vous-même, à plusieurs milliers d'euros pour un projet sur mesure. Entre les deux, une page simple dès 600 € ou un site vitrine dès 1 200 € permettent de démarrer avec un budget maîtrisé. L'écart tient au service rendu, au temps que vous y consacrez et à ce qui se passe après la mise en ligne. Le plus important est de savoir ce que contient vraiment chaque devis.
+Le prix d'un site internet professionnel va de quelques euros par mois, si vous le faites vous-même, à plusieurs milliers d'euros pour un projet sur mesure. Entre les deux, une page simple à 690 € ou un site vitrine dès 1 200 € permettent de démarrer avec un budget maîtrisé. L'écart tient au service rendu, au temps que vous y consacrez et à ce qui se passe après la mise en ligne. Le plus important est de savoir ce que contient vraiment chaque devis.
 
 > Vous voulez un chiffre précis pour votre projet ? Le premier échange de 30 minutes est gratuit. Rencontrons-nous à Vernon ou à Paris, ou échangeons en visioconférence.

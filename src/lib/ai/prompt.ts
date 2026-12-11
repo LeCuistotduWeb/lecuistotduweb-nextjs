@@ -31,7 +31,7 @@ export function buildSystemPrompt(): string {
 	// Grille de la page /tarifs, pour que l'assistant n'invente aucun prix
 	const formulas = FORMULAS.map(
 		(f) =>
-			`- **${f.title}** : dès ${formatEuros(f.from)} (${f.tagline}). ${f.features.join(" ; ")}.${f.note ? ` ${f.note}.` : ""}`,
+			`- **${f.title}** : ${f.fixed ? "forfait de " : "dès "}${formatEuros(f.from)}${f.launchNote ? ` (${f.launchNote})` : ""} (${f.tagline}). ${f.features.join(" ; ")}.${f.note ? ` ${f.note}.` : ""}`,
 	).join("\n");
 	const lines = (items: typeof OPTIONS) =>
 		items

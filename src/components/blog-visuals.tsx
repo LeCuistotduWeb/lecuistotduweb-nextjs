@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import type { PhoneScreen } from "#/data/local-pages";
-import { EXPRESS_FORMULA, FORMULAS, PLANS } from "#/data/pricing";
+import { FORMULAS, PLANS } from "#/data/pricing";
 import type { VisualName } from "#/lib/blog";
 import { cn } from "#/lib/utils";
 import { CheckRow, VisualFrame } from "./demo-kit";
@@ -494,11 +494,17 @@ const euros = (n: number) =>
  * Du plus simple au plus complet : la Vitrine Express puis les formules de
  * /tarifs, prix tirés de src/data/pricing.ts.
  */
-const LADDER = [EXPRESS_FORMULA, ...FORMULAS].map((formula, index) => ({
+const LADDER = FORMULAS.map((formula, index) => ({
 	title: formula.title,
 	text: formula.tagline,
-	price: `dès ${euros(formula.from)}`,
-	note: index === 0 ? "la plus abordable" : formula.note,
+	price: `${formula.fixed ? "" : "dès "}${euros(formula.launchPrice ?? formula.from)}`,
+	/** Prix habituel, barré pendant l'offre de lancement */
+	regular: formula.launchPrice ? euros(formula.from) : undefined,
+	note: formula.launchPrice
+		? "prix de lancement"
+		: index === 0
+			? "la plus abordable"
+			: formula.note,
 }));
 
 /** Marches de hauteur croissante, alignées en bas (bureau) */
@@ -557,8 +563,15 @@ function PriceLadder() {
 							<span className="display-title text-lg leading-tight font-bold">
 								{step.title}
 							</span>
-							<span className="display-title text-2xl font-bold whitespace-nowrap tabular-nums sm:text-xl lg:text-2xl">
-								{step.price}
+							<span className="flex flex-col">
+								<span className="display-title text-2xl font-bold whitespace-nowrap tabular-nums sm:text-xl lg:text-2xl">
+									{step.price}
+								</span>
+								{step.regular && (
+									<span className="text-sm font-semibold tabular-nums opacity-70">
+										au lieu de <s>{step.regular}</s>
+									</span>
+								)}
 							</span>
 							<span className="text-sm leading-snug font-medium opacity-80">
 								{step.text}
