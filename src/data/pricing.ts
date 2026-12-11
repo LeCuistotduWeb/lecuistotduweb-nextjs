@@ -58,6 +58,7 @@ export const FORMULAS: Formula[] = [
 			"Mise en ligne et prise en main (30 min)",
 		],
 		note: "Délai indicatif : 2 à 3 semaines",
+		highlighted: true,
 	},
 	{
 		title: "Vitrine Premium",
@@ -71,7 +72,6 @@ export const FORMULAS: Formula[] = [
 			"Référencement local optimisé + fiche Google Business Profile",
 		],
 		note: "Délai indicatif : 3 à 5 semaines",
-		highlighted: true,
 	},
 	{
 		title: "Site PME sur mesure",
