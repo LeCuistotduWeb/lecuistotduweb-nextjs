@@ -9,7 +9,7 @@ import {
 import { cn } from "#/lib/utils";
 import { ContactButtons } from "./contact-actions";
 import { Bar, FlyerCta, INK_SOFT, Kicker, StackedTitle } from "./flyer";
-import { ProjectDetailsDialog } from "./project-details-dialog";
+import { ProjectDetailsDialog, ServiceLink } from "./project-details-dialog";
 import { LocalFooter, SiteHeader } from "./site-chrome";
 
 // Page de toutes les réalisations : un filtre par type de projet et une
@@ -184,6 +184,13 @@ function WorkCard({
 					</span>
 				</span>
 			</button>
+			{work.service && (
+				<ServiceLink
+					service={work.service}
+					project={work.label}
+					className="mt-3 px-1 text-sm"
+				/>
+			)}
 		</Reveal>
 	);
 }

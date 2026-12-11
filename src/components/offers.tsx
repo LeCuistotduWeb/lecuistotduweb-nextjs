@@ -8,6 +8,7 @@ import {
 	type LucideIcon,
 	MapPin,
 } from "lucide-react";
+import { EXCEL_APP } from "#/data/excel-app";
 import { FEATURED_OFFER, SECONDARY_OFFERS, STEPS } from "#/data/offers";
 import { trackEvent } from "#/lib/analytics";
 import { bookingUrl, openBooking } from "#/lib/booking";
@@ -84,6 +85,21 @@ export function FeaturedOffer({ className }: { className?: string }) {
 				<p className="max-w-md text-[#f7ebd3]/80 font-medium leading-relaxed">
 					{FEATURED_OFFER.text}
 				</p>
+				<Link
+					to={EXCEL_APP.path}
+					onClick={() =>
+						trackEvent("click_home_service", { to: EXCEL_APP.path })
+					}
+					className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
+				>
+					<span className="text-[#f2b45a] underline decoration-[#f2b45a]/40 underline-offset-4 group-hover/link:decoration-[#f2b45a]">
+						Votre fichier Excel transformé en application
+					</span>
+					<ArrowRight
+						aria-hidden="true"
+						className="size-4 text-[#f2b45a] transition-transform group-hover/link:translate-x-0.5"
+					/>
+				</Link>
 			</div>
 
 			<ul className="flex flex-col gap-3">

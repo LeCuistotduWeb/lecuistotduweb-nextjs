@@ -1,4 +1,5 @@
-import { ArrowUpRight, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
 	Dialog,
@@ -9,6 +10,7 @@ import {
 } from "#/components/ui/dialog";
 import { WORK_KINDS, type Work } from "#/data/works";
 import { trackEvent } from "#/lib/analytics";
+import { cn } from "#/lib/utils";
 
 // Étude de cas d'un projet : capture à gauche (en entier, sur un fond flouté
 // tiré de la même image), contenu à droite. Empilés sur mobile.
@@ -20,6 +22,38 @@ const sectionTitle =
 const RISE =
 	"animate-[dialog-rise_0.7s_cubic-bezier(0.16,1,0.3,1)_both] [animation-delay:var(--d)] motion-reduce:animate-none";
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+/** Lien vers la page service liée au projet (carte de /realisations et popup) */
+export function ServiceLink({
+	service,
+	project,
+	className,
+}: {
+	service: NonNullable<Work["service"]>;
+	project: string;
+	className?: string;
+}) {
+	return (
+		<Link
+			to={service.to}
+			onClick={() =>
+				trackEvent("click_related_service", { to: service.to, project })
+			}
+			className={cn(
+				"group/link inline-flex w-fit items-center gap-2 font-semibold",
+				className,
+			)}
+		>
+			<span className="text-[#253c59] underline decoration-[#f2b45a] decoration-2 underline-offset-4 dark:text-[#f7ebd3]">
+				{service.label}
+			</span>
+			<ArrowRight
+				aria-hidden="true"
+				className="size-4 text-[#c98a2e] transition-transform group-hover/link:translate-x-0.5 dark:text-[#f2b45a]"
+			/>
+		</Link>
+	);
+}
 
 export function ProjectDetailsDialog({
 	work,
@@ -135,6 +169,12 @@ export function ProjectDetailsDialog({
 									</li>
 								))}
 							</ul>
+						</div>
+					)}
+
+					{work.service && (
+						<div style={delay(350)} className={RISE}>
+							<ServiceLink service={work.service} project={work.label} />
 						</div>
 					)}
 

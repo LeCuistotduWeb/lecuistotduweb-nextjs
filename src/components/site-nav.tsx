@@ -100,7 +100,14 @@ function ServiceGroups({
 			)}
 		>
 			{SERVICE_GROUPS.map((group) => (
-				<div key={group.id} className="flex flex-col gap-1">
+				<div
+					key={group.id}
+					className={cn(
+						"flex flex-col gap-1",
+						// « Sur mesure » : un seul lien, sur toute la largeur du panneau
+						group.id === "app" && (compact ? "sm:col-span-2" : "col-span-2"),
+					)}
+				>
 					<p id={`nav-group-${group.id}`} className={`px-2.5 ${KICKER}`}>
 						{group.label}
 					</p>
