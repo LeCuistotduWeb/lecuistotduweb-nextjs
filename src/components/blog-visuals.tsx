@@ -497,8 +497,14 @@ const euros = (n: number) =>
 const LADDER = [EXPRESS_FORMULA, ...FORMULAS].map((formula, index) => ({
 	title: formula.title,
 	text: formula.tagline,
-	price: `dès ${euros(formula.from)}`,
-	note: index === 0 ? "la plus abordable" : formula.note,
+	price: `dès ${euros(formula.launchPrice ?? formula.from)}`,
+	/** Prix habituel, barré pendant l'offre de lancement */
+	regular: formula.launchPrice ? euros(formula.from) : undefined,
+	note: formula.launchPrice
+		? "prix de lancement"
+		: index === 0
+			? "la plus abordable"
+			: formula.note,
 }));
 
 /** Marches de hauteur croissante, alignées en bas (bureau) */
@@ -557,8 +563,15 @@ function PriceLadder() {
 							<span className="display-title text-lg leading-tight font-bold">
 								{step.title}
 							</span>
-							<span className="display-title text-2xl font-bold whitespace-nowrap tabular-nums sm:text-xl lg:text-2xl">
-								{step.price}
+							<span className="flex flex-col">
+								<span className="display-title text-2xl font-bold whitespace-nowrap tabular-nums sm:text-xl lg:text-2xl">
+									{step.price}
+								</span>
+								{step.regular && (
+									<span className="text-sm font-semibold tabular-nums opacity-70">
+										au lieu de <s>{step.regular}</s>
+									</span>
+								)}
 							</span>
 							<span className="text-sm leading-snug font-medium opacity-80">
 								{step.text}

@@ -5,6 +5,11 @@ export type Formula = {
 	title: string;
 	/** Prix « dès », en euros */
 	from: number;
+	/**
+	 * Prix de lancement, en euros (inférieur à `from`, affiché à la place avec
+	 * `from` barré). Supprimer le champ à la fin de l'offre de lancement.
+	 */
+	launchPrice?: number;
 	tagline: string;
 	features: string[];
 	/** Délai ou précision affiché sous la liste */
@@ -54,13 +59,14 @@ export const FORMULAS: Formula[] = [
 ];
 
 /**
- * Vitrine Express (600 €, fixé par Gaëtan le 2026-12-11) : affichée pour
- * l'instant dans le blog seulement. À déplacer en tête de FORMULAS (page
- * /tarifs) une fois les CGV et la grille tarifaire mises à jour.
+ * Vitrine Express : 690 €, prix de lancement 590 € (fixés par Gaëtan le
+ * 2026-12-11). Affichée pour l'instant dans le blog seulement ; à placer en
+ * tête de FORMULAS (page /tarifs), avec sa liste de prestations et son délai.
  */
 export const EXPRESS_FORMULA: Formula = {
 	title: "Vitrine Express",
-	from: 600,
+	from: 690,
+	launchPrice: 590,
 	tagline: "Une page pour présenter votre activité et être contacté",
 	features: [],
 };
