@@ -5,8 +5,11 @@ import {
 	ListChecks,
 	MapPin,
 	MessageSquareText,
+	Search,
+	Smartphone,
 	Star,
 	Tag,
+	Users,
 } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import type { PhoneScreen } from "#/data/local-pages";
@@ -589,12 +592,181 @@ function PriceLadder() {
 	);
 }
 
+/* ------------------------------------------------------------------ */
+/* Classement local (article « Référencement local… »)                */
+/* ------------------------------------------------------------------ */
+
+const LOCAL_LEVERS = [
+	{ label: "Fiche Google complète", icon: MapPin },
+	{ label: "Une page par service", icon: ListChecks },
+	{ label: "Coordonnées identiques partout", icon: Tag },
+	{ label: "Avis réguliers", icon: MessageSquareText },
+	{ label: "Citations locales", icon: Users },
+	{ label: "Site rapide sur mobile", icon: Smartphone },
+];
+
+/** Un concurrent par levier : 7e sans rien, 1re avec tout coché */
+const COMPETITORS = ["A", "B", "C", "D", "E", "F"];
+
+/** Hauteur d'une ligne de résultat et écart avant les résultats hors carte */
+const ROW = 3.25;
+const PACK_GAP = 2.25;
+const PACK_SIZE = 3;
+
+function LocalRanking() {
+	const [checked, setChecked] = useState<number[]>([]);
+	// Chaque levier fait gagner une place
+	const position = Math.max(0, COMPETITORS.length - checked.length);
+	const rows = COMPETITORS.map((letter) => `Concurrent ${letter}`);
+	rows.splice(position, 0, "Votre entreprise");
+	const onMap = position < PACK_SIZE;
+	// Les étoiles s'allument avec le levier « Avis réguliers »
+	const hasReviews = checked.includes(3);
+
+	return (
+		<VisualFrame
+			kicker="Démo"
+			title="Cochez les leviers, votre entreprise remonte"
+			caption="Exemple fictif et simplifié : Google ne publie pas sa formule, et la distance compte aussi. Mais chaque levier rend votre entreprise plus pertinente ou plus connue à ses yeux."
+		>
+			<div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+				<div className="flex flex-col gap-1">
+					{LOCAL_LEVERS.map((lever, index) => (
+						<CheckRow
+							key={lever.label}
+							checked={checked.includes(index)}
+							onChange={(value) =>
+								setChecked((current) =>
+									value
+										? [...current, index]
+										: current.filter((item) => item !== index),
+								)
+							}
+							aside={
+								<lever.icon className="size-4 text-[#c98a2e] dark:text-[#f2b45a]" />
+							}
+						>
+							{lever.label}
+						</CheckRow>
+					))}
+				</div>
+
+				<div className="flex flex-col gap-4">
+					<p
+						aria-live="polite"
+						className="flex items-baseline justify-between gap-3 text-sm font-bold"
+					>
+						<span className={INK}>
+							{onMap ? "Sur la carte" : "Hors de la carte"}
+						</span>
+						<span className="text-[#8c5a12] tabular-nums dark:text-[#f2b45a]">
+							{position === 0 ? "1er" : `${position + 1}e`} résultat
+						</span>
+					</p>
+
+					{/* Page de résultats, façon Google (décorative) */}
+					<div
+						aria-hidden="true"
+						className="overflow-hidden rounded-2xl border border-[#253c59]/12 bg-[#faf5ec] dark:border-[#f7ebd3]/15 dark:bg-[#253c59]"
+					>
+						<div className="flex items-center gap-2 border-b border-[#253c59]/10 px-4 py-3 text-sm font-semibold dark:border-[#f7ebd3]/10">
+							<Search className="size-4 text-[#4a6a8a] dark:text-[#f7ebd3]/70" />
+							<span className={INK}>électricien près de chez moi</span>
+						</div>
+						<div
+							className="relative m-2"
+							style={{
+								height: `${rows.length * ROW + PACK_GAP}rem`,
+							}}
+						>
+							{/* Encart carte : les trois premières places */}
+							<div
+								className="absolute inset-x-0 top-0 rounded-xl bg-[#253c59]/6 dark:bg-[#f7ebd3]/8"
+								style={{ height: `${PACK_SIZE * ROW}rem` }}
+							/>
+							<p
+								className={`absolute inset-x-0 flex items-center px-3 text-xs font-bold tracking-widest uppercase ${INK_SOFT}`}
+								style={{
+									top: `${PACK_SIZE * ROW}rem`,
+									height: `${PACK_GAP}rem`,
+								}}
+							>
+								Plus bas dans la page
+							</p>
+							{rows.map((name, index) => {
+								const you = name === "Votre entreprise";
+								return (
+									<div
+										key={name}
+										className="absolute inset-x-0 p-1 transition-[top] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+										style={{
+											top: `${index * ROW + (index >= PACK_SIZE ? PACK_GAP : 0)}rem`,
+											height: `${ROW}rem`,
+										}}
+									>
+										<div
+											className={cn(
+												"flex h-full items-center gap-3 rounded-lg px-2 text-sm transition-colors duration-500",
+												you &&
+													"bg-[#f2b45a] text-[#1b314a] shadow-[3px_3px_0_#253c59] dark:shadow-[3px_3px_0_#0d1a29]",
+											)}
+										>
+											{index < PACK_SIZE ? (
+												<MapPin
+													className={cn(
+														"size-4 shrink-0",
+														you
+															? "text-[#1b314a]"
+															: "text-[#c5221f] dark:text-[#f28b82]",
+													)}
+												/>
+											) : (
+												<span className="w-4 shrink-0 text-center text-xs font-bold tabular-nums opacity-60">
+													{index + 1}
+												</span>
+											)}
+											<span
+												className={cn(
+													"min-w-0 flex-1 truncate font-bold",
+													!you && INK,
+												)}
+											>
+												{name}
+											</span>
+											{you ? (
+												<span className="flex">
+													{[0, 1, 2, 3, 4].map((star) => (
+														<Star
+															key={star}
+															className={cn(
+																"size-3",
+																hasReviews ? "fill-current" : "opacity-30",
+															)}
+														/>
+													))}
+												</span>
+											) : (
+												<Placeholder className="w-14" />
+											)}
+										</div>
+									</div>
+								);
+							})}
+						</div>
+					</div>
+				</div>
+			</div>
+		</VisualFrame>
+	);
+}
+
 const VISUALS: Record<VisualName, () => ReactNode> = {
 	"price-ladder": () => <PriceLadder />,
 	"quote-checker": () => <QuoteChecker />,
 	"booking-flow": () => <BookingFlow />,
 	"profile-completer": () => <ProfileCompleter />,
 	"excel-self-check": () => <ExcelSelfCheck />,
+	"local-ranking": () => <LocalRanking />,
 };
 
 /** Visuel nommé dans le Markdown ; rien si le nom est inconnu */
