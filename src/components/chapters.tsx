@@ -92,11 +92,6 @@ export function Chapters() {
 				<HomeHero />
 			</section>
 
-			<Chapter id="projets" wide>
-				{/* Pas de Reveal autour : l'écran épinglé (sticky) doit rester libre */}
-				<ProjectsStory />
-			</Chapter>
-
 			<Chapter id="offre">
 				<Item className="col-span-1 sm:col-span-2 md:col-span-2 md:row-span-2">
 					<FeaturedOffer />
@@ -113,6 +108,11 @@ export function Chapters() {
 				<Item className={FULL} delay={120}>
 					<ProcessCard />
 				</Item>
+			</Chapter>
+
+			<Chapter id="projets" wide>
+				{/* Pas de Reveal autour : l'écran épinglé (sticky) doit rester libre */}
+				<ProjectsStory />
 			</Chapter>
 
 			<Chapter id="profil">

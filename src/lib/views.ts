@@ -6,8 +6,8 @@ import { structuredData } from "#/lib/structured-data";
 // redirigent vers elle.
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
-	{ id: "projets", label: "Réalisations" },
 	{ id: "offre", label: "Offres" },
+	{ id: "projets", label: "Réalisations" },
 	{ id: "profil", label: "À propos" },
 	{ id: "contact", label: "Contact" },
 ] as const;
@@ -29,7 +29,7 @@ export function getViewByHash(hash: string): View {
 export const viewHash = (id: ViewId) => (id === "accueil" ? undefined : id);
 
 // Parcours : les chapitres numérotés (après l'accueil) et leur accroche.
-export const PARCOURS = ["projets", "offre", "profil", "contact"] as const;
+export const PARCOURS = ["offre", "projets", "profil", "contact"] as const;
 export type ParcoursId = (typeof PARCOURS)[number];
 
 export const PARCOURS_CONTENT: Record<
