@@ -67,9 +67,7 @@ const DOORS: Door[] = [
 	},
 	{
 		path: "equipes",
-		// Le parcours Équipes tech n'existe pas encore : l'offre de renfort
-		// est dans le chapitre Offres en attendant
-		hash: "offre",
+		hash: "equipes",
 		icon: Code2,
 		audience: "Équipe produit ou tech",
 		title: "Un renfort fullstack React / Node.js",

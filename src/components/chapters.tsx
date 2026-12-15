@@ -5,8 +5,9 @@ import type { ParcoursId } from "#/lib/views";
 import { AboutTeaser } from "./about-teaser";
 import { CustomOffer, MaintenanceOffer, MetierTiles } from "./commerces";
 import { ContactCard } from "./contact-card";
+import { RenfortCard } from "./equipes";
 import { HomeHero } from "./home-hero";
-import { ProcessCard, SecondaryOffer } from "./offers";
+import { ProcessCard } from "./offers";
 import { ProjectsStory } from "./projects-story";
 import { LocalFooter } from "./site-chrome";
 import { StackBand } from "./stack-band";
@@ -98,13 +99,16 @@ export function Chapters() {
 				<Item className="col-span-1 sm:col-span-2 md:pt-12" delay={240}>
 					<MaintenanceOffer />
 				</Item>
-				{/* Provisoire : l'offre de renfort rejoint le parcours Équipes tech */}
-				<Item className={cn(FULL, "pt-8")} delay={120}>
-					<SecondaryOffer index={0} />
-				</Item>
 				<Item className={FULL} delay={120}>
 					<ProcessCard />
 				</Item>
+			</Chapter>
+
+			<Chapter id="equipes">
+				<Item className={FULL}>
+					<RenfortCard />
+				</Item>
+				<StackBand />
 			</Chapter>
 
 			<Chapter id="projets" wide>
@@ -116,7 +120,6 @@ export function Chapters() {
 				<Item className={FULL}>
 					<AboutTeaser />
 				</Item>
-				<StackBand />
 			</Chapter>
 
 			<Chapter id="contact" className="min-h-svh justify-center pb-16">
