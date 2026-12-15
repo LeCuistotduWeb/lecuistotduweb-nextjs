@@ -51,8 +51,12 @@ test("/cv renders the ATS resume", async ({ page }) => {
 	).toBeVisible();
 	await expect(page.getByText("Développeur Fullstack React/Node.js")).toBeVisible();
 	// La catégorie Tests liste les outils end-to-end
-	await expect(page.getByText(/Cypress/)).toBeVisible();
-	await expect(page.getByText(/Playwright/)).toBeVisible();
+	// (Cypress figure aussi dans les technos d'une expérience : on vise la ligne)
+	await expect(
+		page.getByText("Jest, React Testing Library, Cypress, Playwright"),
+	).toBeVisible();
+	// Chaque expérience liste ses technos
+	await expect(page.getByText("Technos :").first()).toBeVisible();
 	await expect(
 		page.getByRole("button", { name: /Imprimer/ }),
 	).toBeVisible();

@@ -364,6 +364,16 @@ function CvPage() {
 												))}
 											</ul>
 										)}
+										{xp.stack && xp.stack.length > 0 && (
+											<p
+												className={`mt-2 text-sm print:mt-1 print:text-[9.5pt] ${BODY}`}
+											>
+												<span className={`font-semibold ${INK}`}>
+													Technos :
+												</span>{" "}
+												{xp.stack.join(", ")}
+											</p>
+										)}
 									</div>
 								))}
 							</div>

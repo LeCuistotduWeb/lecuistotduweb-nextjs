@@ -833,7 +833,8 @@ html::after {
 @media print {
   canvas,
   .flyer-bg,
-  .flyer-bg-wave {
+  .flyer-bg-wave,
+  html::after {
     display: none !important;
   }
   html,

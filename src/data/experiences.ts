@@ -1,9 +1,11 @@
 export type Experience = {
 	title: string;
 	company: string;
-	/** Format libre : "2023 — présent", "2019 — 2022", etc. */
+	/** Format libre : "janv. 2023 — févr. 2026", "avr. — juin 2017", etc. */
 	period: string;
 	description?: string[];
+	/** Technos utilisées, affichées sur le CV sous les puces */
+	stack?: string[];
 };
 
 /**
@@ -12,18 +14,31 @@ export type Experience = {
  */
 export const EXPERIENCES: Experience[] = [
 	{
+		title: "Développeur fullstack freelance",
+		company: "Le Cuistot du Web",
+		period: "avr. 2026 — aujourd'hui",
+		description: [
+			"Conception et développement d'applications web pour des entreprises et des porteurs de projet",
+			"Interfaces React / TypeScript performantes et faciles à maintenir",
+			"API et back-ends Node.js",
+			"Prototypage rapide pour valider une idée avant d'engager le développement",
+		],
+		stack: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS"],
+	},
+	{
 		title: "Développeur front-end",
 		company: "L'Atelier",
-		period: "2023 — 2026",
+		period: "janv. 2023 — févr. 2026",
 		description: [
 			"Création, analyse et optimisation UI/UX de projets internes (ergonomie, parcours utilisateurs, cohérence visuelle)",
 			"Animation de talks techniques lors des Tech Days internes",
 		],
+		stack: ["React", "TypeScript", "Tailwind CSS", "Radix UI", "Tanstack Query", "React Hook Form", "Zod", "Jest", "React Testing Library"],
 	},
 	{
 		title: "Développeur front-end",
 		company: "FNAC Darty (ESN L'Atelier)",
-		period: "2024 — 2025",
+		period: "sept. 2024 — déc. 2025",
 		description: [
 			"Conception et mise en place de l'architecture frontend modulaire et scalable",
 			"Développement d'interfaces utilisateur modernes et responsives (React/Next.js/TypeScript)",
@@ -38,11 +53,25 @@ export const EXPERIENCES: Experience[] = [
 			"Revues de code et application des bonnes pratiques de clean code",
 			"Accompagnement et montée en compétences des développeurs juniors",
 		],
+		stack: [
+			"React",
+			"Next.js",
+			"TypeScript",
+			"Node.js",
+			"Tailwind CSS",
+			"Radix UI",
+			"React Hook Form",
+			"Zod",
+			"Storybook",
+			"Jest",
+			"React Testing Library",
+			"API REST",
+		],
 	},
 	{
 		title: "Développeur front-end",
 		company: "Infogreffe (ESN L'Atelier)",
-		period: "2023 — 2024",
+		period: "janv. 2023 — sept. 2024",
 		description: [
 			"Refonte complète du site Infogreffe en React, Gatsby et TypeScript",
 			"Parcours utilisateurs et composants du Design System (Storybook), à partir des maquettes",
@@ -50,11 +79,28 @@ export const EXPERIENCES: Experience[] = [
 			"SEO, performances et montée en version des dépendances",
 			"Code reviews, documentation Confluence et partage de connaissances, en Scrum",
 		],
+		stack: [
+			"React",
+			"Gatsby",
+			"TypeScript",
+			"Sass",
+			"Storybook",
+			"Redux",
+			"Redux Thunk",
+			"Formik",
+			"Yup",
+			"Axios",
+			"i18next",
+			"Strapi",
+			"Jest",
+			"Cypress",
+			"API REST",
+		],
 	},
 	{
 		title: "Développeur web",
 		company: "Blissim (ex-Birchbox France)",
-		period: "2019 — 2022",
+		period: "juil. 2019 — août 2022",
 		description: [
 			"Migration du site e-commerce vers une Progressive Web App en React / Next.js",
 			"Parcours clés : abonnement, espace client, boutique, box sur mesure et FAQ",
@@ -62,26 +108,52 @@ export const EXPERIENCES: Experience[] = [
 			"Campagnes marketing : offres promotionnelles, boutique de Noël, opérations saisonnières",
 			"Nouvelle charte graphique, performances et SEO, routes API sur mesure",
 		],
+		stack: [
+			"React",
+			"Next.js",
+			"PWA",
+			"PHP",
+			"Symfony 5",
+			"Twig",
+			"MySQL",
+			"Chart.js",
+			"WordPress",
+			"HTML",
+			"CSS",
+			"JavaScript",
+			"Bootstrap",
+			"API REST",
+		],
 	},
 	{
 		title: "Développeur front-end (stage)",
 		company: "Nomad Education",
-		period: "2018 — 2019",
+		period: "oct. 2018 — avr. 2019",
 		description: [
 			"Migration de l'outil d'administration d'Angular vers Nuxt.js / Vue.js",
 			"Refonte du site vitrine sous Jekyll, de la maquette à l'intégration",
 			"Écrans d'édition du contenu des applications mobiles, branchés sur l'API REST",
 			"Composants Vue sur mesure pour la nouvelle plateforme",
 		],
+		stack: [
+			"Vue.js",
+			"Nuxt.js",
+			"Jekyll",
+			"HTML",
+			"CSS",
+			"Bootstrap",
+			"API REST",
+		],
 	},
 	{
 		title: "Webdesigner (Stage)",
 		company: "Arkade Communication",
-		period: "2017",
+		period: "avr. — juin 2017",
 		description: [
 			"Amélioration de l'UX/UI et correction de bugs d'un site WordPress",
 			"Création du visuel d'habillage d'un véhicule utilitaire",
 		],
+		stack: ["WordPress", "HTML", "CSS", "Photoshop", "Illustrator"],
 	},
 ];
 
