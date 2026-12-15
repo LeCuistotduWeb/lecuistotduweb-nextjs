@@ -6,7 +6,7 @@ import { structuredData } from "#/lib/structured-data";
 // redirigent vers elle.
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
-	{ id: "offre", label: "Offres" },
+	{ id: "offre", label: "Commerces" },
 	{ id: "projets", label: "Réalisations" },
 	{ id: "profil", label: "À propos" },
 	{ id: "contact", label: "Contact" },
@@ -42,9 +42,9 @@ export const PARCOURS_CONTENT: Record<
 			"Boutique en ligne, SaaS, site vitrine ou application mobile : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
 	},
 	offre: {
-		headline: "Ce que je peux faire pour vous.",
+		headline: "Un site qui répond à votre besoin.",
 		text: () =>
-			"Renfort de votre équipe, projet clé en main ou évolution de votre site existant : une offre claire, sur devis.",
+			"Commerçants, artisans, TPE et PME : un site clair et bien placé sur Google.",
 	},
 	profil: {
 		headline: "Un développeur près de chez vous.",

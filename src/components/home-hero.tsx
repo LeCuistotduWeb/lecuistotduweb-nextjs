@@ -10,7 +10,6 @@ import {
 	Store,
 } from "lucide-react";
 import { siteConfig } from "#/config";
-import { FORMULAS, formatEuros } from "#/data/pricing";
 import { trackEvent } from "#/lib/analytics";
 import { bookingUrl, openBooking } from "#/lib/booking";
 import {
@@ -45,8 +44,6 @@ const CHIPS = [
 	},
 ];
 
-const FROM_PRICE = Math.min(...FORMULAS.map((formula) => formula.from));
-
 type Door = {
 	path: "commerces" | "equipes";
 	/** Ancre du parcours sur l'accueil */
@@ -66,7 +63,7 @@ const DOORS: Door[] = [
 		audience: "Commerce, TPE ou PME",
 		title: "Un site qui vous amène des clients",
 		text: `Un site vitrine trouvé sur Google à ${siteConfig.local.city} et dans l'Eure, ou une application sur mesure.`,
-		tag: `Dès ${formatEuros(FROM_PRICE)}`,
+		tag: "Devis gratuit",
 	},
 	{
 		path: "equipes",
@@ -77,7 +74,7 @@ const DOORS: Door[] = [
 		audience: "Équipe produit ou tech",
 		title: "Un renfort fullstack React / Node.js",
 		text: "8 ans sur des produits à fort trafic, en régie sur site à Paris ou à distance.",
-		tag: "Sur devis",
+		tag: "En régie",
 	},
 ];
 

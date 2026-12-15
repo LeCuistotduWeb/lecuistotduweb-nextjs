@@ -3,14 +3,10 @@ import { Reveal } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 import type { ParcoursId } from "#/lib/views";
 import { AboutTeaser } from "./about-teaser";
+import { CustomOffer, MaintenanceOffer, MetierTiles } from "./commerces";
 import { ContactCard } from "./contact-card";
 import { HomeHero } from "./home-hero";
-import {
-	FeaturedOffer,
-	ProcessCard,
-	SecondaryOffer,
-	ServicesCard,
-} from "./offers";
+import { ProcessCard, SecondaryOffer } from "./offers";
 import { ProjectsStory } from "./projects-story";
 import { LocalFooter } from "./site-chrome";
 import { StackBand } from "./stack-band";
@@ -93,17 +89,18 @@ export function Chapters() {
 			</section>
 
 			<Chapter id="offre">
-				<Item className="col-span-1 sm:col-span-2 md:col-span-2 md:row-span-2">
-					<FeaturedOffer />
+				<Item className={FULL}>
+					<MetierTiles />
 				</Item>
-				<Item className="col-span-1 md:col-span-2" delay={120}>
+				<Item className="col-span-1 pt-8 sm:col-span-2 md:pt-12" delay={120}>
+					<CustomOffer />
+				</Item>
+				<Item className="col-span-1 sm:col-span-2 md:pt-12" delay={240}>
+					<MaintenanceOffer />
+				</Item>
+				{/* Provisoire : l'offre de renfort rejoint le parcours Équipes tech */}
+				<Item className={cn(FULL, "pt-8")} delay={120}>
 					<SecondaryOffer index={0} />
-				</Item>
-				<Item className="col-span-1 md:col-span-2" delay={240}>
-					<SecondaryOffer index={1} />
-				</Item>
-				<Item className={FULL} delay={120}>
-					<ServicesCard />
 				</Item>
 				<Item className={FULL} delay={120}>
 					<ProcessCard />
