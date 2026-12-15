@@ -1,5 +1,3 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
@@ -83,42 +81,15 @@ function Chapter({
 	);
 }
 
-function ScrollCue() {
-	return (
-		<Reveal
-			variant="fade"
-			delay={900}
-			className="hidden md:flex justify-center"
-		>
-			<Link
-				to="/"
-				hash="projets"
-				resetScroll={false}
-				hashScrollIntoView={false}
-				className="group flex flex-col items-center gap-1 text-sm font-semibold"
-			>
-				<span className="text-[#253c59]/70 group-hover:text-[#253c59] dark:text-[#f7ebd3]/75 dark:group-hover:text-[#f7ebd3] transition-colors">
-					Voir mes projets
-				</span>
-				<ChevronDown
-					aria-hidden="true"
-					className="scroll-cue-arrow size-5 text-[#c98a2e] dark:text-[#f2b45a]"
-				/>
-			</Link>
-		</Reveal>
-	);
-}
-
 export function Chapters() {
 	return (
 		<>
 			<section
 				id="accueil"
 				aria-label="Présentation"
-				className="scroll-mt-4 sm:scroll-mt-20 flex min-h-[calc(100svh-6rem)] md:min-h-[calc(100svh-9rem)] flex-col justify-center gap-10 pb-10 md:pb-16"
+				className="scroll-mt-4 sm:scroll-mt-20"
 			>
 				<HomeHero />
-				<ScrollCue />
 			</section>
 
 			<Chapter id="projets" wide>

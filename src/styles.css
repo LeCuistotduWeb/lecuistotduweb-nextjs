@@ -730,27 +730,6 @@ html::after {
     );
 }
 
-/* Experience — "scroll" cue under the hero */
-.scroll-cue-arrow {
-  animation: scroll-cue 1.8s ease-in-out infinite;
-}
-@keyframes scroll-cue {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.6;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue-arrow {
-    animation: none;
-  }
-}
-
 /* Experience — bandes de la stack qui défilent en boucle */
 @keyframes stack-marquee {
   to {

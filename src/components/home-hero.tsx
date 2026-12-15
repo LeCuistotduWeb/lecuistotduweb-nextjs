@@ -4,10 +4,13 @@ import {
 	Award,
 	CalendarDays,
 	Code2,
+	Laptop,
+	type LucideIcon,
 	MapPin,
-	Server,
+	Store,
 } from "lucide-react";
 import { siteConfig } from "#/config";
+import { FORMULAS, formatEuros } from "#/data/pricing";
 import { trackEvent } from "#/lib/analytics";
 import { bookingUrl, openBooking } from "#/lib/booking";
 import {
@@ -22,21 +25,100 @@ import { OrbitAvatar } from "./orbit-avatar";
 // Hero de l'accueil, dans l'esprit du flyer : fond uni (crème / bleu nuit
 // selon le thème), titre empilé crème / jaune, avatar orbital (cible du
 // vol de l'avatar à la fin de l'écran de chargement) et pastilles flottantes.
+// Deux « portes » orientent chaque public vers son parcours sur la page.
 
 const CHIPS = [
-	{ icon: Code2, label: "React / Next.js", className: "top-[6%] -left-[12%]" },
-	{
-		icon: Server,
-		label: "Node.js · TypeScript",
-		className: "top-[24%] -right-[16%]",
-	},
 	{
 		icon: Award,
 		label: "8 ans d'expérience",
-		className: "bottom-[20%] -left-[18%]",
+		className: "top-[10%] -left-[14%]",
 	},
-	{ icon: MapPin, label: "Vernon (27)", className: "bottom-[4%] -right-[6%]" },
+	{
+		icon: MapPin,
+		label: `${siteConfig.local.city} (27)`,
+		className: "top-[40%] -right-[14%]",
+	},
+	{
+		icon: Laptop,
+		label: "Paris · à distance",
+		className: "bottom-[8%] -left-[10%]",
+	},
 ];
+
+const FROM_PRICE = Math.min(...FORMULAS.map((formula) => formula.from));
+
+type Door = {
+	path: "commerces" | "equipes";
+	/** Ancre du parcours sur l'accueil */
+	hash: string;
+	icon: LucideIcon;
+	audience: string;
+	title: string;
+	text: string;
+	tag: string;
+};
+
+const DOORS: Door[] = [
+	{
+		path: "commerces",
+		hash: "offre",
+		icon: Store,
+		audience: "Commerce, TPE ou PME",
+		title: "Un site qui vous amène des clients",
+		text: `Un site vitrine trouvé sur Google à ${siteConfig.local.city} et dans l'Eure, ou une application sur mesure.`,
+		tag: `Dès ${formatEuros(FROM_PRICE)}`,
+	},
+	{
+		path: "equipes",
+		// Le parcours Équipes tech n'existe pas encore : l'offre de renfort
+		// est dans le chapitre Offres en attendant
+		hash: "offre",
+		icon: Code2,
+		audience: "Équipe produit ou tech",
+		title: "Un renfort fullstack React / Node.js",
+		text: "8 ans sur des produits à fort trafic, en régie sur site à Paris ou à distance.",
+		tag: "Sur devis",
+	},
+];
+
+function HeroDoor({ door }: { door: Door }) {
+	const Icon = door.icon;
+	return (
+		<Link
+			to="/"
+			hash={door.hash}
+			resetScroll={false}
+			hashScrollIntoView={false}
+			onClick={() => trackEvent("click_hero_path", { path: door.path })}
+			className="group flex flex-col gap-3 rounded-2xl border-2 border-[#253c59] bg-white p-5 shadow-[5px_6px_0_#253c59] transition-transform hover:-translate-y-0.5 dark:border-[#f7ebd3]/25 dark:bg-[#1b314a] dark:shadow-[5px_6px_0_#0f1b2a]"
+		>
+			<span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
+				<Icon aria-hidden="true" className="size-4 shrink-0 text-[#f25353]" />
+				{door.audience}
+			</span>
+			<span className="display-title text-lg font-bold leading-snug text-[#253c59] dark:text-[#f7ebd3]">
+				{door.title}
+			</span>
+			<span className="text-sm leading-relaxed text-[#253c59]/75 dark:text-[#f7ebd3]/75">
+				{door.text}
+			</span>
+			<span className="mt-auto flex items-center justify-between gap-3 pt-1">
+				<span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+					<span className="text-[#8c5a12] dark:text-[#f2b45a]">
+						Voir l'offre
+					</span>
+					<ArrowRight
+						aria-hidden="true"
+						className="size-4 text-[#8c5a12] transition-transform group-hover:translate-x-0.5 dark:text-[#f2b45a]"
+					/>
+				</span>
+				<span className="whitespace-nowrap rounded-full bg-[#f2b45a]/25 px-2.5 py-0.5 text-xs font-bold text-[#253c59] dark:bg-[#f2b45a]/15 dark:text-[#f2b45a]">
+					{door.tag}
+				</span>
+			</span>
+		</Link>
+	);
+}
 
 export function HomeHero() {
 	const avatarParallax = useParallax<HTMLDivElement>(-0.08);
@@ -72,23 +154,7 @@ export function HomeHero() {
 						/>
 					</span>
 				</h1>
-				<Reveal
-					as="p"
-					variant="rise"
-					delay={600}
-					className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 md:text-xl dark:text-[#f7ebd3]/85"
-				>
-					Je conçois et fais évoluer vos applications web, du front-end React /
-					Next.js au back-end Node.js, jusqu'à la mise en production. Plus de 8
-					ans d'expérience sur des produits à fort trafic : en renfort de votre
-					équipe, sur site à Paris ou à distance, en projet clé en main, ou pour
-					le site de votre commerce à Vernon et dans l'Eure.
-				</Reveal>
-				<Reveal
-					variant="rise"
-					delay={750}
-					className="flex flex-wrap items-center gap-3"
-				>
+				<Reveal variant="rise" delay={600}>
 					{bookingUrl && (
 						<a
 							href={bookingUrl}
@@ -104,22 +170,17 @@ export function HomeHero() {
 							<span className="text-[#1b314a]">Discutons de votre projet</span>
 						</a>
 					)}
-					<Link
-						to="/"
-						hash="projets"
-						resetScroll={false}
-						hashScrollIntoView={false}
-						onClick={() => trackEvent("click_hero_projects")}
-						className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#253c59]/30 px-6 py-3 font-semibold transition-colors hover:border-[#253c59] hover:bg-[#253c59]/5 dark:border-[#f7ebd3]/40 dark:hover:border-[#f7ebd3] dark:hover:bg-[#f7ebd3]/10 sm:w-auto"
-					>
-						<span className="text-[#253c59] dark:text-[#f7ebd3]">
-							Voir mes réalisations
-						</span>
-						<ArrowRight
-							aria-hidden="true"
-							className="size-4 text-[#253c59] transition-transform dark:text-[#f7ebd3] group-hover:translate-x-0.5"
-						/>
-					</Link>
+				</Reveal>
+				<Reveal
+					as="nav"
+					variant="rise"
+					delay={750}
+					aria-label="Choisir votre parcours"
+					className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+				>
+					{DOORS.map((door) => (
+						<HeroDoor key={door.path} door={door} />
+					))}
 				</Reveal>
 			</div>
 
