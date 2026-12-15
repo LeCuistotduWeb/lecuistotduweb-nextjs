@@ -57,6 +57,7 @@ export const EXPERIENCES: Experience[] = [
 			"React",
 			"Next.js",
 			"TypeScript",
+			"Node.js",
 			"Tailwind CSS",
 			"Radix UI",
 			"React Hook Form",
