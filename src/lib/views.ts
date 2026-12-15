@@ -51,7 +51,7 @@ export const PARCOURS_CONTENT: Record<
 	projets: {
 		headline: "Des projets réalisés avec soin.",
 		text: () =>
-			"Boutique en ligne, SaaS, site vitrine ou application mobile : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
+			"Des sites pour des indépendants, des produits à fort trafic pour des grandes équipes : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
 	},
 	offre: {
 		headline: "Un site qui répond à votre besoin.",
