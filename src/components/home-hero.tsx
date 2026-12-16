@@ -141,8 +141,8 @@ export function HomeHero() {
 					className="absolute top-1/2 left-1/2 size-[110%] max-w-[34rem] -translate-1/2 rounded-full bg-[radial-gradient(circle,#f2535333,transparent_65%)] blur-2xl"
 				/>
 				<div ref={avatarParallax} className="relative">
-					{/* Pas de révélation : l'avatar de l'écran de chargement atterrit ici */}
-					<div data-avatar-target>
+					{/* Pas de révélation : l'avatar s'affiche dès le premier rendu */}
+					<div>
 						<OrbitAvatar
 							size={380}
 							text="LE CUISTOT DU WEB"

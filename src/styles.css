@@ -432,41 +432,6 @@ a {
   }
 }
 
-/* Experience — fake loading screen (once per session, see __root head script).
-   html.intro-skip hides it before first paint; without JS it fades out after
-   6 s on its own. */
-.intro-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  animation: intro-failsafe 400ms ease 6s forwards;
-}
-.intro-loader-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(700px 420px at 50% 40%, var(--hero-a), transparent 70%),
-    var(--bg-base);
-}
-html.intro-skip .intro-loader {
-  display: none;
-}
-html.intro-playing [data-avatar-target] {
-  visibility: hidden;
-}
-@keyframes intro-failsafe {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 /* Halo du chapitre : dérive en sens inverse du fond pour donner de la profondeur */
 @keyframes ambient-counter-drift {
   0% {

@@ -8,7 +8,6 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AiCard } from "#/components/ai-card";
 import { Chapters } from "#/components/chapters";
-import { IntroLoader } from "#/components/intro-loader";
 import { ViewNav } from "#/components/view-nav";
 import { trackEvent } from "#/lib/analytics";
 import { useStartScrollAnimations } from "#/lib/scroll-animations/react";
@@ -39,8 +38,10 @@ function ViewsLayout() {
 	const navigate = useNavigate();
 	const router = useRouter();
 	const [active, setActive] = useState<ViewId>(routeView);
-	const [introDone, setIntroDone] = useState(false);
-	useStartScrollAnimations(introDone);
+	useStartScrollAnimations(true);
+	// L'assistant IA n'est monté qu'après l'hydratation
+	const [mounted, setMounted] = useState(false);
+	useEffect(() => setMounted(true), []);
 
 	// Défilement lancé par nous : le suivi du scroll est suspendu pendant ce temps
 	const programmatic = useRef(false);
@@ -123,7 +124,6 @@ function ViewsLayout() {
 
 	return (
 		<>
-			<IntroLoader onDone={() => setIntroDone(true)} />
 			<main className="min-h-screen px-4 pt-4 pb-4 md:px-10 md:pt-10 md:pb-10">
 				{/* Halo d'ambiance par chapitre (voir .chapter-ambient dans styles.css) */}
 				{PARCOURS.map((id) => (
@@ -144,7 +144,7 @@ function ViewsLayout() {
 					<Outlet />
 				</div>
 			</main>
-			{introDone && <AiCard />}
+			{mounted && <AiCard />}
 		</>
 	);
 }

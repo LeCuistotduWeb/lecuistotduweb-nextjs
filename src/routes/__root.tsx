@@ -97,11 +97,10 @@ function NotFound() {
 
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})();`;
 
-// Avant le premier rendu : faut-il jouer l'écran de chargement (une fois par
-// session, pages en chapitres uniquement, pas si mouvement réduit) et cacher
-// les éléments à révéler au scroll ? Si le JS de l'app n'a pas démarré après
-// 4 s, on réaffiche tout (secours).
-const experienceScript = `(function(){var d=document.documentElement;try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.hostname.indexOf('rangeo.')!==0&&/^\\/(projets|offre|contact)?\\/?$/.test(location.pathname);if(!r){d.classList.add('reveal-ready');setTimeout(function(){if(!window.__lcdwAnim)d.classList.remove('reveal-ready')},4000)}if(r||!p||sessionStorage.getItem('lcdw-intro-seen'))d.classList.add('intro-skip');else d.classList.add('intro-playing')}catch(e){d.classList.add('intro-skip')}})();`;
+// Avant le premier rendu : cacher les éléments à révéler au scroll (pas si
+// mouvement réduit). Si le JS de l'app n'a pas démarré après 4 s, on
+// réaffiche tout (secours).
+const experienceScript = `(function(){var d=document.documentElement;try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('reveal-ready');setTimeout(function(){if(!window.__lcdwAnim)d.classList.remove('reveal-ready')},4000)}}catch(e){}})();`;
 
 // GA4 uniquement après accord du visiteur (voir #/lib/consent)
 const gaScript = consentScript(import.meta.env.PROD);
@@ -118,11 +117,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<head>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: inline theme init must run before paint */}
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
-				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: intro / reveal init must run before paint */}
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: reveal init must run before paint */}
 				<script dangerouslySetInnerHTML={{ __html: experienceScript }} />
-				<noscript>
-					<style>{".intro-loader{display:none}"}</style>
-				</noscript>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: GA4 init, soumis au consentement */}
 				<script dangerouslySetInnerHTML={{ __html: gaScript }} />
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: AI agent signal */}

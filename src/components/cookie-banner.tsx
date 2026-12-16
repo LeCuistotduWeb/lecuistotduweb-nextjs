@@ -27,24 +27,8 @@ export function CookieBanner() {
 			requestAnimationFrame(() => setShown(true));
 		};
 		const unsubscribe = onConsentBannerOpen(show);
-		if (getConsent() !== null) return unsubscribe;
-
-		const root = document.documentElement;
-		if (!root.classList.contains("intro-playing")) {
-			show();
-			return unsubscribe;
-		}
-		const observer = new MutationObserver(() => {
-			if (root.classList.contains("intro-playing")) return;
-			observer.disconnect();
-			// Laisse l'accueil se dévoiler avant d'apparaître
-			setTimeout(show, 900);
-		});
-		observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-		return () => {
-			observer.disconnect();
-			unsubscribe();
-		};
+		if (getConsent() === null) show();
+		return unsubscribe;
 	}, []);
 
 	if (!open) return null;
