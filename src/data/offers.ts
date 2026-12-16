@@ -8,7 +8,8 @@ export type Offer = {
 	pricingHash?: "creation" | "maintenance";
 };
 
-/** Offre principale, mise en avant dans le chapitre Offre. */
+/** Offres décrites dans les données structurées (structured-data.ts) ; le
+ * renfort sert aussi à la page /developpeur-react-node. */
 export const FEATURED_OFFER: Offer = {
 	title: "Projet sur mesure",
 	text: "Application web, SaaS, e-commerce ou site vitrine, de la conception à la mise en ligne.",

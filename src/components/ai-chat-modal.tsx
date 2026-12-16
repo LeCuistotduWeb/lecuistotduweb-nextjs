@@ -14,7 +14,7 @@ import type { AIErrorReason, AIMessage } from "#/lib/ai/types";
 import { trackEvent } from "#/lib/analytics";
 import { cn } from "#/lib/utils";
 import { chatFn } from "#/server/chat";
-import { QuoteDialog } from "./contact-actions";
+import { ContactDialog } from "./contact-dialog";
 
 const STORAGE_KEY = "lcdw-chat-history";
 
@@ -399,11 +399,10 @@ export function AiChatModal({
 				</DialogContent>
 			</Dialog>
 			{contactOpen && (
-				<QuoteDialog
+				<ContactDialog
 					open={contactOpen}
 					onOpenChange={setContactOpen}
-					topic=""
-					variant="contact"
+					source="ai-chat"
 				/>
 			)}
 		</>

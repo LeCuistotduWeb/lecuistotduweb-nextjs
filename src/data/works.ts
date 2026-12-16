@@ -75,7 +75,6 @@ export const WORKS: Work[] = [
 	{
 		label: "Infogreffe",
 		kind: "entreprise",
-		featured: 2,
 		description:
 			"Refonte complète du site Infogreffe, optimisation des performances et du référencement, et création d'un éditeur de pages personnalisées pour les équipes éditoriales.",
 		src: "/works/miniature-site-web-portfolio-infogreffe-1280.webp",
@@ -142,7 +141,6 @@ export const WORKS: Work[] = [
 	{
 		label: "Blissim",
 		kind: "entreprise",
-		featured: 3,
 		description:
 			"Refonte et migration du site e-commerce, parcours clés, campagnes marketing et application analytics interne.",
 		src: "/works/miniature-site-web-1280.webp",
@@ -186,7 +184,6 @@ export const WORKS: Work[] = [
 	{
 		label: "Mon VDI Assistant",
 		kind: "perso",
-		featured: 1,
 		description:
 			"Développement d'un SaaS complet pour les vendeurs à domicile (VDI) : clients, commandes, réunions et statistiques. La boîte à outils pour gérer son activité et gagner du temps.",
 		src: "/works/mon-vdi-assistant-miniature-1280.webp",
@@ -244,6 +241,7 @@ export const WORKS: Work[] = [
 	{
 		label: "La Classe de Fleur",
 		kind: "freelance",
+		featured: 2,
 		description:
 			"Plateforme pour apprendre le français : formations en ligne, boutique d'e-books et paiement Stripe.",
 		src: "/works/miniature-site-web-laclassedefleur-1280.webp",
@@ -267,6 +265,7 @@ export const WORKS: Work[] = [
 	{
 		label: "Le Poudrier de Fleur",
 		kind: "freelance",
+		featured: 1,
 		description: "Identité visuelle créée de zéro et refonte complète du site.",
 		src: "/works/miniature-lepoudrierdefleur-1280.webp",
 		srcSet:
@@ -286,6 +285,7 @@ export const WORKS: Work[] = [
 	{
 		label: "Marie Jade",
 		kind: "freelance",
+		featured: 3,
 		description:
 			"Portfolio sur mesure qui met en scène le parcours de la danseuse Marie Jade Helmlinger.",
 		src: "/works/miniature-marie-hlg-portfolio-1280.webp",

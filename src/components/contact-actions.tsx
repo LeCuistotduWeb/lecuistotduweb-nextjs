@@ -22,29 +22,15 @@ const STRONG = "text-[#253c59] dark:text-white";
 /** Marqueur des groupes de boutons suivis par la barre flottante */
 const GROUP_ATTR = "data-contact-actions";
 
-const DIALOG_TEXT = {
-	devis: {
-		title: "Demander un devis",
-		text: "Quelques mots sur votre activité et votre projet suffisent pour que je revienne vers vous avec un devis clair.",
-	},
-	contact: {
-		title: "Me contacter",
-		text: "Une question, un projet, une idée à creuser ? Laissez-moi un message, je vous réponds rapidement.",
-	},
-};
-
 export function QuoteDialog({
 	open,
 	onOpenChange,
 	topic = "Demande de devis",
-	variant = "devis",
 }: {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	/** Sujet pré-rempli du formulaire */
 	topic?: string;
-	/** `contact` : prise de contact générale (en-tête des pages) */
-	variant?: keyof typeof DIALOG_TEXT;
 }) {
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -56,10 +42,11 @@ export function QuoteDialog({
 					<DialogTitle
 						className={`display-title text-3xl font-bold leading-tight md:text-4xl ${STRONG}`}
 					>
-						{DIALOG_TEXT[variant].title}
+						Demander un devis
 					</DialogTitle>
 					<DialogDescription className="font-medium leading-relaxed text-[#4a6a8a] dark:text-[#a1adbc]">
-						{DIALOG_TEXT[variant].text}
+						Quelques mots sur votre activité et votre projet suffisent pour que
+						je revienne vers vous avec un devis clair.
 					</DialogDescription>
 				</div>
 				<ContactForm defaultTopic={topic} />

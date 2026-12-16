@@ -1,13 +1,16 @@
 import { z } from "zod";
 
 // Sujets proposés en suggestions du champ « Sujet » (saisie libre possible)
-// Les trois premiers reprennent les offres du chapitre Offre (voir offers.tsx)
 export const CONTACT_TOPICS = [
-	"Renfort fullstack React / Node.js",
+	"Création de site",
 	"Projet sur mesure",
 	"Maintenance et évolutions",
+	"Poste ou mission (CDI, CDD, freelance)",
 	"Autre",
 ] as const;
+
+// Sujet pré-rempli depuis la page /developpeur-react-node
+export const JOB_TOPIC = CONTACT_TOPICS[3];
 
 // Un lien « En parler » d'une offre pré-remplit le sujet du formulaire. Le
 // formulaire est déjà monté plus bas dans la page : un simple événement suffit.

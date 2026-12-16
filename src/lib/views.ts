@@ -6,8 +6,8 @@ import { structuredData } from "#/lib/structured-data";
 // redirigent vers elle.
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
+	{ id: "offre", label: "Entreprises" },
 	{ id: "projets", label: "Réalisations" },
-	{ id: "offre", label: "Offres" },
 	{ id: "profil", label: "À propos" },
 	{ id: "contact", label: "Contact" },
 ] as const;
@@ -29,7 +29,7 @@ export function getViewByHash(hash: string): View {
 export const viewHash = (id: ViewId) => (id === "accueil" ? undefined : id);
 
 // Parcours : les chapitres numérotés (après l'accueil) et leur accroche.
-export const PARCOURS = ["projets", "offre", "profil", "contact"] as const;
+export const PARCOURS = ["offre", "projets", "profil", "contact"] as const;
 export type ParcoursId = (typeof PARCOURS)[number];
 
 export const PARCOURS_CONTENT: Record<
@@ -39,22 +39,22 @@ export const PARCOURS_CONTENT: Record<
 	projets: {
 		headline: "Des projets réalisés avec soin.",
 		text: () =>
-			"Boutique en ligne, SaaS, site vitrine ou application mobile : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
+			"Boutique, formation en ligne ou portfolio : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
 	},
 	offre: {
-		headline: "Ce que je peux faire pour vous.",
+		headline: "Un site qui répond à votre besoin.",
 		text: () =>
-			"Renfort de votre équipe, projet clé en main ou évolution de votre site existant : une offre claire, sur devis.",
+			"Commerçants, artisans, TPE et PME : un site clair et bien placé sur Google.",
 	},
 	profil: {
-		headline: "Un développeur près de chez vous.",
+		headline: "Un seul interlocuteur, du début à la fin.",
 		text: () =>
-			`Basé à ${siteConfig.local.city}, je travaille avec les entreprises de Normandie, de Paris et de toute la France. Un seul interlocuteur, du premier café à la mise en ligne.`,
+			`Basé à ${siteConfig.local.city}, je vous accompagne du premier échange à la mise en ligne, en Normandie ou à distance.`,
 	},
 	contact: {
 		headline: "Parlons de votre besoin.",
 		text: () =>
-			"Un projet à lancer, une appli à faire évoluer, un renfort pour votre équipe ? Contactez-moi pour en discuter.",
+			"Un site à créer, une application à faire évoluer ? Contactez-moi pour en discuter.",
 	},
 };
 

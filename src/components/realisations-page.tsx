@@ -115,7 +115,7 @@ function FilterBar({
 	);
 }
 
-function WorkCard({
+export function WorkCard({
 	work,
 	index,
 	delay,
