@@ -1,10 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-	ArrowRight,
-	FileSpreadsheet,
-	LifeBuoy,
-	type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, FileSpreadsheet, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { EXCEL_APP } from "#/data/excel-app";
 import { getLocalPage } from "#/data/local-pages";
@@ -16,7 +11,7 @@ import { IconDot } from "./flyer";
 import { PhoneMockup } from "./local-showcase";
 
 // Parcours « Commerces et entreprises » de l'accueil : sites par métier avec un
-// aperçu du site type, puis projet sur mesure et maintenance. Aucun prix ici :
+// aperçu du site type, puis projet sur mesure. Aucun prix ici :
 // ils restent sur /tarifs.
 
 const PATH = "commerces";
@@ -172,8 +167,6 @@ function SmallOffer({
 const LINK_TEXT = "text-[#8c5a12] dark:text-[#f2b45a]";
 const LINK_ARROW =
 	"size-4 text-[#8c5a12] transition-transform group-hover/link:translate-x-0.5 dark:text-[#f2b45a]";
-const SOFT_LINK =
-	"text-[#4a6a8a] underline-offset-4 group-hover/link:text-[#253c59] group-hover/link:underline dark:text-[#a1adbc] dark:group-hover/link:text-white";
 
 function ContactLink({ topic }: { topic: string }) {
 	return (
@@ -213,29 +206,6 @@ export function CustomOffer() {
 				<ArrowRight aria-hidden="true" className={LINK_ARROW} />
 			</Link>
 			<ContactLink topic="Projet sur mesure" />
-		</SmallOffer>
-	);
-}
-
-/** Maintenance du site, au mois */
-export function MaintenanceOffer() {
-	return (
-		<SmallOffer
-			icon={LifeBuoy}
-			title="Maintenance"
-			text="Hébergement, mises à jour, sauvegardes et une heure de petites modifications chaque mois, sans engagement. Votre site existant aussi, même sous WordPress."
-		>
-			<ContactLink topic="Maintenance et évolutions" />
-			<Link
-				to="/tarifs"
-				hash="maintenance"
-				onClick={() =>
-					trackEvent("click_pricing", { from: "home", offer: "Maintenance" })
-				}
-				className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold"
-			>
-				<span className={SOFT_LINK}>Voir le détail</span>
-			</Link>
 		</SmallOffer>
 	);
 }

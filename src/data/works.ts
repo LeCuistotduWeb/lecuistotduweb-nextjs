@@ -14,7 +14,7 @@ export type WorkAudience = "commerces" | "equipes";
 
 /** Parcours de l'accueil auquel répond le projet (étiquette du carrousel). */
 export const WORK_AUDIENCES: Record<WorkAudience, string> = {
-	commerces: "Commerces",
+	commerces: "Entreprises",
 	equipes: "Équipes tech",
 };
 

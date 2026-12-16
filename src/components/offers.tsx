@@ -12,15 +12,6 @@ export function ProcessCard({ className }: { className?: string }) {
 	const progress = useScrollProgress<HTMLOListElement>();
 	return (
 		<BentoCard className={cn("flex flex-col gap-8 p-6 md:p-10", className)}>
-			<div className="flex flex-col gap-2">
-				<h3 className="display-title text-2xl md:text-3xl font-bold text-[#253c59] dark:text-[#f7ebd3]">
-					Votre projet, étape par étape
-				</h3>
-				<span
-					aria-hidden="true"
-					className="h-1 w-12 rounded-full bg-[#f2b45a]"
-				/>
-			</div>
 			<ol
 				ref={progress}
 				className="relative grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6"

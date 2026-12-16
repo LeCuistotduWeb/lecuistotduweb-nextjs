@@ -3,7 +3,7 @@ import { Reveal } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 import type { ParcoursId } from "#/lib/views";
 import { AboutTeaser } from "./about-teaser";
-import { CustomOffer, MaintenanceOffer, MetierTiles } from "./commerces";
+import { CustomOffer, MetierTiles } from "./commerces";
 import { ContactCard } from "./contact-card";
 import { RenfortCard } from "./equipes";
 import { HomeHero } from "./home-hero";
@@ -93,14 +93,8 @@ export function Chapters() {
 				<Item className={FULL}>
 					<MetierTiles />
 				</Item>
-				<Item className="col-span-1 pt-8 sm:col-span-2 md:pt-12" delay={120}>
+				<Item className={cn(FULL, "pt-8 md:pt-12")} delay={120}>
 					<CustomOffer />
-				</Item>
-				<Item className="col-span-1 sm:col-span-2 md:pt-12" delay={240}>
-					<MaintenanceOffer />
-				</Item>
-				<Item className={FULL} delay={120}>
-					<ProcessCard />
 				</Item>
 			</Chapter>
 
@@ -119,6 +113,12 @@ export function Chapters() {
 			<Chapter id="profil">
 				<Item className={FULL}>
 					<AboutTeaser />
+				</Item>
+			</Chapter>
+
+			<Chapter id="methode">
+				<Item className={FULL}>
+					<ProcessCard />
 				</Item>
 			</Chapter>
 

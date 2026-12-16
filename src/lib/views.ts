@@ -6,10 +6,11 @@ import { structuredData } from "#/lib/structured-data";
 // redirigent vers elle.
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
-	{ id: "offre", label: "Commerces" },
+	{ id: "offre", label: "Entreprises" },
 	{ id: "equipes", label: "Équipes tech" },
 	{ id: "projets", label: "Réalisations" },
 	{ id: "profil", label: "À propos" },
+	{ id: "methode", label: "Méthode" },
 	{ id: "contact", label: "Contact" },
 ] as const;
 
@@ -35,6 +36,7 @@ export const PARCOURS = [
 	"equipes",
 	"projets",
 	"profil",
+	"methode",
 	"contact",
 ] as const;
 export type ParcoursId = (typeof PARCOURS)[number];
@@ -59,9 +61,13 @@ export const PARCOURS_CONTENT: Record<
 			"Commerçants, artisans, TPE et PME : un site clair et bien placé sur Google.",
 	},
 	profil: {
-		headline: "Un développeur près de chez vous.",
+		headline: "Un seul interlocuteur, du début à la fin.",
 		text: () =>
-			`Basé à ${siteConfig.local.city}, je travaille avec les entreprises de Normandie, de Paris et de toute la France. Un seul interlocuteur, du premier café à la mise en ligne.`,
+			`Basé à ${siteConfig.local.city}, j'accompagne aussi bien les commerces de Normandie que des équipes tech à Paris ou à distance.`,
+	},
+	methode: {
+		headline: "Comment ça se passe ?",
+		text: () => "Trois étapes simples, du premier appel à la mise en ligne.",
 	},
 	contact: {
 		headline: "Parlons de votre besoin.",
