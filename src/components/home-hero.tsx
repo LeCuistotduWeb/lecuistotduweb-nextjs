@@ -130,6 +130,7 @@ export function HomeHero() {
 						open={contactOpen}
 						onOpenChange={setContactOpen}
 						source="hero"
+						title="projet"
 					/>
 				)}
 			</div>

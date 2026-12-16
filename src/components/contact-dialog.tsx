@@ -18,12 +18,15 @@ export function ContactDialog({
 	onOpenChange,
 	source,
 	topic = "",
+	title = "contact",
 }: {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	source: string;
 	/** Sujet pré-rempli du formulaire */
 	topic?: string;
+	/** `projet` : « Discutons de votre projet. » (hero de l'accueil) */
+	title?: "contact" | "projet";
 }) {
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -31,12 +34,23 @@ export function ContactDialog({
 				<div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
 					<div className="flex min-w-0 flex-col gap-4">
 						<FreelanceStatusBadge />
-						<DialogTitle className="display-title text-3xl font-bold leading-tight md:text-4xl">
-							<span className="text-[#253c59] dark:text-[#f7ebd3]">Me </span>
-							<span className="text-[#a86d1a] dark:text-[#f2b45a]">
-								contacter.
-							</span>
-						</DialogTitle>
+						{title === "projet" ? (
+							<DialogTitle className="display-title flex flex-col text-3xl font-bold leading-tight md:text-4xl">
+								<span className="text-[#253c59] dark:text-[#f7ebd3]">
+									Discutons
+								</span>
+								<span className="text-[#a86d1a] dark:text-[#f2b45a]">
+									de votre projet.
+								</span>
+							</DialogTitle>
+						) : (
+							<DialogTitle className="display-title text-3xl font-bold leading-tight md:text-4xl">
+								<span className="text-[#253c59] dark:text-[#f7ebd3]">Me </span>
+								<span className="text-[#a86d1a] dark:text-[#f2b45a]">
+									contacter.
+								</span>
+							</DialogTitle>
+						)}
 						<DialogDescription className="font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/75">
 							Un appel de 30 minutes, un e-mail ou quelques lignes dans le
 							formulaire : choisissez ce qui vous arrange.
