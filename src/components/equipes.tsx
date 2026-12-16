@@ -1,10 +1,10 @@
-import { BriefcaseBusiness, CalendarDays, Check, MapPin } from "lucide-react";
+import { BriefcaseBusiness, Check, MapPin, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { SECONDARY_OFFERS } from "#/data/offers";
 import { trackEvent } from "#/lib/analytics";
-import { bookingUrl, openBooking } from "#/lib/booking";
+import { JOB_TOPIC } from "#/lib/contact";
 import { Reveal } from "#/lib/scroll-animations/react";
-import { QuoteDialog } from "./contact-actions";
+import { ContactDialog } from "./contact-dialog";
 import { Spotlight, trackSpotlight } from "./spotlight";
 
 // Carte de la page Développeur React / Node.js (équipes tech, ESN) : l'offre
@@ -71,40 +71,27 @@ export function RenfortCard() {
 					))}
 				</ul>
 				<div className="mt-auto flex flex-wrap gap-3 pt-2">
-					{bookingUrl && (
-						<a
-							href={bookingUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							onClick={(event) => openBooking(event, PATH)}
-							className="inline-flex items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 font-bold transition-colors hover:bg-[#f7c97f]"
-						>
-							<CalendarDays
-								aria-hidden="true"
-								className="size-4 text-[#1b314a]"
-							/>
-							<span className="text-[#1b314a]">Discutons de votre projet</span>
-						</a>
-					)}
 					<button
 						type="button"
 						aria-haspopup="dialog"
 						onClick={() => {
 							setContactOpen(true);
-							trackEvent("open_quote_dialog", { page: PATH });
+							trackEvent("open_contact_dialog", { source: PATH });
 						}}
-						className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#f7ebd3]/40 px-5 py-2.5 font-semibold transition-colors hover:border-[#f7ebd3] hover:bg-[#f7ebd3]/10"
+						className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 font-bold transition-colors hover:bg-[#f7c97f]"
 					>
-						<span className="text-[#f7ebd3]">Écrire un message</span>
-					</button>
-					{contactOpen && (
-						<QuoteDialog
-							open={contactOpen}
-							onOpenChange={setContactOpen}
-							topic={RENFORT.title}
-							variant="contact"
+						<MessageCircle
+							aria-hidden="true"
+							className="size-4 text-[#1b314a]"
 						/>
-					)}
+						<span className="text-[#1b314a]">Discutons de votre projet</span>
+					</button>
+					<ContactDialog
+						open={contactOpen}
+						onOpenChange={setContactOpen}
+						source={PATH}
+						topic={JOB_TOPIC}
+					/>
 				</div>
 			</div>
 

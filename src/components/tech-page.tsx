@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { WORKS, type Work } from "#/data/works";
 import { trackEvent } from "#/lib/analytics";
-import { bookingUrl, openBooking } from "#/lib/booking";
+import { JOB_TOPIC } from "#/lib/contact";
 import { useStartScrollAnimations } from "#/lib/scroll-animations/react";
+import { ContactDialog } from "./contact-dialog";
 import { RenfortCard } from "./equipes";
 import {
 	Bar,
@@ -30,21 +31,28 @@ const CONTRACTS = ["CDI", "CDD", "Freelance", "Régie via ESN"];
 
 const COMPANY_WORKS = WORKS.filter((work) => work.kind === "entreprise");
 
-function HeroActions() {
+function HeroActions({ source }: { source: string }) {
+	const [contactOpen, setContactOpen] = useState(false);
 	return (
 		<div className="flex flex-wrap gap-3">
-			{bookingUrl && (
-				<a
-					href={bookingUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					onClick={(event) => openBooking(event, PATH)}
-					className="inline-flex items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 font-semibold whitespace-nowrap shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440]"
-				>
-					<CalendarDays aria-hidden="true" className="size-4 text-[#1b314a]" />
-					<span className="text-[#1b314a]">Planifier un échange</span>
-				</a>
-			)}
+			<button
+				type="button"
+				aria-haspopup="dialog"
+				onClick={() => {
+					setContactOpen(true);
+					trackEvent("open_contact_dialog", { source });
+				}}
+				className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 font-semibold whitespace-nowrap shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440]"
+			>
+				<MessageCircle aria-hidden="true" className="size-4 text-[#1b314a]" />
+				<span className="text-[#1b314a]">Planifier un échange</span>
+			</button>
+			<ContactDialog
+				open={contactOpen}
+				onOpenChange={setContactOpen}
+				source={source}
+				topic={JOB_TOPIC}
+			/>
 			<Link
 				to="/cv"
 				onClick={() => trackEvent("click_cv", { from: PATH })}
@@ -108,7 +116,7 @@ export function TechPage() {
 								</li>
 							))}
 						</ul>
-						<HeroActions />
+						<HeroActions source={`${PATH}-hero`} />
 					</div>
 				</header>
 
@@ -145,7 +153,7 @@ export function TechPage() {
 					title={["Un poste ou une mission,", "parlons-en."]}
 					text="Un premier échange de 30 minutes pour faire le point sur votre besoin, votre équipe et votre stack."
 				>
-					<HeroActions />
+					<HeroActions source={`${PATH}-cta`} />
 				</FlyerCta>
 			</main>
 
