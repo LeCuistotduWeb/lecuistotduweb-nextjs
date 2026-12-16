@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import {
 	ArrowRight,
-	CalendarDays,
 	Check,
 	FileText,
 	KeyRound,
 	MapPin,
+	MessageCircle,
 	Unlock,
 } from "lucide-react";
 import { useState } from "react";
@@ -22,7 +22,6 @@ import {
 	type PriceLine,
 } from "#/data/pricing";
 import { trackEvent } from "#/lib/analytics";
-import { bookingUrl, openBooking } from "#/lib/booking";
 import {
 	Reveal,
 	useStartScrollAnimations,
@@ -30,6 +29,7 @@ import {
 import { cn } from "#/lib/utils";
 import { BentoCard } from "./bento-card";
 import { ContactButtons, QuoteDialog } from "./contact-actions";
+import { ContactDialog } from "./contact-dialog";
 import {
 	Bar,
 	FlyerCta,
@@ -232,6 +232,7 @@ const CUSTOM_FORMULA = FORMULAS.find((formula) => formula.custom);
 
 /** Encart horizontal du projet sur mesure (Site sur mesure), sous les cartes. */
 function CustomFormula({ formula }: { formula: Formula }) {
+	const [contactOpen, setContactOpen] = useState(false);
 	return (
 		<Reveal
 			variant="fade"
@@ -264,20 +265,25 @@ function CustomFormula({ formula }: { formula: Formula }) {
 				</ul>
 			)}
 			<div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:shrink-0 lg:flex-col lg:items-start">
-				{bookingUrl && (
-					<a
-						href={bookingUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						onClick={(event) => openBooking(event, "/tarifs-pme")}
-						className="inline-flex items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 text-sm font-semibold whitespace-nowrap shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440]"
-					>
-						<CalendarDays
-							aria-hidden="true"
-							className="size-4 text-[#1b314a]"
-						/>
-						<span className="text-[#1b314a]">Discutons de votre projet</span>
-					</a>
+				<button
+					type="button"
+					aria-haspopup="dialog"
+					onClick={() => {
+						setContactOpen(true);
+						trackEvent("open_contact_dialog", { source: "/tarifs-pme" });
+					}}
+					className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#f2b45a] px-5 py-2.5 text-sm font-semibold whitespace-nowrap shadow-lg shadow-[#e3a13f]/30 transition-colors hover:bg-[#e9a440]"
+				>
+					<MessageCircle aria-hidden="true" className="size-4 text-[#1b314a]" />
+					<span className="text-[#1b314a]">Discutons de votre projet</span>
+				</button>
+				{contactOpen && (
+					<ContactDialog
+						open={contactOpen}
+						onOpenChange={setContactOpen}
+						source="/tarifs-pme"
+						topic="Projet sur mesure"
+					/>
 				)}
 				<Link
 					to="/site-internet-tpe-pme"

@@ -8,7 +8,8 @@ import { trackEvent } from "#/lib/analytics";
 import { openConsentBanner } from "#/lib/consent";
 import { CONTACT_LINK, FOOTER_SITE_LINKS, MAIN_NAV } from "#/lib/navigation";
 import { cn } from "#/lib/utils";
-import { QuoteDialog, StickyContactBar } from "./contact-actions";
+import { StickyContactBar } from "./contact-actions";
+import { ContactDialog } from "./contact-dialog";
 import { MobileMenu, ServicesMenu } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -122,11 +123,10 @@ export function SiteHeader({
 			    de l'en-tête : sa translation casserait le position: fixed */}
 			{stickyContact && <StickyContactBar source={pathname} />}
 			{contactOpen && (
-				<QuoteDialog
+				<ContactDialog
 					open={contactOpen}
 					onOpenChange={setContactOpen}
-					topic=""
-					variant="contact"
+					source={`${pathname}-header`}
 				/>
 			)}
 		</>

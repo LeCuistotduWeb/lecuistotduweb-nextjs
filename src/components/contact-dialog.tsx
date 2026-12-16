@@ -8,18 +8,22 @@ import { ContactChannels } from "./contact-card";
 import { ContactForm } from "./contact-form";
 import { FreelanceStatusBadge } from "./freelance-status-badge";
 
-// Fenêtre ouverte par le bouton du hero : tous les moyens de me joindre au
-// même endroit (rendez-vous, e-mail, réseaux) et le formulaire, comme la
-// carte Contact du bas de l'accueil.
+// Fenêtre de contact des boutons seuls (hero, bouton Contact de l'en-tête…) :
+// tous les moyens de me joindre au même endroit (rendez-vous, e-mail,
+// réseaux) et le formulaire, comme la carte Contact du bas de l'accueil.
+// Les paires de boutons (rendez-vous + devis) gardent leurs actions directes.
 
 export function ContactDialog({
 	open,
 	onOpenChange,
 	source,
+	topic = "",
 }: {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	source: string;
+	/** Sujet pré-rempli du formulaire */
+	topic?: string;
 }) {
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -46,7 +50,7 @@ export function ContactDialog({
 						/>
 					</div>
 					<div className="flex min-w-0 flex-col gap-4">
-						<ContactForm />
+						<ContactForm defaultTopic={topic} />
 					</div>
 				</div>
 			</DialogContent>
