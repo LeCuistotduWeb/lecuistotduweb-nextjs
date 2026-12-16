@@ -33,7 +33,17 @@ export const EXPERIENCES: Experience[] = [
 			"Création, analyse et optimisation UI/UX de projets internes (ergonomie, parcours utilisateurs, cohérence visuelle)",
 			"Animation de talks techniques lors des Tech Days internes",
 		],
-		stack: ["React", "TypeScript", "Tailwind CSS", "Radix UI", "Tanstack Query", "React Hook Form", "Zod", "Jest", "React Testing Library"],
+		stack: [
+			"React",
+			"TypeScript",
+			"Tailwind CSS",
+			"Radix UI",
+			"Tanstack Query",
+			"React Hook Form",
+			"Zod",
+			"Jest",
+			"React Testing Library",
+		],
 	},
 	{
 		title: "Développeur front-end",
