@@ -7,8 +7,11 @@ import { MAIN_NAV } from "#/lib/navigation";
 import { cn } from "#/lib/utils";
 import { getView, VIEWS, type ViewId, viewHash } from "#/lib/views";
 import { KICKER, pad2 } from "./flyer";
-import { MobileMenu, ServicesMenu } from "./site-nav";
+import { MobileMenu } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
+
+/** Onglets de l'ordinateur : le haut de page (Présentation) n'en a pas */
+const NAV_VIEWS = VIEWS.filter((view) => view.id !== "accueil");
 
 const FOCUS =
 	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-[#f7ebd3]";
@@ -58,7 +61,11 @@ export function ViewNav({
 			const item = list?.querySelector<HTMLElement>(
 				`[data-view="${current}"]`,
 			)?.parentElement;
-			if (!list || !item) return;
+			// Présentation n'a pas d'onglet sur ordinateur : pas de pilule
+			if (!list || !item) {
+				setPill(null);
+				return;
+			}
 			setPill({ left: item.offsetLeft, width: item.offsetWidth });
 			// Recentre l'onglet actif quand la liste déborde (mobile)
 			if (list.scrollWidth > list.clientWidth) {
@@ -175,7 +182,7 @@ export function ViewNav({
 							style={{ left: pill.left, width: pill.width }}
 						/>
 					)}
-					{VIEWS.map((view) => {
+					{NAV_VIEWS.map((view) => {
 						const active = view.id === current;
 						return (
 							<li key={view.id} className="relative shrink-0">
@@ -210,11 +217,6 @@ export function ViewNav({
 						);
 					})}
 				</ul>
-				{/* Pages métier et de zone */}
-				<ServicesMenu
-					className="shrink-0"
-					buttonClassName="px-4 py-1.5 lg:px-5 lg:py-2 hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15"
-				/>
 				<Link
 					to="/blog"
 					className={cn(

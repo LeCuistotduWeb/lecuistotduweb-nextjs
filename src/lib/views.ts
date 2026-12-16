@@ -7,10 +7,8 @@ import { structuredData } from "#/lib/structured-data";
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
 	{ id: "offre", label: "Entreprises" },
-	{ id: "equipes", label: "Équipes tech" },
 	{ id: "projets", label: "Réalisations" },
 	{ id: "profil", label: "À propos" },
-	{ id: "methode", label: "Méthode" },
 	{ id: "contact", label: "Contact" },
 ] as const;
 
@@ -31,29 +29,17 @@ export function getViewByHash(hash: string): View {
 export const viewHash = (id: ViewId) => (id === "accueil" ? undefined : id);
 
 // Parcours : les chapitres numérotés (après l'accueil) et leur accroche.
-export const PARCOURS = [
-	"offre",
-	"equipes",
-	"projets",
-	"profil",
-	"methode",
-	"contact",
-] as const;
+export const PARCOURS = ["offre", "projets", "profil", "contact"] as const;
 export type ParcoursId = (typeof PARCOURS)[number];
 
 export const PARCOURS_CONTENT: Record<
 	ParcoursId,
 	{ headline: string; text: () => string }
 > = {
-	equipes: {
-		headline: "Un renfort pour votre équipe.",
-		text: () =>
-			"Développeur fullstack React / Node.js depuis 2017, j'intègre votre équipe en régie pour faire avancer votre produit, sur site ou à distance.",
-	},
 	projets: {
 		headline: "Des projets réalisés avec soin.",
 		text: () =>
-			"Des sites pour des indépendants, des produits à fort trafic pour des grandes équipes : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
+			"Boutique, formation en ligne ou portfolio : chaque projet a été pensé, construit et livré avec exigence. Le vôtre mérite le même soin.",
 	},
 	offre: {
 		headline: "Un site qui répond à votre besoin.",
@@ -63,16 +49,12 @@ export const PARCOURS_CONTENT: Record<
 	profil: {
 		headline: "Un seul interlocuteur, du début à la fin.",
 		text: () =>
-			`Basé à ${siteConfig.local.city}, j'accompagne aussi bien les commerces de Normandie que des équipes tech à Paris ou à distance.`,
-	},
-	methode: {
-		headline: "Comment ça se passe ?",
-		text: () => "Trois étapes simples, du premier appel à la mise en ligne.",
+			`Basé à ${siteConfig.local.city}, je vous accompagne du premier échange à la mise en ligne, en Normandie ou à distance.`,
 	},
 	contact: {
 		headline: "Parlons de votre besoin.",
 		text: () =>
-			"Un projet à lancer, une appli à faire évoluer, un renfort pour votre équipe ? Contactez-moi pour en discuter.",
+			"Un site à créer, une application à faire évoluer ? Contactez-moi pour en discuter.",
 	},
 };
 

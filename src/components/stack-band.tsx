@@ -13,7 +13,7 @@ import { trackEvent } from "#/lib/analytics";
 import { Reveal, RevealWords } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
 
-// Fin du parcours Équipes tech : l'IA puis la stack, en deux bandes de chips pleine
+// Page Développeur React / Node.js : l'IA puis la stack, en deux bandes de chips pleine
 // largeur qui défilent lentement en boucle, en sens inverse (tout finit par
 // passer à l'écran ; pause au survol). Chaque domaine est annoncé par une
 // étiquette. Animations réduites : chips simplement disposées en lignes.

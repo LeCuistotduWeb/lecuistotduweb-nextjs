@@ -5,12 +5,10 @@ import type { ParcoursId } from "#/lib/views";
 import { AboutTeaser } from "./about-teaser";
 import { CustomOffer, MetierTiles } from "./commerces";
 import { ContactCard } from "./contact-card";
-import { RenfortCard } from "./equipes";
 import { HomeHero } from "./home-hero";
 import { ProcessCard } from "./offers";
 import { ProjectsStory } from "./projects-story";
 import { LocalFooter } from "./site-chrome";
-import { StackBand } from "./stack-band";
 import { ViewIntro } from "./view-intro";
 
 const FULL = "col-span-1 sm:col-span-2 md:col-span-4";
@@ -98,13 +96,6 @@ export function Chapters() {
 				</Item>
 			</Chapter>
 
-			<Chapter id="equipes">
-				<Item className={FULL}>
-					<RenfortCard />
-				</Item>
-				<StackBand />
-			</Chapter>
-
 			<Chapter id="projets" wide>
 				{/* Pas de Reveal autour : l'écran épinglé (sticky) doit rester libre */}
 				<ProjectsStory />
@@ -114,10 +105,7 @@ export function Chapters() {
 				<Item className={FULL}>
 					<AboutTeaser />
 				</Item>
-			</Chapter>
-
-			<Chapter id="methode">
-				<Item className={FULL}>
+				<Item className={FULL} delay={120}>
 					<ProcessCard />
 				</Item>
 			</Chapter>

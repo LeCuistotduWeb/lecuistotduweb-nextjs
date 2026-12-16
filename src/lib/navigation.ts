@@ -122,6 +122,7 @@ export const FOOTER_SITE_LINKS: NavLink[] = [
 	{ to: EXCEL_APP.path, label: EXCEL_APP.label },
 	{ to: "/blog", label: "Blog" },
 	{ to: "/cv", label: "CV" },
+	{ to: "/developpeur-react-node", label: "Vous recrutez ?" },
 	CONTACT_LINK,
 ];
 

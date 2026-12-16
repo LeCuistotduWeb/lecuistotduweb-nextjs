@@ -1,12 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import {
-	WORK_AUDIENCES,
-	WORK_KINDS,
-	FEATURED_WORKS as WORKS,
-	type Work,
-} from "#/data/works";
+import { WORK_KINDS, FEATURED_WORKS as WORKS, type Work } from "#/data/works";
 import { trackEvent } from "#/lib/analytics";
 import {
 	RevealWords,
@@ -230,25 +225,13 @@ export function ProjectsStory() {
 								current === index ? "md:opacity-100" : "md:opacity-30",
 							)}
 						>
-							<p
-								className={`flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold ${TEXT}`}
-							>
-								{work.audience && (
-									<span className="rounded-full bg-[#253c59] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#f2b45a] dark:bg-[#f2b45a] dark:text-[#1b314a]">
-										{WORK_AUDIENCES[work.audience]}
-									</span>
-								)}
-								<span>
-									<span className="text-[#8c5a12] dark:text-[#f2b45a]">
-										{WORK_KINDS[work.kind]}
-									</span>
-									{work.details.period && (
-										<span className="tabular-nums">
-											{" "}
-											· {work.details.period}
-										</span>
-									)}
+							<p className={`text-sm font-semibold ${TEXT}`}>
+								<span className="text-[#8c5a12] dark:text-[#f2b45a]">
+									{WORK_KINDS[work.kind]}
 								</span>
+								{work.details.period && (
+									<span className="tabular-nums"> · {work.details.period}</span>
+								)}
 							</p>
 							<RevealWords
 								as="h3"

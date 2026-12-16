@@ -17,6 +17,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as CreationSiteInternetEvreuxRouteImport } from './routes/creation-site-internet-evreux'
 import { Route as CreationSiteInternetVernonRouteImport } from './routes/creation-site-internet-vernon'
 import { Route as CvRouteImport } from './routes/cv'
+import { Route as DeveloppeurReactNodeRouteImport } from './routes/developpeur-react-node'
 import { Route as DeveloppeurWebEureRouteImport } from './routes/developpeur-web-eure'
 import { Route as FreelanceRouteImport } from './routes/freelance'
 import { Route as GaetanBoyronDotvcfRouteImport } from './routes/gaetan-boyron[.]vcf'
@@ -79,6 +80,11 @@ const CreationSiteInternetVernonRoute =
 const CvRoute = CvRouteImport.update({
   id: '/cv',
   path: '/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeveloppeurReactNodeRoute = DeveloppeurReactNodeRouteImport.update({
+  id: '/developpeur-react-node',
+  path: '/developpeur-react-node',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeveloppeurWebEureRoute = DeveloppeurWebEureRouteImport.update({
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/creation-site-internet-evreux': typeof CreationSiteInternetEvreuxRoute
   '/creation-site-internet-vernon': typeof CreationSiteInternetVernonRoute
   '/cv': typeof CvRoute
+  '/developpeur-react-node': typeof DeveloppeurReactNodeRoute
   '/developpeur-web-eure': typeof DeveloppeurWebEureRoute
   '/freelance': typeof FreelanceRoute
   '/gaetan-boyron.vcf': typeof GaetanBoyronDotvcfRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/creation-site-internet-evreux': typeof CreationSiteInternetEvreuxRoute
   '/creation-site-internet-vernon': typeof CreationSiteInternetVernonRoute
   '/cv': typeof CvRoute
+  '/developpeur-react-node': typeof DeveloppeurReactNodeRoute
   '/developpeur-web-eure': typeof DeveloppeurWebEureRoute
   '/freelance': typeof FreelanceRoute
   '/gaetan-boyron.vcf': typeof GaetanBoyronDotvcfRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/creation-site-internet-evreux': typeof CreationSiteInternetEvreuxRoute
   '/creation-site-internet-vernon': typeof CreationSiteInternetVernonRoute
   '/cv': typeof CvRoute
+  '/developpeur-react-node': typeof DeveloppeurReactNodeRoute
   '/developpeur-web-eure': typeof DeveloppeurWebEureRoute
   '/freelance': typeof FreelanceRoute
   '/gaetan-boyron.vcf': typeof GaetanBoyronDotvcfRoute
@@ -300,6 +309,7 @@ export interface FileRouteTypes {
     | '/creation-site-internet-evreux'
     | '/creation-site-internet-vernon'
     | '/cv'
+    | '/developpeur-react-node'
     | '/developpeur-web-eure'
     | '/freelance'
     | '/gaetan-boyron.vcf'
@@ -330,6 +340,7 @@ export interface FileRouteTypes {
     | '/creation-site-internet-evreux'
     | '/creation-site-internet-vernon'
     | '/cv'
+    | '/developpeur-react-node'
     | '/developpeur-web-eure'
     | '/freelance'
     | '/gaetan-boyron.vcf'
@@ -362,6 +373,7 @@ export interface FileRouteTypes {
     | '/creation-site-internet-evreux'
     | '/creation-site-internet-vernon'
     | '/cv'
+    | '/developpeur-react-node'
     | '/developpeur-web-eure'
     | '/freelance'
     | '/gaetan-boyron.vcf'
@@ -395,6 +407,7 @@ export interface RootRouteChildren {
   CreationSiteInternetEvreuxRoute: typeof CreationSiteInternetEvreuxRoute
   CreationSiteInternetVernonRoute: typeof CreationSiteInternetVernonRoute
   CvRoute: typeof CvRoute
+  DeveloppeurReactNodeRoute: typeof DeveloppeurReactNodeRoute
   DeveloppeurWebEureRoute: typeof DeveloppeurWebEureRoute
   FreelanceRoute: typeof FreelanceRoute
   GaetanBoyronDotvcfRoute: typeof GaetanBoyronDotvcfRoute
@@ -470,6 +483,13 @@ declare module '@tanstack/react-router' {
       path: '/cv'
       fullPath: '/cv'
       preLoaderRoute: typeof CvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/developpeur-react-node': {
+      id: '/developpeur-react-node'
+      path: '/developpeur-react-node'
+      fullPath: '/developpeur-react-node'
+      preLoaderRoute: typeof DeveloppeurReactNodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/developpeur-web-eure': {
@@ -656,6 +676,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreationSiteInternetEvreuxRoute: CreationSiteInternetEvreuxRoute,
   CreationSiteInternetVernonRoute: CreationSiteInternetVernonRoute,
   CvRoute: CvRoute,
+  DeveloppeurReactNodeRoute: DeveloppeurReactNodeRoute,
   DeveloppeurWebEureRoute: DeveloppeurWebEureRoute,
   FreelanceRoute: FreelanceRoute,
   GaetanBoyronDotvcfRoute: GaetanBoyronDotvcfRoute,

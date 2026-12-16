@@ -10,14 +10,6 @@ export const WORK_KINDS: Record<WorkKind, string> = {
 	perso: "Projet perso",
 };
 
-export type WorkAudience = "commerces" | "equipes";
-
-/** Parcours de l'accueil auquel répond le projet (étiquette du carrousel). */
-export const WORK_AUDIENCES: Record<WorkAudience, string> = {
-	commerces: "Entreprises",
-	equipes: "Équipes tech",
-};
-
 export type Work = {
 	label: string;
 	/** En entreprise, en freelance ou projet perso (filtre de /realisations). */
@@ -29,8 +21,6 @@ export type Work = {
 	coverNote?: string;
 	/** Mis en avant dans le chapitre Projets de l'accueil, à cette position. */
 	featured?: number;
-	/** Parcours de l'accueil auquel le projet sert de preuve (projets mis en avant). */
-	audience?: WorkAudience;
 	/** Résumé d'une ligne affiché dans le carrousel. */
 	description: string;
 	src: string;
@@ -85,8 +75,6 @@ export const WORKS: Work[] = [
 	{
 		label: "Infogreffe",
 		kind: "entreprise",
-		featured: 3,
-		audience: "equipes",
 		description:
 			"Refonte complète du site Infogreffe, optimisation des performances et du référencement, et création d'un éditeur de pages personnalisées pour les équipes éditoriales.",
 		src: "/works/miniature-site-web-portfolio-infogreffe-1280.webp",
@@ -153,8 +141,6 @@ export const WORKS: Work[] = [
 	{
 		label: "Blissim",
 		kind: "entreprise",
-		featured: 4,
-		audience: "equipes",
 		description:
 			"Refonte et migration du site e-commerce, parcours clés, campagnes marketing et application analytics interne.",
 		src: "/works/miniature-site-web-1280.webp",
@@ -256,7 +242,6 @@ export const WORKS: Work[] = [
 		label: "La Classe de Fleur",
 		kind: "freelance",
 		featured: 2,
-		audience: "commerces",
 		description:
 			"Plateforme pour apprendre le français : formations en ligne, boutique d'e-books et paiement Stripe.",
 		src: "/works/miniature-site-web-laclassedefleur-1280.webp",
@@ -281,7 +266,6 @@ export const WORKS: Work[] = [
 		label: "Le Poudrier de Fleur",
 		kind: "freelance",
 		featured: 1,
-		audience: "commerces",
 		description: "Identité visuelle créée de zéro et refonte complète du site.",
 		src: "/works/miniature-lepoudrierdefleur-1280.webp",
 		srcSet:
@@ -301,6 +285,7 @@ export const WORKS: Work[] = [
 	{
 		label: "Marie Jade",
 		kind: "freelance",
+		featured: 3,
 		description:
 			"Portfolio sur mesure qui met en scène le parcours de la danseuse Marie Jade Helmlinger.",
 		src: "/works/miniature-marie-hlg-portfolio-1280.webp",

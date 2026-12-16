@@ -15,6 +15,7 @@ const PAGES: { path: string; priority: string; lastmod?: string }[] = [
 	{ path: "/a-propos", priority: "0.8" },
 	{ path: "/realisations", priority: "0.8" },
 	{ path: "/tarifs", priority: "0.8" },
+	{ path: "/developpeur-react-node", priority: "0.7" },
 	{ path: BLOG_PATH, priority: "0.7" },
 	...BLOG_POSTS.map((post) => ({
 		path: postPath(post.slug),

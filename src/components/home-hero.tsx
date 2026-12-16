@@ -2,29 +2,28 @@ import { Link } from "@tanstack/react-router";
 import {
 	ArrowRight,
 	Award,
-	CalendarDays,
-	Code2,
-	Laptop,
-	type LucideIcon,
+	Handshake,
 	MapPin,
-	Store,
+	MessageCircle,
 } from "lucide-react";
+import { useState } from "react";
 import { siteConfig } from "#/config";
 import { trackEvent } from "#/lib/analytics";
-import { bookingUrl, openBooking } from "#/lib/booking";
 import {
 	Reveal,
 	RevealWords,
 	useParallax,
 } from "#/lib/scroll-animations/react";
 import { cn } from "#/lib/utils";
+import { ContactDialog } from "./contact-dialog";
 import { FreelanceStatusBadge } from "./freelance-status-badge";
 import { OrbitAvatar } from "./orbit-avatar";
 
 // Hero de l'accueil, dans l'esprit du flyer : fond uni (crème / bleu nuit
 // selon le thème), titre empilé crème / jaune, avatar orbital (cible du
 // vol de l'avatar à la fin de l'écran de chargement) et pastilles flottantes.
-// Deux « portes » orientent chaque public vers son parcours sur la page.
+// Sous le bouton de rendez-vous, un lien discret mène les recruteurs et les
+// ESN vers leur page dédiée.
 
 const CHIPS = [
 	{
@@ -38,85 +37,15 @@ const CHIPS = [
 		className: "top-[40%] -right-[14%]",
 	},
 	{
-		icon: Laptop,
-		label: "Paris · à distance",
+		icon: Handshake,
+		label: "Un seul interlocuteur",
 		className: "bottom-[8%] -left-[10%]",
 	},
 ];
 
-type Door = {
-	path: "commerces" | "equipes";
-	/** Ancre du parcours sur l'accueil */
-	hash: string;
-	icon: LucideIcon;
-	audience: string;
-	title: string;
-	text: string;
-	tag: string;
-};
-
-const DOORS: Door[] = [
-	{
-		path: "commerces",
-		hash: "offre",
-		icon: Store,
-		audience: "Commerce, TPE ou PME",
-		title: "Un site qui vous amène des clients",
-		text: `Un site vitrine trouvé sur Google à ${siteConfig.local.city} et dans l'Eure, ou une application sur mesure.`,
-		tag: "Devis gratuit",
-	},
-	{
-		path: "equipes",
-		hash: "equipes",
-		icon: Code2,
-		audience: "Équipe produit ou tech",
-		title: "Un renfort fullstack React / Node.js",
-		text: "8 ans sur des produits à fort trafic, en régie sur site à Paris ou à distance.",
-		tag: "En régie",
-	},
-];
-
-function HeroDoor({ door }: { door: Door }) {
-	const Icon = door.icon;
-	return (
-		<Link
-			to="/"
-			hash={door.hash}
-			resetScroll={false}
-			hashScrollIntoView={false}
-			onClick={() => trackEvent("click_hero_path", { path: door.path })}
-			className="group flex flex-col gap-3 rounded-2xl border-2 border-[#253c59] bg-white p-5 shadow-[5px_6px_0_#253c59] transition-transform hover:-translate-y-0.5 dark:border-[#f7ebd3]/25 dark:bg-[#1b314a] dark:shadow-[5px_6px_0_#0f1b2a]"
-		>
-			<span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#8c5a12] dark:text-[#f2b45a]">
-				<Icon aria-hidden="true" className="size-4 shrink-0 text-[#f25353]" />
-				{door.audience}
-			</span>
-			<span className="display-title text-lg font-bold leading-snug text-[#253c59] dark:text-[#f7ebd3]">
-				{door.title}
-			</span>
-			<span className="text-sm leading-relaxed text-[#253c59]/75 dark:text-[#f7ebd3]/75">
-				{door.text}
-			</span>
-			<span className="mt-auto flex items-center justify-between gap-3 pt-1">
-				<span className="inline-flex items-center gap-1.5 text-sm font-semibold">
-					<span className="text-[#8c5a12] dark:text-[#f2b45a]">
-						Voir l'offre
-					</span>
-					<ArrowRight
-						aria-hidden="true"
-						className="size-4 text-[#8c5a12] transition-transform group-hover:translate-x-0.5 dark:text-[#f2b45a]"
-					/>
-				</span>
-				<span className="whitespace-nowrap rounded-full bg-[#f2b45a]/25 px-2.5 py-0.5 text-xs font-bold text-[#253c59] dark:bg-[#f2b45a]/15 dark:text-[#f2b45a]">
-					{door.tag}
-				</span>
-			</span>
-		</Link>
-	);
-}
-
 export function HomeHero() {
 	const avatarParallax = useParallax<HTMLDivElement>(-0.08);
+	const [contactOpen, setContactOpen] = useState(false);
 
 	return (
 		<div className="mx-auto grid w-full max-w-7xl items-center gap-12 py-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 lg:gap-16">
@@ -149,34 +78,60 @@ export function HomeHero() {
 						/>
 					</span>
 				</h1>
-				<Reveal variant="rise" delay={600}>
-					{bookingUrl && (
-						<a
-							href={bookingUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							onClick={(event) => openBooking(event, "hero")}
-							className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f2b45a] px-6 py-3 font-bold shadow-[0_6px_0_#253c59] dark:shadow-[0_6px_0_#16263a] transition-colors hover:bg-[#f7c97f] sm:w-auto"
-						>
-							<CalendarDays
-								aria-hidden="true"
-								className="size-4 text-[#1b314a]"
-							/>
-							<span className="text-[#1b314a]">Discutons de votre projet</span>
-						</a>
-					)}
+				<Reveal
+					as="p"
+					variant="rise"
+					delay={600}
+					className="max-w-2xl text-lg font-medium leading-relaxed text-[#253c59]/80 md:text-xl dark:text-[#f7ebd3]/85"
+				>
+					Commerçants, artisans, TPE et PME : je crée votre site ou votre
+					application web, clair, rapide et bien placé sur Google, du premier
+					échange à la mise en ligne.
 				</Reveal>
 				<Reveal
-					as="nav"
 					variant="rise"
 					delay={750}
-					aria-label="Choisir votre parcours"
-					className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+					className="flex flex-col items-start gap-5"
 				>
-					{DOORS.map((door) => (
-						<HeroDoor key={door.path} door={door} />
-					))}
+					<button
+						type="button"
+						aria-haspopup="dialog"
+						onClick={() => {
+							setContactOpen(true);
+							trackEvent("open_contact_dialog", { source: "hero" });
+						}}
+						className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f2b45a] px-6 py-3 font-bold shadow-[0_6px_0_#253c59] dark:shadow-[0_6px_0_#16263a] transition-colors hover:bg-[#f7c97f] sm:w-auto"
+					>
+						<MessageCircle
+							aria-hidden="true"
+							className="size-4 text-[#1b314a]"
+						/>
+						<span className="text-[#1b314a]">Discutons de votre projet</span>
+					</button>
+					<Link
+						to="/developpeur-react-node"
+						onClick={() => trackEvent("click_hero_recruiting")}
+						className="group inline-flex items-center gap-1.5 text-sm font-semibold"
+					>
+						<span className="text-[#253c59]/70 dark:text-[#f7ebd3]/70">
+							Vous recrutez ?
+						</span>
+						<span className="text-[#8c5a12] underline decoration-[#f2b45a] decoration-2 underline-offset-4 dark:text-[#f2b45a]">
+							Mon profil de développeur React / Node.js
+						</span>
+						<ArrowRight
+							aria-hidden="true"
+							className="size-4 text-[#8c5a12] transition-transform group-hover:translate-x-0.5 dark:text-[#f2b45a]"
+						/>
+					</Link>
 				</Reveal>
+				{contactOpen && (
+					<ContactDialog
+						open={contactOpen}
+						onOpenChange={setContactOpen}
+						source="hero"
+					/>
+				)}
 			</div>
 
 			<div className="relative order-first flex justify-center md:order-none">

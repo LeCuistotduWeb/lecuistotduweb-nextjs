@@ -1,17 +1,16 @@
-import { Link } from "@tanstack/react-router";
-import { CalendarDays, Check, MapPin, Train } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, Check, MapPin } from "lucide-react";
+import { useState } from "react";
 import { SECONDARY_OFFERS } from "#/data/offers";
 import { trackEvent } from "#/lib/analytics";
 import { bookingUrl, openBooking } from "#/lib/booking";
-import { requestContactTopic } from "#/lib/contact";
 import { Reveal } from "#/lib/scroll-animations/react";
+import { QuoteDialog } from "./contact-actions";
 import { Spotlight, trackSpotlight } from "./spotlight";
 
-// Parcours « Équipes tech » de l'accueil : l'offre de renfort fullstack en
-// régie, avec ses preuves (expérience, références, format). La stack et le
-// lien vers le CV suivent, dans le bandeau Stack & IA.
+// Carte de la page Développeur React / Node.js (équipes tech, ESN) : l'offre
+// de renfort fullstack, avec ses preuves (expérience, références, formats).
 
-const PATH = "equipes";
+const PATH = "/developpeur-react-node";
 const RENFORT = SECONDARY_OFFERS[0];
 const REFERENCES = RENFORT.references?.split(" · ") ?? [];
 
@@ -21,11 +20,12 @@ const BENEFITS = RENFORT.benefits.filter(
 );
 
 const FORMATS = [
-	{ icon: MapPin, label: "Sur site à Paris ou à distance" },
-	{ icon: Train, label: "Paris et Rouen en ligne directe" },
+	{ icon: BriefcaseBusiness, label: "CDI, CDD, freelance ou régie via ESN" },
+	{ icon: MapPin, label: "Sur site à Paris ou Rouen, ou à distance" },
 ];
 
 export function RenfortCard() {
+	const [contactOpen, setContactOpen] = useState(false);
 	return (
 		<section
 			aria-labelledby="renfort-title"
@@ -86,22 +86,25 @@ export function RenfortCard() {
 							<span className="text-[#1b314a]">Discutons de votre projet</span>
 						</a>
 					)}
-					<Link
-						to="/"
-						hash="contact"
-						resetScroll={false}
-						hashScrollIntoView={false}
+					<button
+						type="button"
+						aria-haspopup="dialog"
 						onClick={() => {
-							trackEvent("click_offer_contact", {
-								offer: RENFORT.title,
-								path: PATH,
-							});
-							requestContactTopic(RENFORT.title);
+							setContactOpen(true);
+							trackEvent("open_quote_dialog", { page: PATH });
 						}}
-						className="inline-flex items-center gap-2 rounded-full border-2 border-[#f7ebd3]/40 px-5 py-2.5 font-semibold transition-colors hover:border-[#f7ebd3] hover:bg-[#f7ebd3]/10"
+						className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#f7ebd3]/40 px-5 py-2.5 font-semibold transition-colors hover:border-[#f7ebd3] hover:bg-[#f7ebd3]/10"
 					>
 						<span className="text-[#f7ebd3]">Écrire un message</span>
-					</Link>
+					</button>
+					{contactOpen && (
+						<QuoteDialog
+							open={contactOpen}
+							onOpenChange={setContactOpen}
+							topic={RENFORT.title}
+							variant="contact"
+						/>
+					)}
 				</div>
 			</div>
 

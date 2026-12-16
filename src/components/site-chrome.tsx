@@ -25,7 +25,14 @@ const FOOTER_LINK_DARK =
  * en bouton (formulaire en modale) et choix du thème intégré. L'en-tête suit le
  * scroll : il se cache quand on descend et revient dès qu'on remonte.
  */
-export function SiteHeader({ className }: { className?: string }) {
+export function SiteHeader({
+	className,
+	stickyContact = true,
+}: {
+	className?: string;
+	/** Barre flottante « Discutons / Devis gratuit » (pages clients) */
+	stickyContact?: boolean;
+}) {
 	const pathname = useLocation({ select: (location) => location.pathname });
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [hidden, setHidden] = useHideOnScroll();
@@ -113,7 +120,7 @@ export function SiteHeader({ className }: { className?: string }) {
 			</header>
 			{/* Boutons d'action toujours à portée (voir contact-actions.tsx), hors
 			    de l'en-tête : sa translation casserait le position: fixed */}
-			<StickyContactBar source={pathname} />
+			{stickyContact && <StickyContactBar source={pathname} />}
 			{contactOpen && (
 				<QuoteDialog
 					open={contactOpen}
