@@ -215,6 +215,18 @@ export function ViewNav({
 					className="shrink-0"
 					buttonClassName="px-4 py-1.5 lg:px-5 lg:py-2 hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15"
 				/>
+				<Link
+					to="/blog"
+					className={cn(
+						"group shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-[#e6d3ae]/70 lg:px-5 lg:py-2 lg:text-[0.9375rem] dark:hover:bg-[#f7ebd3]/15",
+						FOCUS,
+					)}
+				>
+					{/* Couleur sur le span : la règle globale `a` l'emporte sur le lien */}
+					<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a]">
+						Blog
+					</span>
+				</Link>
 				<span
 					aria-hidden="true"
 					className="mx-1.5 h-5 w-px shrink-0 bg-[#d2c4a4] dark:bg-[#253c59]"

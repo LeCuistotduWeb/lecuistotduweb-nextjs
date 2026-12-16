@@ -149,6 +149,7 @@ export const VISUAL_NAMES = [
 	"booking-flow",
 	"profile-completer",
 	"excel-self-check",
+	"local-ranking",
 ] as const;
 
 export type VisualName = (typeof VISUAL_NAMES)[number];
