@@ -6,7 +6,7 @@ import { LOCAL_PAGES } from "#/data/local-pages";
 import { useHideOnScroll } from "#/hooks/use-hide-on-scroll";
 import { trackEvent } from "#/lib/analytics";
 import { openConsentBanner } from "#/lib/consent";
-import { CONTACT_LINK, FOOTER_SITE_LINKS, MAIN_NAV } from "#/lib/navigation";
+import { FOOTER_SITE_LINKS, MAIN_NAV } from "#/lib/navigation";
 import { cn } from "#/lib/utils";
 import { StickyContactBar } from "./contact-actions";
 import { ContactDialog } from "./contact-dialog";
@@ -76,7 +76,7 @@ export function SiteHeader({
 						aria-label="Navigation principale"
 						className="flex min-w-0 items-center gap-0.5 sm:gap-1"
 					>
-						{/* Desktop : Services (sous-menu) puis les pages principales */}
+						{/* Desktop : Entreprises (sous-menu) puis les pages principales */}
 						<ul className="hidden items-center gap-0.5 text-sm font-semibold md:flex md:text-[0.9375rem]">
 							<li>
 								<ServicesMenu buttonClassName="px-3 py-2 lg:px-3.5 lg:py-2.5" />
@@ -103,7 +103,7 @@ export function SiteHeader({
 							onClick={openContact}
 							className="hidden cursor-pointer whitespace-nowrap rounded-full bg-[#f2b45a] px-4 py-2 text-sm font-semibold shadow-md shadow-[#e3a13f]/25 transition-colors hover:bg-[#e9a440] md:block md:px-5 md:py-2.5 md:text-[0.9375rem]"
 						>
-							<span className="text-[#1b314a]">{CONTACT_LINK.label}</span>
+							<span className="text-[#1b314a]">Me contacter</span>
 						</button>
 						{/* Mobile : burger, le panneau se place sous la pilule */}
 						<MobileMenu

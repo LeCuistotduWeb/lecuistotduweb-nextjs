@@ -31,12 +31,10 @@ export function ContactDialog({
 				<div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
 					<div className="flex min-w-0 flex-col gap-4">
 						<FreelanceStatusBadge />
-						<DialogTitle className="display-title flex flex-col text-3xl font-bold leading-tight md:text-4xl">
-							<span className="text-[#253c59] dark:text-[#f7ebd3]">
-								Discutons
-							</span>
+						<DialogTitle className="display-title text-3xl font-bold leading-tight md:text-4xl">
+							<span className="text-[#253c59] dark:text-[#f7ebd3]">Me </span>
 							<span className="text-[#a86d1a] dark:text-[#f2b45a]">
-								de votre projet.
+								contacter.
 							</span>
 						</DialogTitle>
 						<DialogDescription className="font-medium leading-relaxed text-[#253c59]/80 dark:text-[#f7ebd3]/75">

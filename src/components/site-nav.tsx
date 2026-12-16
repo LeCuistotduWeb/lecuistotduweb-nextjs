@@ -245,7 +245,7 @@ export function ServicesMenu({
 							: "text-[#4a6a8a] dark:text-[#f7ebd3]/80",
 					)}
 				>
-					Services
+					Entreprises
 				</span>
 				<ChevronDown
 					aria-hidden="true"
@@ -302,7 +302,7 @@ export function ServicesMenu({
 export function MobileMenu({
 	className,
 	before,
-	links = [...MAIN_NAV, OFFERS_LINK],
+	links = MAIN_NAV,
 	onOpenChange,
 	onContact,
 }: {
@@ -395,7 +395,7 @@ export function MobileMenu({
 										: "text-[#253c59]/85 dark:text-[#f7ebd3]/85"
 								}
 							>
-								Services
+								Entreprises
 							</span>
 							<ChevronDown
 								aria-hidden="true"

@@ -10,8 +10,16 @@ import { KICKER, pad2 } from "./flyer";
 import { MobileMenu } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
-/** Onglets de l'ordinateur : le haut de page (Présentation) n'en a pas */
-const NAV_VIEWS = VIEWS.filter((view) => view.id !== "accueil");
+// Onglets de l'ordinateur, dans l'ordre de l'en-tête des autres pages :
+// chapitres, puis Tarifs et Blog (pages), puis Contact. Le haut de page
+// (Présentation) n'a pas d'onglet.
+const CHAPTER_TABS = VIEWS.filter(
+	(view) => view.id !== "accueil" && view.id !== "contact",
+);
+const CONTACT_TAB = VIEWS.filter((view) => view.id === "contact");
+const PAGE_TABS = MAIN_NAV.filter(
+	(link) => link.to === "/tarifs" || link.to === "/blog",
+);
 
 const FOCUS =
 	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253c59] dark:focus-visible:outline-[#f7ebd3]";
@@ -80,6 +88,40 @@ export function ViewNav({
 		return () => window.removeEventListener("resize", measure);
 	}, [current]);
 
+	const renderView = (view: (typeof VIEWS)[number]) => {
+		const active = view.id === current;
+		return (
+			<li key={view.id} className="relative shrink-0">
+				<Link
+					to="/"
+					hash={viewHash(view.id)}
+					data-view={view.id}
+					activeOptions={{ exact: true, includeHash: true }}
+					resetScroll={false}
+					hashScrollIntoView={false}
+					onClick={select(view.id)}
+					className={cn(
+						"flex items-center justify-center rounded-full px-4 py-1.5 text-center text-sm lg:px-5 lg:py-2 lg:text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
+						// Avant la mesure (rendu serveur), la pilule est le fond du lien
+						active && !pill && "bg-[#253c59] dark:bg-[#f7ebd3]",
+						!active && "hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15",
+					)}
+				>
+					<span
+						className={cn(
+							"relative transition-colors duration-300",
+							active
+								? "text-white dark:text-[#1b314a]"
+								: "text-[#4a6a8a] dark:text-[#f7ebd3]/80",
+						)}
+					>
+						{view.label}
+					</span>
+				</Link>
+			</li>
+		);
+	};
+
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: ne fait que réafficher la barre quand le focus clavier y entre
 		<div
@@ -99,7 +141,8 @@ export function ViewNav({
 				<Link
 					to="/"
 					onClick={select("accueil")}
-					aria-label={`${siteConfig.alias}, présentation`}
+					// Le nom accessible reprend le texte visible (chapitre en cours)
+					aria-label={`${pad2(index)} ${getView(current).label}, ${siteConfig.alias}`}
 					className={cn(
 						"group flex min-w-0 flex-1 items-center gap-2.5 rounded-full",
 						FOCUS,
@@ -182,53 +225,25 @@ export function ViewNav({
 							style={{ left: pill.left, width: pill.width }}
 						/>
 					)}
-					{NAV_VIEWS.map((view) => {
-						const active = view.id === current;
-						return (
-							<li key={view.id} className="relative shrink-0">
-								<Link
-									to="/"
-									hash={viewHash(view.id)}
-									data-view={view.id}
-									activeOptions={{ exact: true, includeHash: true }}
-									resetScroll={false}
-									hashScrollIntoView={false}
-									onClick={select(view.id)}
-									className={cn(
-										"flex items-center justify-center rounded-full px-4 py-1.5 text-center text-sm lg:px-5 lg:py-2 lg:text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
-										// Avant la mesure (rendu serveur), la pilule est le fond du lien
-										active && !pill && "bg-[#253c59] dark:bg-[#f7ebd3]",
-										!active &&
-											"hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15",
-									)}
-								>
-									<span
-										className={cn(
-											"relative transition-colors duration-300",
-											active
-												? "text-white dark:text-[#1b314a]"
-												: "text-[#4a6a8a] dark:text-[#f7ebd3]/80",
-										)}
-									>
-										{view.label}
-									</span>
-								</Link>
-							</li>
-						);
-					})}
+					{CHAPTER_TABS.map(renderView)}
+					{PAGE_TABS.map((link) => (
+						<li key={link.to} className="relative shrink-0">
+							<Link
+								to={link.to}
+								className={cn(
+									"group flex rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-[#e6d3ae]/70 lg:px-5 lg:py-2 lg:text-[0.9375rem] dark:hover:bg-[#f7ebd3]/15",
+									FOCUS,
+								)}
+							>
+								{/* Couleur sur le span : la règle globale `a` l'emporte sur le lien */}
+								<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a]">
+									{link.label}
+								</span>
+							</Link>
+						</li>
+					))}
+					{CONTACT_TAB.map(renderView)}
 				</ul>
-				<Link
-					to="/blog"
-					className={cn(
-						"group shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-[#e6d3ae]/70 lg:px-5 lg:py-2 lg:text-[0.9375rem] dark:hover:bg-[#f7ebd3]/15",
-						FOCUS,
-					)}
-				>
-					{/* Couleur sur le span : la règle globale `a` l'emporte sur le lien */}
-					<span className="text-[#4a6a8a] transition-colors group-hover:text-[#253c59] dark:text-[#f7ebd3]/80 dark:group-hover:text-[#f2b45a]">
-						Blog
-					</span>
-				</Link>
 				<span
 					aria-hidden="true"
 					className="mx-1.5 h-5 w-px shrink-0 bg-[#d2c4a4] dark:bg-[#253c59]"

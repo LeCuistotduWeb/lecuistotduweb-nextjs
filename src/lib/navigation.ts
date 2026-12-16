@@ -91,17 +91,18 @@ export const EXCEL_APP_LINK: ServiceLink = {
 	kind: "app",
 };
 
-/** Sous-menu « Services » de l'en-tête : métiers, zones et sur mesure */
+/** Sous-menu « Entreprises » de l'en-tête : métiers, zones et sur mesure */
 export const SERVICE_GROUPS = [
 	{ id: "metier", label: "Par métier", items: METIER_LINKS },
 	{ id: "zone", label: "Par zone", items: ZONE_LINKS },
 	{ id: "app", label: "Sur mesure", items: [EXCEL_APP_LINK] },
 ] as const;
 
-/** Entrées de premier niveau de l'en-tête, après « Services » */
+/** Entrées de premier niveau de l'en-tête, après « Entreprises » (même ordre
+ * que les chapitres de l'accueil) */
 export const MAIN_NAV: NavLink[] = [
-	{ to: "/a-propos", label: "À propos" },
 	{ to: "/realisations", label: "Réalisations" },
+	{ to: "/a-propos", label: "À propos" },
 	{ to: "/tarifs", label: "Tarifs" },
 	{ to: "/blog", label: "Blog" },
 ];
@@ -111,7 +112,11 @@ export const CONTACT_LINK: NavLink = {
 	hash: "contact",
 	label: "Contact",
 };
-export const OFFERS_LINK: NavLink = { to: "/", hash: "offre", label: "Offres" };
+export const OFFERS_LINK: NavLink = {
+	to: "/",
+	hash: "offre",
+	label: "Entreprises",
+};
 
 /** Colonne « Le site » du pied de page */
 export const FOOTER_SITE_LINKS: NavLink[] = [

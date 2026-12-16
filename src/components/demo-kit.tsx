@@ -56,36 +56,6 @@ export function VisualFrame({
 	);
 }
 
-/** Bouton à bascule en pilule (choix d'une formule, d'une étape…) */
-export function Choice({
-	active,
-	onClick,
-	children,
-	className,
-}: {
-	active: boolean;
-	onClick: () => void;
-	children: ReactNode;
-	className?: string;
-}) {
-	return (
-		<button
-			type="button"
-			aria-pressed={active}
-			onClick={onClick}
-			className={cn(
-				"cursor-pointer rounded-2xl border-2 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3a13f]",
-				active
-					? "border-[#253c59] bg-[#253c59] text-[#f7ebd3] dark:border-[#f2b45a] dark:bg-[#f2b45a] dark:text-[#1b314a]"
-					: "border-[#253c59]/15 text-[#253c59] hover:border-[#253c59]/40 dark:border-[#f7ebd3]/20 dark:text-[#f7ebd3] dark:hover:border-[#f7ebd3]/50",
-				className,
-			)}
-		>
-			{children}
-		</button>
-	);
-}
-
 /** Case à cocher stylée */
 export function CheckRow({
 	checked,
