@@ -1,5 +1,9 @@
 # Correctif de sécurité (CVE-2026-104844) : @tailwindcss/typography 0.5.20
 # impose postcss-selector-parser 6.0.10, vulnérable. À retirer quand une
 # version du plugin embarquera la 6.1.5 ou plus.
+# La règle est aussi dans package.json (pnpm.overrides) : pnpm 9, utilisé par
+# Vercel, ne lit que celle-là ; pnpm 10+ lit ce fichier.
+packages:
+  - "."
 overrides:
   postcss-selector-parser@<6.1.5: ^6.1.5
