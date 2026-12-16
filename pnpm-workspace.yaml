@@ -1,0 +1,5 @@
+# Correctif de sécurité (CVE-2026-104844) : @tailwindcss/typography 0.5.20
+# impose postcss-selector-parser 6.0.10, vulnérable. À retirer quand une
+# version du plugin embarquera la 6.1.5 ou plus.
+overrides:
+  postcss-selector-parser@<6.1.5: ^6.1.5
