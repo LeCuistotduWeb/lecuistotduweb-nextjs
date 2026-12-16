@@ -3,17 +3,9 @@ import { expect, type Page, test } from "@playwright/test";
 const LINKEDIN_URL =
 	"https://www.linkedin.com/in/ga%C3%ABtan-boyron-developpeur-web/";
 
-const INTRO_KEY = "lcdw-intro-seen";
 const HOME_TITLE = "Gaëtan Boyron — Développeur web freelance à Vernon (Eure)";
 
-// Hors tests dédiés, l'écran de chargement est considéré comme déjà vu
-test.beforeEach(async ({ page }, testInfo) => {
-	if (!testInfo.title.startsWith("intro")) {
-		await page.addInitScript(
-			(key) => sessionStorage.setItem(key, "1"),
-			INTRO_KEY,
-		);
-	}
+test.beforeEach(async ({ page }) => {
 	await page.goto("/");
 });
 
@@ -37,10 +29,9 @@ test("has title", async ({ page }) => {
 	);
 });
 
-test("about chapter links to the /cv page", async ({ page }) => {
-	const link = page
-		.locator("#profil")
-		.getByRole("link", { name: "Voir mon CV" });
+test("recruiting page links to the /cv page", async ({ page }) => {
+	await page.goto("/developpeur-react-node");
+	const link = page.getByRole("link", { name: "Voir mon CV" }).first();
 	await expect(link).toHaveAttribute("href", "/cv");
 });
 
@@ -81,7 +72,7 @@ test("contact form validates before sending", async ({ page }) => {
 	});
 	const topic = form.getByRole("combobox", { name: "Sujet" });
 	await topic.click();
-	await expect(form.getByRole("option")).toHaveCount(4);
+	await expect(form.getByRole("option")).toHaveCount(5);
 	await topic.fill("mainten");
 	await expect(form.getByRole("option")).toHaveCount(1);
 	await topic.press("ArrowDown");
@@ -104,9 +95,9 @@ test("/profil redirects to the about page", async ({ page }) => {
 	);
 });
 
-test("/freelance redirects to the offer chapter", async ({ page }) => {
+test("/freelance redirects to the recruiting page", async ({ page }) => {
 	await page.goto("/freelance");
-	await expect(page).toHaveURL(/\/#offre$/);
+	await expect(page).toHaveURL(/\/developpeur-react-node$/);
 });
 
 test("offer link prefills the contact topic", async ({ page }) => {
@@ -116,9 +107,9 @@ test("offer link prefills the contact topic", async ({ page }) => {
 	const form = cardByTitle(page, "Contact").getByRole("form", {
 		name: "Formulaire de contact",
 	});
-	// Le premier « En parler » est celui de la première offre secondaire
+	// Le premier « En parler » est celui de l'offre sur mesure
 	await expect(form.getByRole("combobox", { name: "Sujet" })).toHaveValue(
-		"Renfort fullstack React / Node.js",
+		"Projet sur mesure",
 	);
 });
 
@@ -140,14 +131,16 @@ test("projects story follows the scroll and opens details", async ({
 
 	// Le projet lu au milieu de l'écran pilote l'écran épinglé
 	await story
-		.getByRole("heading", { name: "Infogreffe", level: 3 })
+		.getByRole("heading", { name: "La Classe de Fleur", level: 3 })
 		.first()
 		.evaluate((el) => el.scrollIntoView({ block: "center" }));
-	await expect(counter).toHaveText("02 / 03 · Infogreffe");
+	await expect(counter).toHaveText("02 / 03 · La Classe de Fleur");
 
-	await story.getByLabel("Voir le projet Infogreffe").click();
+	await story.getByLabel("Voir le projet La Classe de Fleur").click();
 	const dialog = page.getByRole("dialog");
-	await expect(dialog.getByRole("heading", { name: "Infogreffe" })).toBeVisible();
+	await expect(
+		dialog.getByRole("heading", { name: "La Classe de Fleur" }),
+	).toBeVisible();
 	await page.keyboard.press("Escape");
 	await expect(dialog).toBeHidden();
 });
@@ -201,7 +194,7 @@ test("/realisations filters projects by kind", async ({ page }) => {
 
 const CHAPTERS: { id: string; label: string; oldRoute?: boolean }[] = [
 	{ id: "projets", label: "Réalisations", oldRoute: true },
-	{ id: "offre", label: "Offres", oldRoute: true },
+	{ id: "offre", label: "Entreprises", oldRoute: true },
 	{ id: "profil", label: "À propos" },
 	{ id: "contact", label: "Contact", oldRoute: true },
 ];
@@ -273,31 +266,14 @@ test("menu scrolls to a chapter without reloading", async ({ page }) => {
 	).toBe(true);
 });
 
-test("intro plays once per session and can be skipped", async ({ page }) => {
-	const loader = page.locator(".intro-loader");
-	await expect(loader).toBeVisible();
-	await expect(page.getByText(/^\d+%$/)).toBeVisible();
-	await waitForHydration(page);
-	await page.getByRole("button", { name: "Passer l'intro" }).click();
-	await expect(loader).toHaveCount(0);
-	await expect(page.locator("html")).not.toHaveClass(/intro-playing/);
-	await expect(page.locator("main")).not.toHaveAttribute("inert");
-
-	// Même session : pas rejoué
-	await page.reload();
-	await expect(loader).toBeHidden();
-});
-
-test("intro ends on its own and reveals the page", async ({ page }) => {
-	await expect(page.locator(".intro-loader")).toHaveCount(0, {
-		timeout: 6000,
-	});
-	await expect(
-		page.locator("[data-avatar-target]"),
-	).toBeVisible();
+test("home shows the hero right away, without a loading screen", async ({
+	page,
+}) => {
+	await expect(page.locator(".intro-loader")).toHaveCount(0);
 	await expect(
 		page.getByRole("heading", { level: 1, name: /Votre projet web, cuisiné sur mesure/ }),
 	).toBeInViewport();
+	await expect(page.locator("main")).not.toHaveAttribute("inert");
 });
 
 test("contact card copies the e-mail address", async ({ page, context }) => {
