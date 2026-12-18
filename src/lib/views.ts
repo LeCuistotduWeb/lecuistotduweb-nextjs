@@ -6,9 +6,10 @@ import { structuredData } from "#/lib/structured-data";
 // redirigent vers elle.
 export const VIEWS = [
 	{ id: "accueil", label: "Présentation" },
-	{ id: "offre", label: "Entreprises" },
+	{ id: "offre", label: "Votre projet" },
 	{ id: "projets", label: "Réalisations" },
 	{ id: "profil", label: "À propos" },
+	{ id: "methode", label: "Méthode" },
 	{ id: "contact", label: "Contact" },
 ] as const;
 
@@ -29,7 +30,13 @@ export function getViewByHash(hash: string): View {
 export const viewHash = (id: ViewId) => (id === "accueil" ? undefined : id);
 
 // Parcours : les chapitres numérotés (après l'accueil) et leur accroche.
-export const PARCOURS = ["offre", "projets", "profil", "contact"] as const;
+export const PARCOURS = [
+	"offre",
+	"projets",
+	"profil",
+	"methode",
+	"contact",
+] as const;
 export type ParcoursId = (typeof PARCOURS)[number];
 
 export const PARCOURS_CONTENT: Record<
@@ -50,6 +57,11 @@ export const PARCOURS_CONTENT: Record<
 		headline: "Un seul interlocuteur, du début à la fin.",
 		text: () =>
 			`Basé à ${siteConfig.local.city}, je vous accompagne du premier échange à la mise en ligne, en Normandie ou à distance.`,
+	},
+	methode: {
+		headline: "Comment je travaille.",
+		text: () =>
+			"On définit ensemble votre besoin, je vous envoie un devis clair, puis je réalise votre site jusqu'à sa mise en ligne.",
 	},
 	contact: {
 		headline: "Parlons de votre besoin.",

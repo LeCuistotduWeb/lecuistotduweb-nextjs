@@ -101,7 +101,7 @@ export function ViewNav({
 					hashScrollIntoView={false}
 					onClick={select(view.id)}
 					className={cn(
-						"flex items-center justify-center rounded-full px-4 py-1.5 text-center text-sm lg:px-5 lg:py-2 lg:text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
+						"flex items-center justify-center rounded-full px-3.5 py-1.5 text-center text-sm lg:px-5 lg:py-2 lg:text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
 						// Avant la mesure (rendu serveur), la pilule est le fond du lien
 						active && !pill && "bg-[#253c59] dark:bg-[#f7ebd3]",
 						!active && "hover:bg-[#e6d3ae]/70 dark:hover:bg-[#f7ebd3]/15",
@@ -231,7 +231,7 @@ export function ViewNav({
 							<Link
 								to={link.to}
 								className={cn(
-									"group flex rounded-full px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-[#e6d3ae]/70 lg:px-5 lg:py-2 lg:text-[0.9375rem] dark:hover:bg-[#f7ebd3]/15",
+									"group flex rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-[#e6d3ae]/70 lg:px-5 lg:py-2 lg:text-[0.9375rem] dark:hover:bg-[#f7ebd3]/15",
 									FOCUS,
 								)}
 							>
