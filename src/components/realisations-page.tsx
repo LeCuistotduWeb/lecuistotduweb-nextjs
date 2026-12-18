@@ -259,9 +259,8 @@ export function RealisationsPage() {
 					</Reveal>
 				</header>
 
-				{/* Filtre collant le long de la liste seulement */}
 				<section aria-label="Liste des projets" className="flex flex-col gap-6">
-					<div className="sticky top-3 z-20 -mx-1 flex justify-center px-1 md:justify-start">
+					<div className="-mx-1 flex justify-center px-1 md:justify-start">
 						<FilterBar value={filter} onChange={changeFilter} />
 					</div>
 					<p aria-live="polite" className="sr-only">

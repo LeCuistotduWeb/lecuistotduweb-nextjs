@@ -76,7 +76,7 @@ export function SiteHeader({
 						aria-label="Navigation principale"
 						className="flex min-w-0 items-center gap-0.5 sm:gap-1"
 					>
-						{/* Desktop : Entreprises (sous-menu) puis les pages principales */}
+						{/* Desktop : Votre projet (sous-menu) puis les pages principales */}
 						<ul className="hidden items-center gap-0.5 text-sm font-semibold md:flex md:text-[0.9375rem]">
 							<li>
 								<ServicesMenu buttonClassName="px-3 py-2 lg:px-3.5 lg:py-2.5" />

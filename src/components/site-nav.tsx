@@ -245,7 +245,7 @@ export function ServicesMenu({
 							: "text-[#4a6a8a] dark:text-[#f7ebd3]/80",
 					)}
 				>
-					Entreprises
+					Votre projet
 				</span>
 				<ChevronDown
 					aria-hidden="true"
@@ -395,7 +395,7 @@ export function MobileMenu({
 										: "text-[#253c59]/85 dark:text-[#f7ebd3]/85"
 								}
 							>
-								Entreprises
+								Votre projet
 							</span>
 							<ChevronDown
 								aria-hidden="true"

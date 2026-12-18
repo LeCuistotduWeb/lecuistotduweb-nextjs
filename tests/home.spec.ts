@@ -194,8 +194,9 @@ test("/realisations filters projects by kind", async ({ page }) => {
 
 const CHAPTERS: { id: string; label: string; oldRoute?: boolean }[] = [
 	{ id: "projets", label: "Réalisations", oldRoute: true },
-	{ id: "offre", label: "Entreprises", oldRoute: true },
+	{ id: "offre", label: "Votre projet", oldRoute: true },
 	{ id: "profil", label: "À propos" },
+	{ id: "methode", label: "Méthode" },
 	{ id: "contact", label: "Contact", oldRoute: true },
 ];
 

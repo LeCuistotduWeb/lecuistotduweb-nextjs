@@ -105,7 +105,10 @@ export function Chapters() {
 				<Item className={FULL}>
 					<AboutTeaser />
 				</Item>
-				<Item className={FULL} delay={120}>
+			</Chapter>
+
+			<Chapter id="methode">
+				<Item className={FULL}>
 					<ProcessCard />
 				</Item>
 			</Chapter>
